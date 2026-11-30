@@ -4,7 +4,7 @@ Tags: custom fields, custom post types, headless, rest api, meta box
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.7.4
+Stable tag: 2.7.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,10 @@ The API returns 409. Read the entry again, then retry the write with the new rev
 
 No. Values stay in the database and come back if you add the field again.
 
+= Does deleting the plugin erase my content? =
+
+No. Deleting Morphic removes only its scheduled job, its cached transients and its version record, and leaves the Morphic database tables and all entries in place.
+
 = Is it multilingual? =
 
 Yes. Add as many languages as you need in Settings → Languages and mark fields as translatable. Morphic follows Polylang or WPML on your site.
@@ -173,6 +177,10 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 5. Built-in help center.
 
 == Changelog ==
+
+= 2.7.5 =
+* Updates from WordPress.org now run the setup routine once (database tables, scheduled task, rewrite rules) so a new version never needs a manual reactivation.
+* Removing the plugin now clears its scheduled tasks and cached data and keeps your entries and tables.
 
 = 2.7.4 =
 * Requests that send a list where a single value is expected (search, cursor, filters) now return a clear error instead of PHP warnings.

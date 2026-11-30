@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 const MORPHIC_HEADER = <<<'HEADER'
 Plugin Name: Morphic – Adaptive Content Engine
 Description: Custom fields, custom post types and relations in a visual builder. A fast ACF alternative with a REST API for headless sites.
-Version: 2.7.4
+Version: 2.7.5
 Requires at least: 6.9
 Requires PHP: 8.0
 License: GPL-2.0-or-later
@@ -26,18 +26,28 @@ if (PHP_VERSION_ID < 80000) {
 }
 
 define('MORPHIC_FILE', __FILE__);
-define('MORPHIC_VERSION', '2.7.4');
+define('MORPHIC_VERSION', '2.7.5');
 
 require __DIR__ . '/src/autoload.php';
 require __DIR__ . '/src/functions.php';
 require __DIR__ . '/src/compat.php';
 
-register_activation_hook(__FILE__, static function (): void {
-    Morphic\Schema::install();
+function morphic_setup(): void
+{
+    try {
+        Morphic\Schema::install();
+    } catch (Throwable $error) {
+        wp_trigger_error('morphic_setup', 'Morphic setup failed: ' . $error->getMessage(), E_USER_WARNING);
+        return;
+    }
     if (!wp_next_scheduled('morphic_tick')) {
         wp_schedule_event(time() + 60, 'morphic_minute', 'morphic_tick');
     }
-});
+    update_option(Morphic\Pages::FLUSH, 1, true);
+    update_option('morphic_version', MORPHIC_VERSION, true);
+}
+
+register_activation_hook(__FILE__, 'morphic_setup');
 
 register_deactivation_hook(__FILE__, static function (): void {
     wp_clear_scheduled_hook('morphic_tick');
@@ -50,8 +60,8 @@ add_filter('cron_schedules', static function (array $schedules): array {
 });
 
 add_action('plugins_loaded', static function (): void {
-    if ((int) get_option('morphic_schema', 0) !== Morphic\Schema::VERSION) {
-        Morphic\Schema::install();
+    if (get_option('morphic_version') !== MORPHIC_VERSION || (int) get_option('morphic_schema', 0) !== Morphic\Schema::VERSION) {
+        morphic_setup();
     }
     if (!wp_next_scheduled('morphic_tick')) {
         wp_schedule_event(time() + 60, 'morphic_minute', 'morphic_tick');
