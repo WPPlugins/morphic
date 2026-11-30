@@ -197,7 +197,7 @@ function wpRoute(target) {
 
 async function wpFetch(target, params) {
   const base = (cfg.root || '').replace(/morphic\/v1\/?$/, 'wp/v2/');
-  const res = await fetch(base + wpRoute(target) + qs(Object.assign({ per_page: 20, _fields: 'id,title,name' }, params)), { credentials: 'same-origin', headers: { 'X-WP-Nonce': cfg.nonce } });
+  const res = await fetch(base + wpRoute(target) + (base.includes('?') ? qs(Object.assign({ per_page: 20, _fields: 'id,title,name' }, params)).replace('?', '&') : qs(Object.assign({ per_page: 20, _fields: 'id,title,name' }, params))), { credentials: 'same-origin', headers: { 'X-WP-Nonce': cfg.nonce } });
   if (!res.ok) throw new Error(sprintf(__('Could not load %s'), wpRoute(target)));
   return (await res.json()).map((x) => ({ id: x.id, title: x.title ? (x.title.rendered || '').replace(/<[^>]*>/g, '') || '#' + x.id : x.name || '#' + x.id }));
 }

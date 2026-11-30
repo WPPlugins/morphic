@@ -4,7 +4,7 @@ Tags: custom fields, custom post types, headless, rest api, meta box
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.7.2
+Stable tag: 2.7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,10 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 5. Built-in help center.
 
 == Changelog ==
+
+= 2.7.3 =
+* Fixed creating a model in the admin, which failed while typing the name.
+* Fixed saving entries and loading related content on sites that use plain permalinks.
 
 = 2.7.0 =
 * The admin and the plugin screens are now translated into all 24 official EU languages and follow each user's WordPress language.

@@ -182,7 +182,7 @@ export class ApiError extends Error {
 
 export async function api(method, path, body) {
   if (/(^|\/)\.\.?(\/|\?|$)/.test(String(path).split('?')[0])) throw new Error(__('Invalid address'));
-  const response = await fetch(cfg.root + path, {
+  const response = await fetch(cfg.root + (cfg.root.includes('?') ? String(path).replace('?', '&') : path), {
     method,
     credentials: 'same-origin',
     headers: { 'X-WP-Nonce': cfg.nonce, 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -292,7 +292,7 @@ export function debounce(fn, ms) {
 }
 
 export function slugify(text, sep = '_') {
-  return String(text || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, sep).replace(new RegExp('^' + sep + '+|' + sep + '+$', 'g'), '');
+  return String(text || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, sep).replace(sep ? new RegExp('^' + sep.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&') + '+|' + sep.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&') + '+$', 'g') : /$^/, '');
 }
 
 export function camel(text) {
