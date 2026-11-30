@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 const MORPHIC_HEADER = <<<'HEADER'
 Plugin Name: Morphic – Adaptive Content Engine
 Description: Custom fields, custom post types and relations in a visual builder. A fast ACF alternative with a REST API for headless sites.
-Version: 2.7.5
+Version: 2.7.6
 Requires at least: 6.9
 Requires PHP: 8.0
 License: GPL-2.0-or-later
@@ -26,7 +26,7 @@ if (PHP_VERSION_ID < 80000) {
 }
 
 define('MORPHIC_FILE', __FILE__);
-define('MORPHIC_VERSION', '2.7.5');
+define('MORPHIC_VERSION', '2.7.6');
 
 require __DIR__ . '/src/autoload.php';
 require __DIR__ . '/src/functions.php';

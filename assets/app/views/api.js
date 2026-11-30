@@ -96,7 +96,7 @@ export default async function apiView({ type }, ctx) {
     return h('div', { class: 'mx-stack', style: { gap: '28px' } },
       h('div', { class: 'mx-card' }, h('div', { class: 'mx-card-body' },
         urlRow(__('REST API'), base, __('Every model is under /items/{model}.')),
-        urlRow(__('Fast endpoint'), fastBase + '/items/' + t, __('Public models only. Skips the WordPress bootstrap.')),
+        fastBase ? urlRow(__('Fast endpoint'), fastBase + '/items/' + t, __('Public models only. Skips the WordPress bootstrap.')) : null,
         urlRow(__('OpenAPI'), state.urls.openapi, __('A machine-readable description for client generators.')))),
       h('div', {}, h('div', { class: 'mx-section-title', style: { marginBottom: '6px' } }, __('1. Decide who can read')),
         prose(sprintf(__('Public content needs no login: give <strong>%1$s</strong> to <strong>%2$s</strong> in a model\'s Access tab. Everything else uses an application password.'), __('Read'), __('Everyone')), { class: 'mx-muted', style: { marginBottom: '10px' } }),

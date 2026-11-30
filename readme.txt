@@ -4,7 +4,7 @@ Tags: custom fields, custom post types, headless, rest api, meta box
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.7.5
+Stable tag: 2.7.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -170,13 +170,19 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 
 == Screenshots ==
 
-1. Content list with filters and search.
-2. Entry editor with properties, relations and blocks.
-3. Visual model builder.
-4. API & integration page with ready-made requests.
-5. Built-in help center.
+1. Home dashboard with every model, its entry count and quick links.
+2. Product content list with sortable columns for each field.
+3. Entry editor for a product with its fields and rich text description.
+4. Model fields tab showing each field's type and API name.
+5. Access tab for choosing who can read, create, edit and delete.
+6. API and integration page with ready-to-copy request snippets.
 
 == Changelog ==
+
+= 2.7.6 =
+* Fixed the API and Settings screens showing a broken Fast endpoint address.
+* Removed entry history code from the free plugin; history remains part of Morphic Pro.
+* Added the banner and screenshots.
 
 = 2.7.5 =
 * Updates from WordPress.org now run the setup routine once (database tables, scheduled task, rewrite rules) so a new version never needs a manual reactivation.

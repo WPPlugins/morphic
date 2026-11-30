@@ -546,20 +546,6 @@ final class Store
         }, $this->rows($sql));
     }
 
-    public function history(string $id, ?string $cursor, $limit): array
-    {
-        $limit = self::limit($limit);
-        $position = self::position($cursor);
-        $sql = "SELECT seq, actor, at, kind, subject, payload FROM {$this->t['op']} WHERE (subject = " . $this->str($id)
-            . ' OR subject LIKE ' . $this->str($this->db->esc_like($id) . '/%') . ')';
-        if ($position !== null) {
-            $sql .= ' AND seq < ' . (int) ($position[0] ?? 0);
-        }
-        $sql .= ' ORDER BY seq DESC LIMIT ' . ($limit + 1);
-        [$rows, $next] = $this->page($this->rows($sql), $limit, fn ($r) => [(int) $r['seq']]);
-        return ['items' => array_map([$this, 'opWire'], $rows), 'next' => $next];
-    }
-
     public function ops(int $after, $limit): array
     {
         $limit = self::limit($limit);
@@ -568,7 +554,7 @@ final class Store
         return ['items' => array_map([$this, 'opWire'], $rows), 'next' => $next];
     }
 
-    private function opWire(array $row): array
+    public function opWire(array $row): array
     {
         return [
             'seq' => (int) $row['seq'],
