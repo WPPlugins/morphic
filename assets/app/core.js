@@ -347,10 +347,11 @@ export function closeOverlays() {
   while (stack.length) stack[stack.length - 1].close();
 }
 
-export function overlay(build, { closeOnBackdrop = true, onClose } = {}) {
+export function overlay(build, { closeOnBackdrop = true, onClose, canClose } = {}) {
   const root = layer();
   const backdrop = h('div', { class: 'mx-overlay' });
   const handle = { close() {
+    if (canClose && !canClose()) return;
     const i = stack.indexOf(handle);
     if (i >= 0) stack.splice(i, 1);
     backdrop.remove();
@@ -395,20 +396,39 @@ export function popover(anchor, build, { align = 'start', width } = {}) {
   const root = layer();
   const rect = anchor.getBoundingClientRect();
   const catcher = h('div', { style: { position: 'absolute', inset: '0', pointerEvents: 'auto' } });
-  const handle = { close() { const i = stack.indexOf(handle); if (i >= 0) stack.splice(i, 1); catcher.remove(); box.remove(); } };
+  const place = () => {
+    const r = anchor.getBoundingClientRect();
+    const vh = window.innerHeight;
+    box.style.maxHeight = '';
+    const belowSpace = vh - 8 - (r.bottom + 6);
+    const aboveSpace = r.top - 6 - 8;
+    const flip = belowSpace < box.offsetHeight && aboveSpace > belowSpace;
+    box.style.maxHeight = Math.max(120, Math.min(420, flip ? aboveSpace : belowSpace)) + 'px';
+    const w = box.offsetWidth;
+    const hgt = box.offsetHeight;
+    let left = align === 'end' ? r.right - w : r.left;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    let top = flip ? r.top - hgt - 6 : r.bottom + 6;
+    top = Math.max(8, Math.min(top, vh - hgt - 8));
+    box.style.left = left + 'px';
+    box.style.top = top + 'px';
+  };
+  const handle = { close() {
+    const i = stack.indexOf(handle);
+    if (i >= 0) stack.splice(i, 1);
+    window.removeEventListener('scroll', place, true);
+    window.removeEventListener('resize', place);
+    catcher.remove();
+    box.remove();
+  } };
   const box = h('div', { class: 'mx-popover', style: width ? { width: width + 'px', maxWidth: width + 'px' } : {} });
   append(box, [build(handle)]);
   catcher.addEventListener('mousedown', () => handle.close());
   root.insertBefore(catcher, root.querySelector('.mx-toasts'));
   root.insertBefore(box, root.querySelector('.mx-toasts'));
-  const w = box.offsetWidth;
-  const hgt = box.offsetHeight;
-  let left = align === 'end' ? rect.right - w : rect.left;
-  left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
-  let top = rect.bottom + 6;
-  if (top + hgt > window.innerHeight - 8) top = Math.max(8, rect.top - hgt - 6);
-  box.style.left = left + 'px';
-  box.style.top = top + 'px';
+  place();
+  window.addEventListener('scroll', place, true);
+  window.addEventListener('resize', place);
   stack.push(handle);
   const focus = box.querySelector('input');
   if (focus) setTimeout(() => focus.focus(), 20);
@@ -457,8 +477,8 @@ export function switchControl(on, onChange) {
 
 export function segment(options, value, onChange) {
   const el = h('div', { class: 'mx-segment' });
-  const draw = () => fill(el, ...options.map(([v, text]) => h('button', { type: 'button', class: v === value ? 'is-active' : '', onclick: () => { value = v; draw(); onChange(v); } }, text)));
-  draw();
+  const buttons = options.map(([v, text]) => h('button', { type: 'button', class: v === value ? 'is-active' : '', onclick: () => { value = v; buttons.forEach((b, i) => b.classList.toggle('is-active', options[i][0] === v)); onChange(v); } }, text));
+  fill(el, ...buttons);
   return el;
 }
 
@@ -540,7 +560,6 @@ export function select(options, value, attrs = {}) {
     items[active].row.scrollIntoView({ block: 'nearest' });
   };
   const closeMenu = () => { if (popHandle) popHandle.close(); };
-  const onScroll = (e) => { if (!listEl || !listEl.contains(e.target)) closeMenu(); };
   const detach = () => {
     popHandle = null;
     listEl = null;
@@ -549,8 +568,6 @@ export function select(options, value, attrs = {}) {
     closedAt = performance.now();
     button.setAttribute('aria-expanded', 'false');
     button.removeAttribute('aria-activedescendant');
-    document.removeEventListener('scroll', onScroll, true);
-    window.removeEventListener('resize', closeMenu);
     if (openSelect === closeMenu) openSelect = null;
   };
   const pick = (index) => {
@@ -594,8 +611,6 @@ export function select(options, value, attrs = {}) {
     popHandle.close = () => { closeBox(); detach(); };
     openSelect = closeMenu;
     button.setAttribute('aria-expanded', 'true');
-    document.addEventListener('scroll', onScroll, true);
-    window.addEventListener('resize', closeMenu);
     const selected = items.findIndex((item) => item.index === native.selectedIndex);
     highlight(selected >= 0 ? selected : 0);
   };

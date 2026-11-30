@@ -195,6 +195,11 @@ final class Manifest
         }
         $this->checkFields($this->fields, 'fields', $registry, 0);
         if ($this->kind === 'component') {
+            foreach ($this->fields as $name => $field) {
+                if (isset($field['secret'])) {
+                    throw Failure::invalid('fields.' . $name . '.secret', 'component', __('secret fields are not supported inside components', 'morphic'));
+                }
+            }
             return;
         }
         foreach ($this->relations as $name => $relation) {

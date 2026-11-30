@@ -4,7 +4,7 @@ Tags: custom fields, custom post types, headless, rest api, meta box
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.7.7
+Stable tag: 2.7.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,17 @@ The admin app is plain JavaScript modules shipped as written, with no build step
 6. To read content from an app, open API & integration and copy a ready-made request. Public models need no key; give Read to Everyone in the model's Access tab.
 7. Coming from ACF or custom post types? Open Import from WordPress and import them in one step.
 
+= Morphic Pro =
+
+Morphic Pro is a separate paid add-on for this plugin. This plugin works fully without it.
+
+1. Get a licence at https://morphicwp.com and choose a plan. Your licence key appears in My Account after purchase.
+2. Download the Morphic Pro zip from My Account at https://morphicwp.com/my-account/.
+3. In WordPress, go to Plugins → Add New → Upload Plugin, choose the zip, then install and activate it. The free Morphic plugin must be installed and active first, version 2.7.6 or newer.
+4. Open Morphic → Settings → Licence, paste the key into "Enter a licence key" and click Activate. You can also use "Activate with my account".
+
+Pro features then appear in the Morphic menu.
+
 == Frequently Asked Questions ==
 
 = Is it really free without limits? =
@@ -178,6 +189,19 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 6. API and integration page with ready-to-copy request snippets.
 
 == Changelog ==
+
+= 2.7.8 =
+* Security: hidden fields inside components, groups and dynamic zones are no longer returned to visitors or lower roles, and the secret option is no longer accepted inside components.
+* Fixed: saving a model from an out-of-date copy now reports a conflict instead of overwriting newer changes.
+* Fixed: the New model form validates the name, API name and prefix before saving.
+* Added: the model editor warns before you leave with unsaved changes, and entry drawers do the same.
+* Fixed: the Dark, Light and sidebar settings could not be changed.
+* Fixed: Playground DELETE requests now send the revision.
+* Fixed: dropdowns and pickers stay inside the screen.
+* Fixed: the model editor works on phones.
+* Fixed: field dialog Filter, Searchable, Secret and default-value controls stay in sync.
+* Fixed: a failed save no longer clears what you typed in the entry editor.
+* Fixed: the command palette finds entries of every model, the phone sidebar closes when you tap outside it, unknown addresses show a Not found page, and plan prices show in euros.
 
 = 2.7.7 =
 * Every dropdown in the admin app is now a styled list that looks the same on every system, with keyboard support, dark mode and phone sizing.

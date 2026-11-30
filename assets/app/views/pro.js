@@ -26,8 +26,8 @@ export const FEATURES = [
 
 const PLANS = [
   { sites: 1, price: 39 },
-  { sites: 5, price: 99, per: '$19.80', save: __('Save 49%'), best: true },
-  { sites: 10, price: 139, per: '$13.90', save: __('Save 64%') },
+  { sites: 5, price: 99, per: '€19.80', save: __('Save 49%'), best: true },
+  { sites: 10, price: 139, per: '€13.90', save: __('Save 64%') },
 ];
 
 const COMPARE = [
@@ -81,10 +81,10 @@ export default function pro({ feature }, ctx) {
     licensed ? null : h('div', { class: 'mx-grid cols-3', style: { marginTop: '28px' } }, PLANS.map((p) => h('div', { class: 'mx-card', style: { padding: '22px', outline: p.best ? '2px solid var(--mx-accent)' : null, position: 'relative' } },
       p.best ? h('span', { class: 'mx-badge is-pro', style: { position: 'absolute', top: '-10px', left: '22px' } }, __('Most popular')) : null,
       h('div', { class: 'mx-muted', style: { fontWeight: 600 } }, sprintf(_n('%d website', '%d websites', p.sites), p.sites)),
-      h('div', { style: { fontSize: '34px', fontWeight: 750, letterSpacing: '-.02em', margin: '6px 0 2px' } }, '$' + p.price, h('span', { class: 'mx-muted', style: { fontSize: '14px', fontWeight: 500, marginLeft: '6px' } }, __('/ year'))),
+      h('div', { style: { fontSize: '34px', fontWeight: 750, letterSpacing: '-.02em', margin: '6px 0 2px' } }, '€' + p.price, h('span', { class: 'mx-muted', style: { fontSize: '14px', fontWeight: 500, marginLeft: '6px' } }, __('/ year'))),
       h('div', { class: 'mx-small mx-muted', style: { minHeight: '20px' } }, p.per ? sprintf(__('%s per site'), p.per) : __('For one website'), p.save ? h('span', { class: 'mx-badge is-success', style: { marginLeft: '8px' } }, p.save) : null),
       h('div', { style: { marginTop: '14px' } }, button(installed ? __('Activate licence') : __('Choose'), { pro: p.best, onClick: () => { if (installed) navigate('#/settings/license'); else if (cfg.upgradeUrl) window.open(cfg.upgradeUrl + (cfg.upgradeUrl.includes('?') ? '&' : '?') + 'sites=' + p.sites, '_blank'); else navigate('#/help/pro-overview'); } }))))),
-    licensed ? null : h('div', { class: 'mx-small mx-muted', style: { marginTop: '10px', textAlign: 'center' } }, __('Prices in USD, billed yearly, with a year of updates and support. One activation per website; move it any time.')),
+    licensed ? null : h('div', { class: 'mx-small mx-muted', style: { marginTop: '10px', textAlign: 'center' } }, __('Prices in EUR, billed yearly, with a year of updates and support. One activation per website; move it any time.')),
     h('div', { class: 'mx-grid cols-2', style: { marginTop: '28px' } }, FEATURES.map((f) => h('div', { class: 'mx-card', style: { padding: '18px', outline: f.id === feature ? '2px solid var(--mx-accent)' : null } },
       h('div', { class: 'mx-feature' }, h('div', { class: 'mx-feature-icon' }, icon(f.icon, 17)), h('div', {}, h('div', { style: { fontWeight: 600, marginBottom: '4px' } }, f.title), h('div', { class: 'mx-muted mx-small' }, f.text)))))),
     h('div', { class: 'mx-section', style: { marginTop: '36px' } }, h('div', { class: 'mx-section-title', style: { marginBottom: '12px' } }, __('Lite and Pro')),

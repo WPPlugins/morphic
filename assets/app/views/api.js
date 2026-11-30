@@ -206,7 +206,7 @@ export default async function apiView({ type }, ctx) {
       playgroundState = { method: method.value, path: path.value, body: bodyIn.value };
       const started = performance.now();
       try {
-        const res = await fetch(base + path.value.replace(/^\//, ''), { method: method.value, credentials: 'same-origin', headers: { 'X-WP-Nonce': cfg.nonce, 'Content-Type': 'application/json' }, body: ['GET', 'DELETE'].includes(method.value) || !bodyIn.value.trim() ? undefined : bodyIn.value });
+        const res = await fetch(base + path.value.replace(/^\//, ''), { method: method.value, credentials: 'same-origin', headers: { 'X-WP-Nonce': cfg.nonce, 'Content-Type': 'application/json' }, body: method.value === 'GET' || !bodyIn.value.trim() ? undefined : bodyIn.value });
         const text = await res.text();
         let pretty = text;
         try { pretty = JSON.stringify(JSON.parse(text), null, 2); } catch (e) { pretty = text; }

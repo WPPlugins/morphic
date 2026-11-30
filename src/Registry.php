@@ -179,7 +179,7 @@ final class Registry
         return array_map(fn ($r) => ['v' => (int) $r['v'], 'created' => (int) $r['created'], 'manifest' => json_decode($r['manifest'], true)], $rows);
     }
 
-    public function save(array $raw, array $steps): Manifest
+    public function save(array $raw, array $steps, ?int $base = null): Manifest
     {
         global $wpdb;
         $this->load();
@@ -187,6 +187,9 @@ final class Registry
         $previous = $this->latest[$type] ?? null;
         unset($raw['retired']);
         if ($previous !== null) {
+            if ($base !== null && (int) $previous['v'] !== $base) {
+                throw new Failure('conflict', __('the model changed since you opened it; reload and apply your changes again', 'morphic'));
+            }
             if (($previous['kind'] ?? 'node') !== ($raw['kind'] ?? 'node')) {
                 throw Failure::invalid('kind', 'immutable', __('the kind of a type never changes', 'morphic'));
             }

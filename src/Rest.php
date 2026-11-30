@@ -187,7 +187,8 @@ final class Rest
         $raw = is_array($body['manifest'] ?? null) ? $body['manifest'] : [];
         $raw['type'] = (string) $request['type'];
         $steps = is_array($body['steps'] ?? null) ? $body['steps'] : [];
-        return Registry::instance()->save($raw, $steps)->raw;
+        $base = isset($body['base']) ? (int) $body['base'] : null;
+        return Registry::instance()->save($raw, $steps, $base)->raw;
     }
 
     private static function retireType(\WP_REST_Request $request): array

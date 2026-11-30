@@ -25,7 +25,7 @@ export default async function migrate(args, ctx) {
           : sprintf(__('%1$d imported of %2$d posts'), j.done || 0, j.total || 0)),
         j.speed ? h('div', { class: 'mx-callout is-pro' }, icon('zap', 18), h('div', {},
           h('div', { style: { fontWeight: 650, fontSize: '15px' } }, sprintf(__('%s× faster on your own content'), j.speed.factor)),
-          h('div', { class: 'mx-small mx-muted' }, sprintf(__('%1$s: WordPress %2$s ms, Morphic %3$s ms (median of 5, caches emptied).'), j.speed.question || __('Latest 20 published'), j.speed.wordpress, j.speed.morphic)))) : null,
+          h('div', { class: 'mx-small mx-muted' }, sprintf(__('%1$s: WordPress %2$s ms, Morphic %3$s ms (median of 5, caches emptied).'), j.speed.question || __('Latest 20 published'), Math.round(j.speed.wordpress * 100) / 100, Math.round(j.speed.morphic * 100) / 100)))) : null,
         (j.errors || []).length ? h('details', {}, h('summary', { class: 'mx-small', style: { cursor: 'pointer' } }, sprintf(_n('%d post could not be imported', '%d posts could not be imported', j.errors.length), j.errors.length)),
           h('div', { class: 'mx-stack', style: { gap: '4px', marginTop: '6px' } }, j.errors.map((e) => h('div', { class: 'mx-small' }, h('strong', {}, '#' + e.post + ' '), e.error)))) : null));
     }));

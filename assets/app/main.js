@@ -8,6 +8,9 @@ const app = document.getElementById('morphic-app');
 const ext = { contentNav: [], routes: {}, entryPanels: [], entryAside: [], modelSections: [], settingsTabs: [], homeCards: [], templates: [], bulkActions: [] };
 let crumbs = [];
 let saveHandler = null;
+let leaveGuard = null;
+let shownHash = location.hash;
+let guardOpen = false;
 let collapsed = localStorage.getItem('morphic.sidebar') === 'collapsed';
 
 
@@ -15,6 +18,7 @@ const ctx = Object.assign({}, core, fields, {
   ext,
   setCrumbs: (list) => { crumbs = list; drawTopbar(); },
   onSave: (fn) => { saveHandler = fn; },
+  onLeave: (fn) => { leaveGuard = fn; },
   guides: GUIDES,
   render: () => route(),
 });
@@ -119,6 +123,7 @@ function toggleSidebar() {
 
 async function route() {
   saveHandler = null;
+  leaveGuard = null;
   app.classList.remove('mx-nav-open');
   const { parts, params } = parse();
   drawSidebar();
@@ -137,7 +142,7 @@ async function route() {
   else if (ext.routes[top]) { loader = null; args = { parts, params }; }
   else if (top === 'license') { navigate('#/settings/license'); return; }
   else if (top === 'pro') { loader = views.pro; args = { feature: params.get('feature') }; }
-  else { loader = views.home; args = {}; }
+  else { loader = async () => { throw Object.assign(new Error(__('This entry or page does not exist.')), { code: 'not_found' }); }; args = {}; }
   crumbs = [];
   drawTopbar();
   fill(shell.view, h('div', { class: 'mx-page' }, core.skeletonRows(8)));
@@ -198,7 +203,7 @@ function palette() {
       const q = inputEl.value.trim();
       remote = [];
       if (q.length < 2) { draw(); return; }
-      const searchable = models('node').filter((m) => Object.values(m.fields || {}).some((f) => f.index && f.index.kind === 'fulltext')).slice(0, 4);
+      const searchable = models('node').filter((m) => Object.values(m.fields || {}).some((f) => f.index && f.index.kind === 'fulltext'));
       const results = await Promise.all(searchable.map((m) => core.api('GET', 'search/' + m.type + core.qs({ q, limit: 5 })).then((r) => r.items.map((n) => ({ group: __('Entries'), emoji: emojiOf(m), text: core.titleOf(n), hint: label(m), run: go('#/c/' + m.type + '/' + n.id) }))).catch(() => [])));
       remote = results.flat();
       draw();
@@ -224,6 +229,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (theme() === 'system') applyTheme('system'); });
+document.addEventListener('click', (e) => { if (app.classList.contains('mx-nav-open') && !e.target.closest('.mx-sidebar, [aria-label="Toggle sidebar"]')) app.classList.remove('mx-nav-open'); });
 
 async function boot() {
   try {
@@ -245,7 +251,18 @@ async function boot() {
   app.classList.toggle('mx-collapsed', collapsed);
   fill(app, shell.sidebar, h('div', { class: 'mx-main' }, shell.topbar, shell.view));
   state.listeners.add(drawSidebar);
-  window.addEventListener('hashchange', () => { closeOverlays(); route(); });
+  window.addEventListener('hashchange', async () => {
+    if (guardOpen) return;
+    if (leaveGuard) {
+      guardOpen = true;
+      const allowed = await leaveGuard();
+      guardOpen = false;
+      if (!allowed) { history.replaceState(null, '', shownHash); return; }
+    }
+    shownHash = location.hash;
+    closeOverlays();
+    route();
+  });
   route();
   if (state.user.admin && state.pending) core.api('POST', 'work').then((r) => { if (!r.pending) refresh(); }).catch(() => {});
 }

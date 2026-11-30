@@ -395,6 +395,16 @@ kbd.mx-kbd, .mx-root kbd, .mx-layer kbd { font: 500 11px/1 var(--mx-font); paddi
 .mx-emoji-grid button { width: 32px; height: 32px; border: 0; background: none; font-size: 18px; border-radius: 6px; cursor: pointer; }
 .mx-emoji-grid button:hover { background: var(--mx-hover); }
 .mx-builder-body { padding: 20px 32px 80px; }
+@media (max-width: 719px) {
+  .mx-builder { grid-template-columns: minmax(0, 1fr); }
+  .mx-builder-side { border-left: 0; border-top: 1px solid var(--mx-border); padding: 16px; }
+  .mx-model-head { flex-wrap: wrap; padding: 16px 16px 0; }
+  .mx-model-head > .mx-row { flex-wrap: wrap; width: 100%; }
+  .mx-builder-main .mx-tabs { margin: 16px 16px 0 !important; flex-wrap: wrap; overflow-x: visible; }
+  .mx-builder-body { padding: 16px 16px 80px; }
+  .mx-builder-body .mx-fieldrow { flex-wrap: wrap; }
+  .mx-builder-body .mx-fieldrow-badges { margin-left: 0; justify-content: flex-start; }
+}
 .mx-fieldlist { display: flex; flex-direction: column; gap: 6px; }
 .mx-fieldrow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--mx-border); border-radius: var(--mx-radius); background: var(--mx-bg); cursor: pointer; transition: border-color .12s, box-shadow .12s; }
 .mx-fieldrow:hover { border-color: var(--mx-border-strong); box-shadow: var(--mx-shadow-sm); }
@@ -501,7 +511,7 @@ kbd.mx-kbd, .mx-root kbd, .mx-layer kbd { font: 500 11px/1 var(--mx-font); paddi
 .mx-help-pn-title { font-weight: 600; font-size: 14.5px; }
 .mx-guide .mx-code pre, .mx-guide pre { overflow-x: auto; max-width: 100%; }
 .mx-guide .mx-code { max-width: 100%; overflow: hidden; }
-@media (max-width: 1100px) { .mx-help-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mx-help-article { grid-template-columns: 1fr; } .mx-help-side { position: static; } }
+@media (max-width: 1100px) { .mx-help-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mx-help-article { grid-template-columns: minmax(0, 1fr); } .mx-help-side { position: static; } }
 @media (max-width: 760px) { .mx-help-start, .mx-help-cats, .mx-help-pns { grid-template-columns: 1fr; } }
 .mx-help-hero .mx-page-title { font-size: 32px; }
 .mx-help-search { max-width: 620px; margin: 18px auto 0; position: relative; }

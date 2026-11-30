@@ -4,6 +4,11 @@ import { KINDS, kindOf, kindIcon } from '../fields.js';
 const EMOJI = ['📄', '📰', '📝', '📚', '📖', '🗂️', '🏷️', '🛍️', '📦', '💳', '🧾', '👤', '👥', '🏢', '📍', '🗺️', '📅', '🎟️', '🎬', '🎵', '🖼️', '📸', '💬', '⭐', '❓', '💡', '🧩', '⚙️', '🔑', '🚀', '🍽️', '🏠', '🚗', '✈️', '🏋️', '🎓', '🩺', '🧪', '🌱', '🔔'];
 const RESERVED = ['id', 'parent', 'root', 'created', 'updated', 'rev'];
 
+function unloadGuard(event) {
+  event.preventDefault();
+  event.returnValue = '';
+}
+
 const TEMPLATES = [
   { id: 'blog', icon: '📰', title: __('Blog'), text: __('Authors, categories and articles with SEO and page blocks.'), types: [
     { type: 'seo', kind: 'component', label: __('SEO'), icon: '🔎', fields: { metaTitle: { kind: 'text', max: 70, label: __('Meta title') }, metaDescription: { kind: 'text', max: 160, label: __('Meta description') }, shareImage: { kind: 'media', label: __('Share image') } } },
@@ -177,6 +182,10 @@ function newModelPanel(kind, ctx) {
   prefixIn.addEventListener('input', () => { st.touchedPrefix = true; st.prefix = prefixIn.value.toLowerCase(); });
   descIn.addEventListener('input', () => { st.description = descIn.value; });
   const create = async () => {
+    if (!st.label || !st.label.trim()) { fail(new Error(__('Enter a name'))); return; }
+    if (!/^[a-z][a-z0-9_]{0,63}$/.test(st.type || '')) { fail(new Error(__('Type names are lowercase snake, up to 64 characters'))); return; }
+    if (kind === 'node' && !/^[a-z]{3}$/.test(st.prefix || '')) { fail(new Error(__('Prefix is exactly three lowercase letters'))); return; }
+    if (model(st.type)) { fail(new Error(sprintf(__('There is already a %s called %s'), what, st.type))); return; }
     const manifest = kind === 'kv'
       ? { type: st.type, kind: 'kv', label: st.label, icon: st.icon, shards: 1, access: {} }
       : kind === 'component' ? { type: st.type, kind: 'component', label: st.label, icon: st.icon, fields: {} }
@@ -233,9 +242,16 @@ async function editorPanel(type, params, ctx) {
   const actions = h('div', { class: 'mx-row' });
   const changed = () => drawActions();
 
+  function syncUnloadGuard() {
+    if (isDirty()) window.addEventListener('beforeunload', unloadGuard);
+    else window.removeEventListener('beforeunload', unloadGuard);
+  }
+
   function drawActions() {
-    fill(actions, 
+    syncUnloadGuard();
+    fill(actions,
       kind === 'node' ? button(__('Open content'), { icon: 'table', onClick: () => navigate('#/c/' + type) }) : null,
+      isDirty() ? h('span', { class: 'mx-row mx-small', style: { color: 'var(--mx-warning)' } }, h('span', { class: 'mx-dot' }), __('Unsaved changes')) : null,
       isDirty() ? button(__('Discard'), { ghost: true, onClick: () => ctx.render() }) : null,
       button(isDirty() ? __('Save changes') : __('Saved'), { primary: true, disabled: !isDirty(), icon: isDirty() ? null : 'check', onClick: save }));
   }
@@ -383,8 +399,8 @@ async function editorPanel(type, params, ctx) {
     function valuesEditor() {
       const box = h('div', { class: 'mx-chips', style: { border: '1px solid var(--mx-border-strong)', padding: '4px 6px' } });
       const add = input('', { placeholder: __('Add option and press Enter'), style: { border: 0, width: '200px', height: '28px', flex: 1 } });
-      const draw2 = () => fill(box, ...(def.values || []).map((v, i) => h('span', { class: 'mx-chip' }, v, h('button', { type: 'button', onclick: () => { def.values.splice(i, 1); draw2(); } }, icon('x', 12)))), add);
-      add.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); const v = add.value.trim(); if (v && !(def.values || []).includes(v)) { def.values = (def.values || []).concat([v]); } add.value = ''; draw2(); add.focus(); } });
+      const draw2 = () => fill(box, ...(def.values || []).map((v, i) => h('span', { class: 'mx-chip' }, v, h('button', { type: 'button', onclick: () => { def.values.splice(i, 1); draw(); } }, icon('x', 12)))), add);
+      add.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); const v = add.value.trim(); if (v && !(def.values || []).includes(v)) { def.values = (def.values || []).concat([v]); } add.value = ''; draw(); content.querySelector('input[placeholder="Add option and press Enter"]')?.focus(); } });
       draw2();
       return field(__('Options'), box, { hint: __('Renaming an option creates a new value; old entries keep the old one.') });
     }
@@ -434,8 +450,8 @@ async function editorPanel(type, params, ctx) {
       const filterable = ['text', 'number', 'bool', 'time', 'enum', 'id', 'media'].includes(def.kind === 'list' ? def.of : def.kind) && !def.secret && !(def.kind === 'text' && (def.multiline || def.max > 256));
       const searchable = ['text', 'richtext'].includes(def.kind) && !def.secret;
       if (kind === 'node') {
-        if (filterable) parts.push(toggleRow(__('Filter by this field'), __('Makes lists filtered or sorted by this field instant. Adds a little work to each save.'), def.index === true, (v) => { if (v) def.index = true; else if (def.index === true) delete def.index; }));
-        if (searchable) parts.push(toggleRow(__('Searchable'), __('Include in full-text search.'), !!(def.index && def.index.kind === 'fulltext'), (v) => { if (v) def.index = { kind: 'fulltext' }; else if (def.index && def.index.kind === 'fulltext') delete def.index; }));
+        if (filterable) parts.push(toggleRow(__('Filter by this field'), __('Makes lists filtered or sorted by this field instant. Adds a little work to each save.'), def.index === true, (v) => { if (v) def.index = true; else if (def.index === true) delete def.index; draw(); }));
+        if (searchable) parts.push(toggleRow(__('Searchable'), __('Include in full-text search.'), !!(def.index && def.index.kind === 'fulltext'), (v) => { if (v) def.index = { kind: 'fulltext' }; else if (def.index && def.index.kind === 'fulltext') delete def.index; draw(); }));
         if (filterable && def.kind !== 'list') parts.push(toggleRow(__('Unique'), __('Refuse two entries with the same value. Also allows lookups by this value.'), unique, (v) => { unique = v; }));
         if (!filterable && !searchable) parts.push(h('p', { class: 'mx-muted' }, __('Fields of this type cannot be filtered or searched.')));
       }
@@ -444,7 +460,14 @@ async function editorPanel(type, params, ctx) {
       if (def.kind === 'text') {
         parts.push(field(__('Secret'), select([['', __('Not secret')], ['hash', __('Hashed: verify only, never readable')], ['seal', hasPro('sealed') ? __('Sealed: encrypted, readable with full access') : __('Sealed: encrypted, readable with full access (Pro)')]], def.secret || '', { onchange: (e) => {
           if (e.target.value === 'seal' && !hasPro('sealed')) { e.target.value = def.secret || ''; navigate('#/pro?feature=sealed'); return; }
-          if (e.target.value) def.secret = e.target.value; else delete def.secret;
+          if (e.target.value) {
+            def.secret = e.target.value;
+            delete def.translatable;
+            delete def.index;
+            unique = false;
+            draft.unique = (draft.unique || []).filter((u) => !(u.fields.length === 1 && u.fields[0] === name));
+          } else delete def.secret;
+          draw();
         } }), { help: __('Secrets are redacted in history, webhooks and exports and cannot be filtered.') }));
       }
       return parts;
@@ -821,7 +844,7 @@ async function editorPanel(type, params, ctx) {
     if (manifest.unique) manifest.unique = manifest.unique.filter((u) => u.fields.length);
     if (renames.length && !(await confirmDialog({ title: sprintf(_n('Rename %d field?', 'Rename %d fields?', renames.length), renames.length), text: sprintf(__('%s. Existing entries are upgraded automatically; API clients will see the new names.'), renames.map((r) => r.from + ' → ' + r.to).join(', ')), confirm: __('Save and rename') }))) return;
     try {
-      const saved = await api('PUT', 'types/' + type, { manifest, steps: renames });
+      const saved = await api('PUT', 'types/' + type, { manifest, steps: renames, base: original.v });
       await refresh();
       toast(sprintf(__('Saved as version %s'), saved.v));
       ctx.render();
@@ -846,5 +869,11 @@ async function editorPanel(type, params, ctx) {
   drawBody();
   wrap.append(head, tabBar, body);
   ctx.onSave(() => { if (isDirty()) save(); });
+  ctx.onLeave(async () => {
+    if (!isDirty()) return true;
+    const leave = await confirmDialog({ title: __('Leave without saving?'), text: __('Your model changes are not saved yet. Leaving now drops them.'), confirm: __('Leave'), danger: true });
+    if (leave) window.removeEventListener('beforeunload', unloadGuard);
+    return leave;
+  });
   return wrap;
 }

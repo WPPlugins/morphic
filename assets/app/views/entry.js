@@ -36,12 +36,14 @@ export function openEntry(type, id, { bin, onSaved, ctx, parent } = {}) {
   let handle;
   let view;
   const panel = h('div', { class: 'mx-peek', role: 'dialog' }, h('div', { class: 'mx-peek-body' }, h('div', { style: { padding: '40px' } }, ctx.skeletonRows(10))));
-  handle = overlay(() => panel, { onClose: () => { if (view && view.destroy) view.destroy(); } });
+  const discardOk = () => !(view && view.dirty()) || confirm(__('Discard unsaved changes?'));
+  handle = overlay(() => panel, { canClose: discardOk, onClose: () => { ctx.onLeave(null); if (view && view.destroy) view.destroy(); } });
   buildEditor(type, id, { mode: 'peek', bin, ctx, parent,
     onSaved: (node, created) => { if (onSaved) onSaved(node, created); },
     onGone: () => { handle.close(); if (onSaved) onSaved(); },
     onClose: () => handle.close() }).then((v) => {
     view = v;
+    ctx.onLeave(discardOk);
     fill(panel, v.el);
     const keys = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); e.stopPropagation(); v.save(); } };
     panel.addEventListener('keydown', keys, true);
@@ -142,11 +144,11 @@ export async function buildEditor(type, id, opts) {
     }), lang !== languages[0].code ? h('span', { class: 'mx-small mx-muted' }, sprintf(__('Only translatable fields are shown. Empty fields fall back to %s.'), languages[0].name)) : null);
   }
 
-  function drawForm() {
+  function drawForm(draft) {
     Object.values(editors).forEach((e) => e.destroy && e.destroy());
     const translating = languages.length > 1 && lang !== languages[0].code;
     const fresh = !node;
-    const data = translating ? Object.assign({}, ((node.data._i18n || {})[lang]) || {}) : node ? node.data : {};
+    const data = draft || (translating ? Object.assign({}, ((node.data._i18n || {})[lang]) || {}) : node ? node.data : {});
     editors = {};
     relEditors = {};
     const deleted = node && node.deleted;
@@ -272,7 +274,7 @@ export async function buildEditor(type, id, opts) {
       else {
         if (error.field) {
           errors[error.field.split('.')[0]] = error.message;
-          drawForm();
+          drawForm(body.data);
           const el = content.querySelector('[data-field="' + error.field.split('.')[0] + '"]');
           if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
         }
@@ -358,7 +360,7 @@ export async function buildEditor(type, id, opts) {
   } else {
     root.append(bar, grid);
   }
-  const view = { el: root, save, title, destroy: () => Object.values(editors).forEach((e) => e.destroy && e.destroy()) };
+  const view = { el: root, save, title, dirty: () => dirty, destroy: () => Object.values(editors).forEach((e) => e.destroy && e.destroy()) };
   Object.defineProperty(view, 'onTitle', { set: (fn) => { titleListener = fn; } });
   return view;
 }

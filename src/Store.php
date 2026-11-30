@@ -612,9 +612,10 @@ final class Store
     private function redact(Manifest $manifest, array $node): array
     {
         foreach ($manifest->fields as $name => $field) {
-            if (!empty($field['secret']) && array_key_exists($name, $node['data'])) {
-                $node['data'][$name] = Validator::REDACTED;
+            if (!array_key_exists($name, $node['data'])) {
+                continue;
             }
+            $node['data'][$name] = !empty($field['secret']) ? Validator::REDACTED : Access::nested($field, $node['data'][$name], true, 0);
         }
         return $node;
     }
