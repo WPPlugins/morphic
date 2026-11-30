@@ -1,0 +1,866 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: morphic\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: morphic/morphic.php
+msgid "Every minute (Morphic)"
+msgstr "Joka minuutti (Morphic)"
+
+#: morphic/morphic.php
+msgid "Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. Ask your host to switch to PHP 8.0 or newer."
+msgstr "Morphic vaatii PHP 8.0:n tai uudemman. Tämä sivusto käyttää PHP %s -versiota, joten Morphic on keskeytetty. Pyydä palveluntarjoajaasi vaihtamaan PHP 8.0:aan tai uudempaan."
+
+#: morphic/src/Access.php
+msgid "you may not %1$s %2$s"
+msgstr "Sinulla ei ole lupaa %1$s %2$s"
+
+#: morphic/src/Admin.php
+msgid "Help"
+msgstr "Ohje"
+
+#: morphic/src/Admin.php
+msgid "Open"
+msgstr "Avaa"
+
+#: morphic/src/Api.php
+msgid "search needs q"
+msgstr "haku vaatii parametrin q"
+
+#: morphic/src/Api.php
+msgid "you may not see deleted %s"
+msgstr "Sinulla ei ole oikeutta nähdä poistettuja %s"
+
+#: morphic/src/Attach.php
+msgid "Morphic fields were not saved: %s"
+msgstr "Morphic-kenttiä ei tallennettu: %s"
+
+#: morphic/src/Attach.php
+msgid "you may not see the fields attached to this item"
+msgstr "Sinulla ei ole oikeutta nähdä tähän kohteeseen liitettyjä kenttiä"
+
+#: morphic/src/Failure.php
+msgid "%s not found"
+msgstr "%s ei löytynyt"
+
+#: morphic/src/Frontend.php
+msgid "No"
+msgstr "Ei"
+
+#: morphic/src/Frontend.php
+msgid "No filter of %1$s matches this list. Turn on \"Filter by this field\" for: %2$s"
+msgstr "Mikään %1$s-suodatin ei vastaa tätä luetteloa. Ota käyttöön ”Suodata tällä kentällä” kentille: %2$s"
+
+#: morphic/src/Frontend.php
+msgid "Nothing here yet."
+msgstr "Täällä ei ole vielä mitään."
+
+#: morphic/src/Frontend.php
+msgid "Title"
+msgstr "Otsikko"
+
+#: morphic/src/Frontend.php
+msgid "Untitled"
+msgstr "Nimetön"
+
+#: morphic/src/Frontend.php
+msgid "Yes"
+msgstr "Kyllä"
+
+#: morphic/src/Keys.php
+msgid "API key"
+msgstr "API-avain"
+
+#: morphic/src/Keys.php
+msgid "key %s"
+msgstr "avain %s"
+
+#: morphic/src/Languages.php
+msgid "at most 100 languages"
+msgstr "enintään 100 kieltä"
+
+#: morphic/src/Languages.php
+msgid "keep at least one language"
+msgstr "säilytä vähintään yksi kieli"
+
+#: morphic/src/Languages.php
+msgid "language codes look like en, fr or pt-br"
+msgstr "kielikoodit ovat muotoa en, fr tai pt-br"
+
+#: morphic/src/Manifest.php
+msgid "%1$s is not a field of %2$s"
+msgstr "%1$s ei ole kohteen %2$s kenttä"
+
+#: morphic/src/Manifest.php
+msgid "%s is a system field"
+msgstr "%s on järjestelmäkenttä"
+
+#: morphic/src/Manifest.php
+msgid "%s is not an indexable field, relation or system field"
+msgstr "%s ei ole indeksoitava kenttä, suhde tai järjestelmäkenttä"
+
+#: morphic/src/Manifest.php
+msgid "%s is secret and cannot be indexed, sorted or grouped"
+msgstr "%s on salainen, eikä sitä voi indeksoida, lajitella tai ryhmitellä"
+
+#: morphic/src/Manifest.php
+msgid "; sealed fields need Morphic Pro"
+msgstr "; salatut kentät vaativat Morphic Pro -lisäosan"
+
+#: morphic/src/Manifest.php
+msgid "a composite index has 2 to 4 fields"
+msgstr "yhdistetyssä indeksissä on 2–4 kenttää"
+
+#: morphic/src/Manifest.php
+msgid "a dynamic zone lists its components"
+msgstr "dynaaminen alue luettelee komponenttinsa"
+
+#: morphic/src/Manifest.php
+msgid "a field that links to several items cannot be a filter"
+msgstr "kenttä, joka linkittyy useisiin kohteisiin, ei voi olla suodatin"
+
+#: morphic/src/Manifest.php
+msgid "a list holds text, number, bool, time, enum, id, media or object"
+msgstr "luettelon tyyppi on teksti, luku, totuusarvo, aika, enum, tunniste, media tai objekti"
+
+#: morphic/src/Manifest.php
+msgid "a relation cannot share a name with a field"
+msgstr "suhteen nimi ei voi olla sama kuin kentän nimi"
+
+#: morphic/src/Manifest.php
+msgid "a relation names its target types"
+msgstr "suhde nimeää kohdetyypit"
+
+#: morphic/src/Manifest.php
+msgid "access rules are lists"
+msgstr "käyttösäännöt ovat luetteloita"
+
+#: morphic/src/Manifest.php
+msgid "an enum list lists its values"
+msgstr "enum-luettelo listaa arvonsa"
+
+#: morphic/src/Manifest.php
+msgid "an enum lists its values"
+msgstr "enum listaa arvonsa"
+
+#: morphic/src/Manifest.php
+msgid "an indexed list sets max of at most %d"
+msgstr "indeksoidun luettelon max on enintään %d"
+
+#: morphic/src/Manifest.php
+msgid "an ordered index needs max of at most %1$d; use fulltext"
+msgstr "järjestetty indeksi vaatii max-arvon enintään %1$d; käytä kokotekstihakua"
+
+#: morphic/src/Manifest.php
+msgid "an upgrade step is a list of operations"
+msgstr "päivitysvaihe on luettelo toimenpiteitä"
+
+#: morphic/src/Manifest.php
+msgid "at most %d composite indexes"
+msgstr "enintään %d yhdistettyä indeksiä"
+
+#: morphic/src/Manifest.php
+msgid "at most %d fulltext fields"
+msgstr "enintään %d kokotekstikenttää"
+
+#: morphic/src/Manifest.php
+msgid "at most %d single-field indexes"
+msgstr "enintään %d yhden kentän indeksiä"
+
+#: morphic/src/Manifest.php
+msgid "attached models need a filterable, unique number field called wpId"
+msgstr "liitetyt mallit vaativat suodatettavan, yksilöllisen numerokentän nimeltä wpId"
+
+#: morphic/src/Manifest.php
+msgid "cardinality is one or many"
+msgstr "kardinaliteetti on yksi tai monta"
+
+#: morphic/src/Manifest.php
+msgid "choose posts, pages, users, a taxonomy or a post type"
+msgstr "valitse artikkelit, sivut, käyttäjät, taksonomia tai artikkelityyppi"
+
+#: morphic/src/Manifest.php
+msgid "choose what this field links to: posts, pages, users or terms"
+msgstr "valitse, mihin tämä kenttä linkittyy: artikkeleihin, sivuihin, käyttäjiin tai termeihin"
+
+#: morphic/src/Manifest.php
+msgid "component %s does not exist"
+msgstr "komponenttia %s ei ole"
+
+#: morphic/src/Manifest.php
+msgid "field kind is one of %s"
+msgstr "kenttätyyppi on yksi seuraavista: %s"
+
+#: morphic/src/Manifest.php
+msgid "field names are lowerCamel"
+msgstr "kenttien nimien muoto on lowerCamel"
+
+#: morphic/src/Manifest.php
+msgid "fields nest at most 8 levels"
+msgstr "kentät voivat olla sisäkkäin enintään 8 tasoa"
+
+#: morphic/src/Manifest.php
+msgid "index name %s is used twice"
+msgstr "indeksin nimi %s on käytössä kahdesti"
+
+#: morphic/src/Manifest.php
+msgid "kind is one of %s"
+msgstr "tyyppi on yksi seuraavista: %s"
+
+#: morphic/src/Manifest.php
+msgid "maxBytes is 1 to %d"
+msgstr "maxBytes on 1–%d"
+
+#: morphic/src/Manifest.php
+msgid "normalise steps are trim, lower, upper, slug"
+msgstr "normalisointivaiheet ovat trim, lower, upper, slug"
+
+#: morphic/src/Manifest.php
+msgid "only text fields can be secret"
+msgstr "vain tekstikentät voivat olla salaisia"
+
+#: morphic/src/Manifest.php
+msgid "only text, number, bool, time, enum, id and media are indexable"
+msgstr "indeksoitavia ovat vain teksti-, numero-, totuusarvo-, aika-, enum-, tunniste- ja mediakentät"
+
+#: morphic/src/Manifest.php
+msgid "only top-level fields can be secret"
+msgstr "vain ylimmän tason kentät voivat olla salaisia"
+
+#: morphic/src/Manifest.php
+msgid "only top-level, non-secret content fields can be translated"
+msgstr "vain ylimmän tason, ei-salaiset sisältökentät voidaan kääntää"
+
+#: morphic/src/Manifest.php
+msgid "parent type %s does not exist"
+msgstr "pääkohdetyyppiä %s ei ole"
+
+#: morphic/src/Manifest.php
+msgid "partition is self or parent"
+msgstr "osio on self tai parent"
+
+#: morphic/src/Manifest.php
+msgid "pattern is not a valid regular expression"
+msgstr "kaava ei ole kelvollinen säännöllinen lauseke"
+
+#: morphic/src/Manifest.php
+msgid "prefix %1$s belongs to %2$s"
+msgstr "etuliite %1$s kuuluu kohteelle %2$s"
+
+#: morphic/src/Manifest.php
+msgid "prefix is exactly three lowercase letters"
+msgstr "etuliite on täsmälleen kolme pienaakkosta"
+
+#: morphic/src/Manifest.php
+msgid "publishing needs an options field that has the value published"
+msgstr "julkaiseminen vaatii valintakentän, jonka arvo on published"
+
+#: morphic/src/Manifest.php
+msgid "relation %s must have cardinality one to be used here"
+msgstr "suhteen %s kardinaliteetin on oltava yksi, jotta sitä voi käyttää tässä"
+
+#: morphic/src/Manifest.php
+msgid "relation names are lowercase snake"
+msgstr "suhteiden nimet ovat pieniä kirjaimia ja alaviivoja"
+
+#: morphic/src/Manifest.php
+msgid "secret fields are not indexable"
+msgstr "salaiset kentät eivät ole indeksoitavia"
+
+#: morphic/src/Manifest.php
+msgid "secret fields cannot be unique"
+msgstr "salaiset kentät eivät voi olla yksilöllisiä"
+
+#: morphic/src/Manifest.php
+msgid "secret is one of %1$s%2$s"
+msgstr "secret on yksi seuraavista: %1$s%2$s"
+
+#: morphic/src/Manifest.php
+msgid "target type %s does not exist"
+msgstr "kohdetyyppiä %s ei ole"
+
+#: morphic/src/Manifest.php
+msgid "turn on \"Filter by this field\" for %s"
+msgstr "ota käyttöön ”Suodata tällä kentällä” kentälle %s"
+
+#: morphic/src/Manifest.php
+msgid "type names are lowercase snake, up to 64 characters"
+msgstr "tyyppien nimet ovat pieniä kirjaimia ja alaviivoja, enintään 64 merkkiä"
+
+#: morphic/src/Manifest.php
+msgid "upgrade operations are %s"
+msgstr "päivitystoimenpiteet ovat %s"
+
+#: morphic/src/Manifest.php
+msgid "write cost %1$d keys exceeds %2$d"
+msgstr "kirjoituskustannus %1$d avainta ylittää rajan %2$d"
+
+#: morphic/src/Migrate.php
+msgid "20 with %1$s = %2$s"
+msgstr "20 kohteella, joissa %1$s = %2$s"
+
+#: morphic/src/Migrate.php
+msgid "Author"
+msgstr "Tekijä"
+
+#: morphic/src/Migrate.php
+msgid "Content"
+msgstr "Sisältö"
+
+#: morphic/src/Migrate.php
+msgid "Excerpt"
+msgstr "Tiivistelmä"
+
+#: morphic/src/Migrate.php
+msgid "Featured image"
+msgstr "Esittelykuva"
+
+#: morphic/src/Migrate.php
+msgid "Original post"
+msgstr "Alkuperäinen kirjoitus"
+
+#: morphic/src/Migrate.php
+msgid "Published"
+msgstr "Julkaistu"
+
+#: morphic/src/Migrate.php
+msgid "Slug"
+msgstr "Tunnus"
+
+#: morphic/src/Migrate.php
+msgid "Status"
+msgstr "Tila"
+
+#: morphic/src/Migrate.php
+msgid "a model called %s already exists"
+msgstr "malli nimeltä %s on jo olemassa"
+
+#: morphic/src/Migrate.php
+msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
+msgstr "mallin nimen on alettava kirjaimella ja sisältää vain a–z, 0–9 ja _ (enintään 64 merkkiä)"
+
+#: morphic/src/Migrate.php
+msgid "no free prefix for %s"
+msgstr "kohteelle %s ei ole vapaata etuliitettä"
+
+#: morphic/src/Migrate.php
+msgid "post type %s cannot be imported"
+msgstr "artikkelityyppiä %s ei voi tuoda"
+
+#: morphic/src/Morphic.php
+msgid "no index of %s answers this query; add a filter for these fields"
+msgstr "mikään kohteen %s indeksi ei vastaa tähän kyselyyn; lisää suodatin näille kentille"
+
+#: morphic/src/OpenApi.php
+msgid "%s content API"
+msgstr "%s sisällön API"
+
+#: morphic/src/OpenApi.php
+msgid "Change some fields (send rev)"
+msgstr "Muuta joitakin kenttiä (lähetä rev)"
+
+#: morphic/src/OpenApi.php
+msgid "Comma separated relation and media field names."
+msgstr "Pilkulla erotetut suhde- ja mediakenttien nimet."
+
+#: morphic/src/OpenApi.php
+msgid "Create"
+msgstr "Luo"
+
+#: morphic/src/OpenApi.php
+msgid "Created"
+msgstr "Luotu"
+
+#: morphic/src/OpenApi.php
+msgid "Equality; fill a prefix of the index fields in order."
+msgstr "Yhtäsuuruus; täytä hakemiston kenttien alkuosa järjestyksessä."
+
+#: morphic/src/OpenApi.php
+msgid "Filter by %s"
+msgstr "Suodata kentän %s mukaan"
+
+#: morphic/src/OpenApi.php
+msgid "Full-text search"
+msgstr "Kokotekstihaku"
+
+#: morphic/src/OpenApi.php
+msgid "Generated by Morphic from the content models of this site. Writes are compare-and-swap on rev; send the rev you read."
+msgstr "Morphic luo tämän sivuston sisältömalleista. Kirjoitukset ovat ehdollisia rev-arvon suhteen: lähetä lukemasi rev."
+
+#: morphic/src/OpenApi.php
+msgid "Get by %s"
+msgstr "Hae kentän %s mukaan"
+
+#: morphic/src/OpenApi.php
+msgid "Get one"
+msgstr "Hae yksi"
+
+#: morphic/src/OpenApi.php
+msgid "Id, or the entry with ?expand=%s"
+msgstr "Tunnus tai merkintä, jossa ?expand=%s"
+
+#: morphic/src/OpenApi.php
+msgid "Idempotency key; a repeat returns the first result."
+msgstr "Idempotenssiavain; toisto palauttaa ensimmäisen tuloksen."
+
+#: morphic/src/OpenApi.php
+msgid "Invalid input"
+msgstr "Virheellinen syöte"
+
+#: morphic/src/OpenApi.php
+msgid "List %s"
+msgstr "Luettele %s"
+
+#: morphic/src/OpenApi.php
+msgid "Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
+msgstr "Mediakirjaston liitteen tunnus. Lisää ?expand=<field> saadaksesi URL-osoitteen, koot ja vaihtoehtoisen tekstin."
+
+#: morphic/src/OpenApi.php
+msgid "Move to the bin"
+msgstr "Siirrä roskakoriin"
+
+#: morphic/src/OpenApi.php
+msgid "Not allowed"
+msgstr "Ei sallittu"
+
+#: morphic/src/OpenApi.php
+msgid "Not found"
+msgstr "Ei löytynyt"
+
+#: morphic/src/OpenApi.php
+msgid "OK"
+msgstr "OK"
+
+#: morphic/src/OpenApi.php
+msgid "Range on the first index field after the equality prefix."
+msgstr "Väli hakemiston ensimmäisessä kentässä yhtäsuuruusosan jälkeen."
+
+#: morphic/src/OpenApi.php
+msgid "Replace data (send rev)"
+msgstr "Korvaa tiedot (lähetä rev)"
+
+#: morphic/src/OpenApi.php
+msgid "Required on update: the rev you read."
+msgstr "Vaaditaan päivityksessä: lukemasi rev."
+
+#: morphic/src/OpenApi.php
+msgid "Restore from the bin"
+msgstr "Palauta roskakorista"
+
+#: morphic/src/OpenApi.php
+msgid "Secret: reads return <redacted>."
+msgstr "Salainen: lukemat palauttavat arvon <redacted>."
+
+#: morphic/src/OpenApi.php
+msgid "Someone saved first; read again and retry"
+msgstr "Joku tallensi ensin; lue uudelleen ja yritä uudelleen"
+
+#: morphic/src/OpenApi.php
+msgid "Temporarily unavailable or index building; retry"
+msgstr "Väliaikaisesti pois käytöstä tai hakemistoa rakennetaan; yritä uudelleen"
+
+#: morphic/src/OpenApi.php
+msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
+msgstr "Unix-aika millisekunteina (ISO 8601 -merkkijonot hyväksytään kirjoituksessa)."
+
+#: morphic/src/OpenApi.php
+msgid "WordPress %s id"
+msgstr "WordPressin %s-tunnus"
+
+#: morphic/src/OpenApi.php
+msgid "WordPress username and an application password."
+msgstr "WordPress-käyttäjätunnus ja sovelluksen salasana."
+
+#: morphic/src/Registry.php
+msgid "%1$s %2$s.%3$s is %4$s"
+msgstr "%1$s %2$s.%3$s on %4$s"
+
+#: morphic/src/Registry.php
+msgid "%1$s is referenced by %2$s"
+msgstr "%2$s viittaa kohteeseen %1$s"
+
+#: morphic/src/Registry.php
+msgid "node %s"
+msgstr "solmu %s"
+
+#: morphic/src/Registry.php
+msgid "the database could not complete the request; see the server error log"
+msgstr "tietokanta ei pystynyt suorittamaan pyyntöä; katso palvelimen virhelokista"
+
+#: morphic/src/Registry.php
+msgid "the kind of a type never changes"
+msgstr "tyypin laji ei koskaan muutu"
+
+#: morphic/src/Registry.php
+msgid "the prefix of a type never changes"
+msgstr "tyypin etuliite ei koskaan muutu"
+
+#: morphic/src/Registry.php
+msgid "type %s"
+msgstr "tyyppi %s"
+
+#: morphic/src/Rest.php
+msgid "administrators only"
+msgstr "vain järjestelmänvalvojille"
+
+#: morphic/src/Rest.php
+msgid "history days is zero (keep forever) or more"
+msgstr "historian päivien määrä on nolla (säilytä ikuisesti) tai enemmän"
+
+#: morphic/src/Rest.php
+msgid "the request could not be completed; see the server error log"
+msgstr "pyyntöä ei voitu suorittaa; katso palvelimen virhelokista"
+
+#: morphic/src/Rest.php
+msgid "too many attempts; try again in a few minutes"
+msgstr "liian monta yritystä; yritä uudelleen muutaman minuutin kuluttua"
+
+#: morphic/src/Rest.php
+msgid "value is too long"
+msgstr "arvo on liian pitkä"
+
+#: morphic/src/Rest.php
+msgid "you may not read %s"
+msgstr "sinulla ei ole oikeutta lukea kohdetta %s"
+
+#: morphic/src/Singles.php
+msgid "%s is not a settings page"
+msgstr "%s ei ole asetussivu"
+
+#: morphic/src/Singles.php
+msgid "you may not update %s"
+msgstr "sinulla ei ole oikeutta päivittää kohdetta %s"
+
+#: morphic/src/Store.php
+msgid "%1$s and %2$s share a value of %3$s"
+msgstr "%1$s ja %2$s jakavat arvon %3$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no fulltext index on %2$s"
+msgstr "%1$s:lla ei ole kokotekstihakemistoa kentälle %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no index %2$s"
+msgstr "%1$s:lla ei ole hakemistoa %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no relation %2$s"
+msgstr "%1$s:lla ei ole suhdetta %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no unique rule %2$s"
+msgstr "%1$s:lla ei ole yksilöllisyyssääntöä %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s is at rev %2$s"
+msgstr "%1$s on revisiossa %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s is at rev %2$s, not %3$s"
+msgstr "%1$s on revisiossa %2$s, ei %3$s"
+
+#: morphic/src/Store.php
+msgid "%1$s links to %2$s, not %3$s"
+msgstr "%1$s linkittyy kohteeseen %2$s, ei kohteeseen %3$s"
+
+#: morphic/src/Store.php
+msgid "%1$s with that %2$s"
+msgstr "%1$s, jolla on tämä %2$s"
+
+#: morphic/src/Store.php
+msgid "%s does not exist"
+msgstr "%s ei ole olemassa"
+
+#: morphic/src/Store.php
+msgid "%s has no fulltext index"
+msgstr "%s:lla ei ole kokotekstihakemistoa"
+
+#: morphic/src/Store.php
+msgid "%s has no parent types"
+msgstr "%s:lla ei ole ylätyyppejä"
+
+#: morphic/src/Store.php
+msgid "%s is a number"
+msgstr "%s on numero"
+
+#: morphic/src/Store.php
+msgid "%s is a time"
+msgstr "%s on aika"
+
+#: morphic/src/Store.php
+msgid "%s is not a hashed secret"
+msgstr "%s ei ole tiivistetty salaisuus"
+
+#: morphic/src/Store.php
+msgid "%s is not a node id of a known type"
+msgstr "%s ei ole tunnetun tyypin solmutunnus"
+
+#: morphic/src/Store.php
+msgid "%s links to one node"
+msgstr "%s linkittyy yhteen solmuun"
+
+#: morphic/src/Store.php
+msgid "a %1$s cannot be under a %2$s"
+msgstr "%1$s ei voi olla kohteen %2$s alla"
+
+#: morphic/src/Store.php
+msgid "a %s stays under its partition root; set partition self to move it"
+msgstr "%s pysyy osiojuurensa alla; aseta partition self siirtääksesi sen"
+
+#: morphic/src/Store.php
+msgid "a delete sends the rev it read"
+msgstr "poisto lähettää lukemansa revisio"
+
+#: morphic/src/Store.php
+msgid "a node cannot be its own parent"
+msgstr "solmu ei voi olla oma ylätasonsa"
+
+#: morphic/src/Store.php
+msgid "a range needs the next field of the index after the equality prefix"
+msgstr "väli vaatii hakemiston seuraavan kentän yhtäsuuruusosan jälkeen"
+
+#: morphic/src/Store.php
+msgid "an update sends the rev it read"
+msgstr "päivitys lähettää lukemansa revisio"
+
+#: morphic/src/Store.php
+msgid "another %1$s already has this %2$s"
+msgstr "toisella %1$s:lla on jo tämä %2$s"
+
+#: morphic/src/Store.php
+msgid "cursor is not one this server issued"
+msgstr "osoitin ei ole tämän palvelimen myöntämä"
+
+#: morphic/src/Store.php
+msgid "delete a node before purging it"
+msgstr "poista solmu ennen sen tyhjentämistä"
+
+#: morphic/src/Store.php
+msgid "deleted node %s"
+msgstr "poistettu solmu %s"
+
+#: morphic/src/Store.php
+msgid "edge %s"
+msgstr "reuna %s"
+
+#: morphic/src/Store.php
+msgid "equality fields must be a prefix of %s"
+msgstr "yhtäsuuruuskenttien on oltava kohteen %s etuliite"
+
+#: morphic/src/Store.php
+msgid "getBy needs every field of %s"
+msgstr "getBy tarvitsee kaikki kohteen %s kentät"
+
+#: morphic/src/Store.php
+msgid "limit is 1 to %d"
+msgstr "raja on 1–%d"
+
+#: morphic/src/Store.php
+msgid "parent %s does not exist"
+msgstr "ylätaso %s ei ole olemassa"
+
+#: morphic/src/Store.php
+msgid "range operators are gt, gte, lt, lte"
+msgstr "välioperaattorit ovat gt, gte, lt, lte"
+
+#: morphic/src/Store.php
+msgid "request key %s was used concurrently"
+msgstr "pyynnön avain %s käytettiin samanaikaisesti"
+
+#: morphic/src/Store.php
+msgid "request keys are 1 to 128 characters"
+msgstr "pyyntöavaimet ovat 1–128 merkkiä pitkiä"
+
+#: morphic/src/Store.php
+msgid "restore the parent %s first"
+msgstr "palauta ensin ylätaso %s"
+
+#: morphic/src/Theme.php
+msgid "Morphic field"
+msgstr "Morphic-kenttä"
+
+#: morphic/src/Transfer.php
+msgid "import at most %d entries at once"
+msgstr "tuo enintään %d merkintää kerrallaan"
+
+#: morphic/src/Validator.php
+msgid "%1$s does not match %2$s"
+msgstr "%1$s ei vastaa kohdetta %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s has fewer than %2$s items"
+msgstr "%1$s:ssa on alle %2$s kohdetta"
+
+#: morphic/src/Validator.php
+msgid "%1$s has more than %2$s items"
+msgstr "%1$s:ssa on enemmän kuin %2$s kohdetta"
+
+#: morphic/src/Validator.php
+msgid "%1$s is above %2$s"
+msgstr "%1$s on suurempi kuin %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is below %2$s"
+msgstr "%1$s on pienempi kuin %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is larger than %2$s bytes"
+msgstr "%1$s on suurempi kuin %2$s tavua"
+
+#: morphic/src/Validator.php
+msgid "%1$s is longer than %2$s"
+msgstr "%1$s on pidempi kuin %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is one of %2$s"
+msgstr "%1$s on yksi seuraavista: %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is shorter than %2$s"
+msgstr "%1$s on lyhyempi kuin %2$s"
+
+#: morphic/src/Validator.php
+msgid "%s holds WordPress ids"
+msgstr "%s sisältää WordPress-tunnuksia"
+
+#: morphic/src/Validator.php
+msgid "%s is a color like #5b5bf6"
+msgstr "%s on väri, kuten #5b5bf6"
+
+#: morphic/src/Validator.php
+msgid "%s is a list"
+msgstr "%s on luettelo"
+
+#: morphic/src/Validator.php
+msgid "%s is a list of components"
+msgstr "%s on komponenttiluettelo"
+
+#: morphic/src/Validator.php
+msgid "%s is a media library attachment id"
+msgstr "%s on mediakirjaston liitetiedoston tunnus"
+
+#: morphic/src/Validator.php
+msgid "%s is a node id"
+msgstr "%s on solmun tunnus"
+
+#: morphic/src/Validator.php
+msgid "%s is a sealed field; sealing needs Morphic Pro"
+msgstr "%s on salattu kenttä; salaaminen vaatii Morphic Pro -version"
+
+#: morphic/src/Validator.php
+msgid "%s is a time in Unix milliseconds"
+msgstr "%s on aika Unix-millisekunteina"
+
+#: morphic/src/Validator.php
+msgid "%s is a time in Unix milliseconds or ISO 8601"
+msgstr "%s on aika Unix-millisekunteina tai ISO 8601 -muodossa"
+
+#: morphic/src/Validator.php
+msgid "%s is a web address starting with http:// or https://"
+msgstr "%s on web-osoite, joka alkaa http:// tai https://"
+
+#: morphic/src/Validator.php
+msgid "%s is a whole number"
+msgstr "%s on kokonaisluku"
+
+#: morphic/src/Validator.php
+msgid "%s is an object"
+msgstr "%s on objekti"
+
+#: morphic/src/Validator.php
+msgid "%s is not a media library attachment"
+msgstr "%s ei ole mediakirjaston liite"
+
+#: morphic/src/Validator.php
+msgid "%s is not one of the site languages"
+msgstr "%s ei ole yksi sivuston kielistä"
+
+#: morphic/src/Validator.php
+msgid "%s is not translatable"
+msgstr "%s ei ole käännettävissä"
+
+#: morphic/src/Validator.php
+msgid "%s is text"
+msgstr "%s on teksti"
+
+#: morphic/src/Validator.php
+msgid "%s is true or false"
+msgstr "%s on tosi tai epätosi"
+
+#: morphic/src/Validator.php
+msgid "%s links to more than 500 items"
+msgstr "%s linkittää yli 500 kohteeseen"
+
+#: morphic/src/Validator.php
+msgid "%s links to something that does not exist"
+msgstr "%s linkittää kohteeseen, jota ei ole"
+
+#: morphic/src/Validator.php
+msgid "%s nests too deep"
+msgstr "%s on sisäkkäin liian syvällä"
+
+#: morphic/src/Validator.php
+msgid "data is %1$d bytes; the limit is %2$d"
+msgstr "data on %1$d tavua; raja on %2$d"
+
+#: morphic/src/Validator.php
+msgid "each item names one of %s in __component"
+msgstr "jokainen kohde nimeää jonkin kohdista %s kentässä __component"
+
+#: morphic/src/Validator.php
+msgid "translations are an object keyed by language code"
+msgstr "käännökset ovat objekti, jonka avaimena on kielikoodi"
+
+#: morphic/src/Validator.php
+msgid "translations of %s are an object"
+msgstr "kohteen %s käännökset ovat objekti"
+
+#: morphic/src/Validator.php
+msgid "unknown kind %s"
+msgstr "tuntematon tyyppi %s"
+
+#: morphic/src/Webhooks.php
+msgid "%1$s answered %2$s for op %3$s"
+msgstr "%1$s vastasi %2$s operaatiolle %3$s"
+
+#: morphic/src/Webhooks.php
+msgid "HTTP %d"
+msgstr "HTTP %d"
+
+#: morphic/src/Webhooks.php
+msgid "webhook urls are public http or https urls"
+msgstr "webhook-osoitteiden on oltava julkisia http- tai https-osoitteita"
+
+#: plugin header
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+#: plugin header
+msgid "Custom fields, custom post types and relations in a visual builder. A fast ACF alternative with a REST API for headless sites."
+msgstr "Mukautetut kentät, mukautetut sisältötyypit ja suhteet visuaalisessa rakentajassa. Nopea ACF-vaihtoehto REST API:lla headless-sivustoille."
+
+
+msgid "Save"
+msgstr "Tallenna"
+
+msgid "Interface language"
+msgstr "Käyttöliittymän kieli"
+
+msgid "Language"
+msgstr "Kieli"
+
+msgid "Site default"
+msgstr "Sivuston oletus"
+
+msgid "English (United States)"
+msgstr "englanti (Yhdysvallat)"
+
+msgid "Changes the language of the Morphic admin screens for your user only."
+msgstr "Vaihtaa Morphicin hallintanäkymien kielen vain sinun käyttäjällesi."
+
+msgid "choose a language from the list"
+msgstr "valitse kieli luettelosta"

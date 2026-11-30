@@ -1,0 +1,863 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: morphic\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: morphic/morphic.php
+msgid "Every minute (Morphic)"
+msgstr "Elke minuut (Morphic)"
+
+#: morphic/morphic.php
+msgid "Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. Ask your host to switch to PHP 8.0 or newer."
+msgstr "Morphic heeft PHP 8.0 of nieuwer nodig. Deze site draait op PHP %s, dus Morphic is gepauzeerd. Vraag je hostingprovider om over te schakelen naar PHP 8.0 of nieuwer."
+
+#: morphic/src/Access.php
+msgid "you may not %1$s %2$s"
+msgstr "je mag %2$s niet %1$s"
+
+#: morphic/src/Admin.php
+msgid "Help"
+msgstr "Help"
+
+#: morphic/src/Admin.php
+msgid "Open"
+msgstr "Openen"
+
+#: morphic/src/Api.php
+msgid "search needs q"
+msgstr "zoeken vereist q"
+
+#: morphic/src/Api.php
+msgid "you may not see deleted %s"
+msgstr "je mag verwijderde %s niet zien"
+
+#: morphic/src/Attach.php
+msgid "Morphic fields were not saved: %s"
+msgstr "Morphic-velden zijn niet opgeslagen: %s"
+
+#: morphic/src/Attach.php
+msgid "you may not see the fields attached to this item"
+msgstr "je mag de velden van dit item niet zien"
+
+#: morphic/src/Failure.php
+msgid "%s not found"
+msgstr "%s niet gevonden"
+
+#: morphic/src/Frontend.php
+msgid "No"
+msgstr "Nee"
+
+#: morphic/src/Frontend.php
+msgid "No filter of %1$s matches this list. Turn on \"Filter by this field\" for: %2$s"
+msgstr "Geen filter van %1$s past bij deze lijst. Zet \"Filter op dit veld\" aan voor: %2$s"
+
+#: morphic/src/Frontend.php
+msgid "Nothing here yet."
+msgstr "Hier staat nog niets."
+
+#: morphic/src/Frontend.php
+msgid "Title"
+msgstr "Titel"
+
+#: morphic/src/Frontend.php
+msgid "Untitled"
+msgstr "Zonder titel"
+
+#: morphic/src/Frontend.php
+msgid "Yes"
+msgstr "Ja"
+
+#: morphic/src/Keys.php
+msgid "API key"
+msgstr "API-sleutel"
+
+#: morphic/src/Keys.php
+msgid "key %s"
+msgstr "sleutel %s"
+
+#: morphic/src/Languages.php
+msgid "at most 100 languages"
+msgstr "maximaal 100 talen"
+
+#: morphic/src/Languages.php
+msgid "keep at least one language"
+msgstr "houd minstens één taal over"
+
+#: morphic/src/Languages.php
+msgid "language codes look like en, fr or pt-br"
+msgstr "taalcodes zien eruit als en, fr of pt-br"
+
+#: morphic/src/Manifest.php
+msgid "%1$s is not a field of %2$s"
+msgstr "%1$s is geen veld van %2$s"
+
+#: morphic/src/Manifest.php
+msgid "%s is a system field"
+msgstr "%s is een systeemveld"
+
+#: morphic/src/Manifest.php
+msgid "%s is not an indexable field, relation or system field"
+msgstr "%s is geen indexeerbaar veld, relatie of systeemveld"
+
+#: morphic/src/Manifest.php
+msgid "%s is secret and cannot be indexed, sorted or grouped"
+msgstr "%s is geheim en kan niet worden geïndexeerd, gesorteerd of gegroepeerd"
+
+#: morphic/src/Manifest.php
+msgid "; sealed fields need Morphic Pro"
+msgstr "; afgeschermde velden vereisen Morphic Pro"
+
+#: morphic/src/Manifest.php
+msgid "a composite index has 2 to 4 fields"
+msgstr "een samengestelde index heeft 2 tot 4 velden"
+
+#: morphic/src/Manifest.php
+msgid "a dynamic zone lists its components"
+msgstr "een dynamische zone somt zijn componenten op"
+
+#: morphic/src/Manifest.php
+msgid "a field that links to several items cannot be a filter"
+msgstr "een veld dat naar meerdere items verwijst kan geen filter zijn"
+
+#: morphic/src/Manifest.php
+msgid "a list holds text, number, bool, time, enum, id, media or object"
+msgstr "een lijst bevat tekst, getal, bool, tijd, enum, id, media of object"
+
+#: morphic/src/Manifest.php
+msgid "a relation cannot share a name with a field"
+msgstr "een relatie kan geen naam delen met een veld"
+
+#: morphic/src/Manifest.php
+msgid "a relation names its target types"
+msgstr "een relatie noemt zijn doeltypen"
+
+#: morphic/src/Manifest.php
+msgid "access rules are lists"
+msgstr "toegangsregels zijn lijsten"
+
+#: morphic/src/Manifest.php
+msgid "an enum list lists its values"
+msgstr "een enumlijst somt zijn waarden op"
+
+#: morphic/src/Manifest.php
+msgid "an enum lists its values"
+msgstr "een enum somt zijn waarden op"
+
+#: morphic/src/Manifest.php
+msgid "an indexed list sets max of at most %d"
+msgstr "een geïndexeerde lijst stelt max in op maximaal %d"
+
+#: morphic/src/Manifest.php
+msgid "an ordered index needs max of at most %1$d; use fulltext"
+msgstr "een geordende index vereist een max van ten hoogste %1$d; gebruik volledige tekst"
+
+#: morphic/src/Manifest.php
+msgid "an upgrade step is a list of operations"
+msgstr "een upgradestap is een lijst met bewerkingen"
+
+#: morphic/src/Manifest.php
+msgid "at most %d composite indexes"
+msgstr "maximaal %d samengestelde indexen"
+
+#: morphic/src/Manifest.php
+msgid "at most %d fulltext fields"
+msgstr "maximaal %d velden voor volledige tekst"
+
+#: morphic/src/Manifest.php
+msgid "at most %d single-field indexes"
+msgstr "maximaal %d indexen op één veld"
+
+#: morphic/src/Manifest.php
+msgid "attached models need a filterable, unique number field called wpId"
+msgstr "gekoppelde modellen hebben een filterbaar, uniek getalveld met de naam wpId nodig"
+
+#: morphic/src/Manifest.php
+msgid "cardinality is one or many"
+msgstr "kardinaliteit is één of meerdere"
+
+#: morphic/src/Manifest.php
+msgid "choose posts, pages, users, a taxonomy or a post type"
+msgstr "kies berichten, pagina's, gebruikers, een taxonomie of een berichttype"
+
+#: morphic/src/Manifest.php
+msgid "choose what this field links to: posts, pages, users or terms"
+msgstr "kies waarnaar dit veld linkt: berichten, pagina's, gebruikers of termen"
+
+#: morphic/src/Manifest.php
+msgid "component %s does not exist"
+msgstr "component %s bestaat niet"
+
+#: morphic/src/Manifest.php
+msgid "field kind is one of %s"
+msgstr "veldsoort is een van %s"
+
+#: morphic/src/Manifest.php
+msgid "field names are lowerCamel"
+msgstr "veldnamen zijn lowerCamel"
+
+#: morphic/src/Manifest.php
+msgid "fields nest at most 8 levels"
+msgstr "velden zijn maximaal 8 niveaus diep"
+
+#: morphic/src/Manifest.php
+msgid "index name %s is used twice"
+msgstr "indexnaam %s wordt twee keer gebruikt"
+
+#: morphic/src/Manifest.php
+msgid "kind is one of %s"
+msgstr "soort is een van %s"
+
+#: morphic/src/Manifest.php
+msgid "maxBytes is 1 to %d"
+msgstr "maxBytes is 1 tot %d"
+
+#: morphic/src/Manifest.php
+msgid "normalise steps are trim, lower, upper, slug"
+msgstr "normaliseerstappen zijn trim, lower, upper, slug"
+
+#: morphic/src/Manifest.php
+msgid "only text fields can be secret"
+msgstr "alleen tekstvelden kunnen geheim zijn"
+
+#: morphic/src/Manifest.php
+msgid "only text, number, bool, time, enum, id and media are indexable"
+msgstr "alleen tekst, getal, bool, tijd, enum, id en media zijn indexeerbaar"
+
+#: morphic/src/Manifest.php
+msgid "only top-level fields can be secret"
+msgstr "alleen velden op het hoogste niveau kunnen geheim zijn"
+
+#: morphic/src/Manifest.php
+msgid "only top-level, non-secret content fields can be translated"
+msgstr "alleen velden op het hoogste niveau die niet geheim zijn, kunnen worden vertaald"
+
+#: morphic/src/Manifest.php
+msgid "parent type %s does not exist"
+msgstr "bovenliggend type %s bestaat niet"
+
+#: morphic/src/Manifest.php
+msgid "partition is self or parent"
+msgstr "partitie is zelf of bovenliggend"
+
+#: morphic/src/Manifest.php
+msgid "pattern is not a valid regular expression"
+msgstr "patroon is geen geldige reguliere expressie"
+
+#: morphic/src/Manifest.php
+msgid "prefix %1$s belongs to %2$s"
+msgstr "prefix %1$s hoort bij %2$s"
+
+#: morphic/src/Manifest.php
+msgid "prefix is exactly three lowercase letters"
+msgstr "prefix bestaat uit precies drie kleine letters"
+
+#: morphic/src/Manifest.php
+msgid "publishing needs an options field that has the value published"
+msgstr "publiceren vereist een optiesveld met de waarde gepubliceerd"
+
+#: morphic/src/Manifest.php
+msgid "relation %s must have cardinality one to be used here"
+msgstr "relatie %s moet kardinaliteit één hebben om hier te worden gebruikt"
+
+#: morphic/src/Manifest.php
+msgid "relation names are lowercase snake"
+msgstr "relatienamen gebruiken kleine letters met underscores"
+
+#: morphic/src/Manifest.php
+msgid "secret fields are not indexable"
+msgstr "geheime velden zijn niet indexeerbaar"
+
+#: morphic/src/Manifest.php
+msgid "secret fields cannot be unique"
+msgstr "geheime velden kunnen niet uniek zijn"
+
+#: morphic/src/Manifest.php
+msgid "secret is one of %1$s%2$s"
+msgstr "geheim is een van %1$s%2$s"
+
+#: morphic/src/Manifest.php
+msgid "target type %s does not exist"
+msgstr "doeltype %s bestaat niet"
+
+#: morphic/src/Manifest.php
+msgid "turn on \"Filter by this field\" for %s"
+msgstr "zet \"Filter op dit veld\" aan voor %s"
+
+#: morphic/src/Manifest.php
+msgid "type names are lowercase snake, up to 64 characters"
+msgstr "typenamen gebruiken kleine letters met underscores, tot 64 tekens"
+
+#: morphic/src/Manifest.php
+msgid "upgrade operations are %s"
+msgstr "upgradebewerkingen zijn %s"
+
+#: morphic/src/Manifest.php
+msgid "write cost %1$d keys exceeds %2$d"
+msgstr "schrijfkosten van %1$d sleutels overschrijden %2$d"
+
+#: morphic/src/Migrate.php
+msgid "20 with %1$s = %2$s"
+msgstr "20 met %1$s = %2$s"
+
+#: morphic/src/Migrate.php
+msgid "Author"
+msgstr "Auteur"
+
+#: morphic/src/Migrate.php
+msgid "Content"
+msgstr "Inhoud"
+
+#: morphic/src/Migrate.php
+msgid "Excerpt"
+msgstr "Samenvatting"
+
+#: morphic/src/Migrate.php
+msgid "Featured image"
+msgstr "Uitgelichte afbeelding"
+
+#: morphic/src/Migrate.php
+msgid "Original post"
+msgstr "Oorspronkelijk bericht"
+
+#: morphic/src/Migrate.php
+msgid "Published"
+msgstr "Gepubliceerd"
+
+#: morphic/src/Migrate.php
+msgid "Slug"
+msgstr "Slug"
+
+#: morphic/src/Migrate.php
+msgid "Status"
+msgstr "Status"
+
+#: morphic/src/Migrate.php
+msgid "a model called %s already exists"
+msgstr "er bestaat al een model met de naam %s"
+
+#: morphic/src/Migrate.php
+msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
+msgstr "model moet beginnen met een letter en mag alleen a-z, 0-9 en _ gebruiken (max 64)"
+
+#: morphic/src/Migrate.php
+msgid "no free prefix for %s"
+msgstr "geen vrij prefix voor %s"
+
+#: morphic/src/Migrate.php
+msgid "post type %s cannot be imported"
+msgstr "berichttype %s kan niet worden geïmporteerd"
+
+#: morphic/src/Morphic.php
+msgid "no index of %s answers this query; add a filter for these fields"
+msgstr "geen index van %s beantwoordt deze query; voeg een filter toe voor deze velden"
+
+#: morphic/src/OpenApi.php
+msgid "%s content API"
+msgstr "%s content-API"
+
+#: morphic/src/OpenApi.php
+msgid "Change some fields (send rev)"
+msgstr "Wijzig sommige velden (stuur rev)"
+
+#: morphic/src/OpenApi.php
+msgid "Comma separated relation and media field names."
+msgstr "Kommagescheiden namen van relatie- en mediavelden."
+
+#: morphic/src/OpenApi.php
+msgid "Create"
+msgstr "Aanmaken"
+
+#: morphic/src/OpenApi.php
+msgid "Created"
+msgstr "Aangemaakt"
+
+#: morphic/src/OpenApi.php
+msgid "Equality; fill a prefix of the index fields in order."
+msgstr "Gelijkheid; vul een voorvoegsel van de indexvelden in de juiste volgorde in."
+
+#: morphic/src/OpenApi.php
+msgid "Filter by %s"
+msgstr "Filteren op %s"
+
+#: morphic/src/OpenApi.php
+msgid "Full-text search"
+msgstr "Zoeken in volledige tekst"
+
+#: morphic/src/OpenApi.php
+msgid "Generated by Morphic from the content models of this site. Writes are compare-and-swap on rev; send the rev you read."
+msgstr "Gegenereerd door Morphic op basis van de contentmodellen van deze website. Schrijfacties werken met compare-and-swap op rev; stuur de rev die je hebt gelezen mee."
+
+#: morphic/src/OpenApi.php
+msgid "Get by %s"
+msgstr "Ophalen op %s"
+
+#: morphic/src/OpenApi.php
+msgid "Get one"
+msgstr "Eén ophalen"
+
+#: morphic/src/OpenApi.php
+msgid "Id, or the entry with ?expand=%s"
+msgstr "Id, of het item met ?expand=%s"
+
+#: morphic/src/OpenApi.php
+msgid "Idempotency key; a repeat returns the first result."
+msgstr "Idempotentiesleutel; een herhaling geeft het eerste resultaat terug."
+
+#: morphic/src/OpenApi.php
+msgid "Invalid input"
+msgstr "Ongeldige invoer"
+
+#: morphic/src/OpenApi.php
+msgid "List %s"
+msgstr "Lijst van %s"
+
+#: morphic/src/OpenApi.php
+msgid "Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
+msgstr "Id van de bijlage in de mediabibliotheek. Voeg ?expand=<field> toe voor url, formaten en alt-tekst."
+
+#: morphic/src/OpenApi.php
+msgid "Move to the bin"
+msgstr "Naar de prullenbak verplaatsen"
+
+#: morphic/src/OpenApi.php
+msgid "Not allowed"
+msgstr "Niet toegestaan"
+
+#: morphic/src/OpenApi.php
+msgid "Not found"
+msgstr "Niet gevonden"
+
+#: morphic/src/OpenApi.php
+msgid "OK"
+msgstr "OK"
+
+#: morphic/src/OpenApi.php
+msgid "Range on the first index field after the equality prefix."
+msgstr "Bereik op het eerste indexveld na het gelijkheidsvoorvoegsel."
+
+#: morphic/src/OpenApi.php
+msgid "Replace data (send rev)"
+msgstr "Gegevens vervangen (stuur rev mee)"
+
+#: morphic/src/OpenApi.php
+msgid "Required on update: the rev you read."
+msgstr "Verplicht bij bijwerken: de rev die je hebt gelezen."
+
+#: morphic/src/OpenApi.php
+msgid "Restore from the bin"
+msgstr "Herstellen uit de prullenbak"
+
+#: morphic/src/OpenApi.php
+msgid "Secret: reads return <redacted>."
+msgstr "Geheim: lezen geeft <redacted> terug."
+
+#: morphic/src/OpenApi.php
+msgid "Someone saved first; read again and retry"
+msgstr "Iemand heeft eerder opgeslagen; lees opnieuw en probeer het nogmaals"
+
+#: morphic/src/OpenApi.php
+msgid "Temporarily unavailable or index building; retry"
+msgstr "Tijdelijk niet beschikbaar of index wordt opgebouwd; probeer het opnieuw"
+
+#: morphic/src/OpenApi.php
+msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
+msgstr "Unixtijd in milliseconden (ISO 8601-tekst wordt bij schrijven geaccepteerd)."
+
+#: morphic/src/OpenApi.php
+msgid "WordPress %s id"
+msgstr "WordPress %s-id"
+
+#: morphic/src/OpenApi.php
+msgid "WordPress username and an application password."
+msgstr "WordPress-gebruikersnaam en een applicatiewachtwoord."
+
+#: morphic/src/Registry.php
+msgid "%1$s %2$s.%3$s is %4$s"
+msgstr "%1$s %2$s.%3$s is %4$s"
+
+#: morphic/src/Registry.php
+msgid "%1$s is referenced by %2$s"
+msgstr "%1$s wordt verwezen door %2$s"
+
+#: morphic/src/Registry.php
+msgid "node %s"
+msgstr "knooppunt %s"
+
+#: morphic/src/Registry.php
+msgid "the database could not complete the request; see the server error log"
+msgstr "de database kon het verzoek niet voltooien; zie het serverfoutlogboek"
+
+#: morphic/src/Registry.php
+msgid "the kind of a type never changes"
+msgstr "het soort van een type wijzigt nooit"
+
+#: morphic/src/Registry.php
+msgid "the prefix of a type never changes"
+msgstr "het voorvoegsel van een type wijzigt nooit"
+
+#: morphic/src/Registry.php
+msgid "type %s"
+msgstr "type %s"
+
+#: morphic/src/Rest.php
+msgid "administrators only"
+msgstr "alleen beheerders"
+
+#: morphic/src/Rest.php
+msgid "history days is zero (keep forever) or more"
+msgstr "het aantal dagen geschiedenis is nul (voor altijd bewaren) of meer"
+
+#: morphic/src/Rest.php
+msgid "the request could not be completed; see the server error log"
+msgstr "het verzoek kon niet worden voltooid; zie het serverfoutlogboek"
+
+#: morphic/src/Rest.php
+msgid "too many attempts; try again in a few minutes"
+msgstr "te veel pogingen; probeer het over enkele minuten opnieuw"
+
+#: morphic/src/Rest.php
+msgid "value is too long"
+msgstr "waarde is te lang"
+
+#: morphic/src/Rest.php
+msgid "you may not read %s"
+msgstr "je mag %s niet lezen"
+
+#: morphic/src/Singles.php
+msgid "%s is not a settings page"
+msgstr "%s is geen instellingenpagina"
+
+#: morphic/src/Singles.php
+msgid "you may not update %s"
+msgstr "je mag %s niet bijwerken"
+
+#: morphic/src/Store.php
+msgid "%1$s and %2$s share a value of %3$s"
+msgstr "%1$s en %2$s delen de waarde %3$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no fulltext index on %2$s"
+msgstr "%1$s heeft geen volledige-tekstindex op %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no index %2$s"
+msgstr "%1$s heeft geen index %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no relation %2$s"
+msgstr "%1$s heeft geen relatie %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no unique rule %2$s"
+msgstr "%1$s heeft geen unieke regel %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s is at rev %2$s"
+msgstr "%1$s staat op rev %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s is at rev %2$s, not %3$s"
+msgstr "%1$s staat op rev %2$s, niet op %3$s"
+
+#: morphic/src/Store.php
+msgid "%1$s links to %2$s, not %3$s"
+msgstr "%1$s verwijst naar %2$s, niet naar %3$s"
+
+#: morphic/src/Store.php
+msgid "%1$s with that %2$s"
+msgstr "%1$s met die %2$s"
+
+#: morphic/src/Store.php
+msgid "%s does not exist"
+msgstr "%s bestaat niet"
+
+#: morphic/src/Store.php
+msgid "%s has no fulltext index"
+msgstr "%s heeft geen volledige-tekstindex"
+
+#: morphic/src/Store.php
+msgid "%s has no parent types"
+msgstr "%s heeft geen bovenliggende typen"
+
+#: morphic/src/Store.php
+msgid "%s is a number"
+msgstr "%s is een getal"
+
+#: morphic/src/Store.php
+msgid "%s is a time"
+msgstr "%s is een tijd"
+
+#: morphic/src/Store.php
+msgid "%s is not a hashed secret"
+msgstr "%s is geen gehashte geheime waarde"
+
+#: morphic/src/Store.php
+msgid "%s is not a node id of a known type"
+msgstr "%s is geen knooppunt-id van een bekend type"
+
+#: morphic/src/Store.php
+msgid "%s links to one node"
+msgstr "%s verwijst naar één knooppunt"
+
+#: morphic/src/Store.php
+msgid "a %1$s cannot be under a %2$s"
+msgstr "een %1$s kan niet onder een %2$s staan"
+
+#: morphic/src/Store.php
+msgid "a %s stays under its partition root; set partition self to move it"
+msgstr "een %s blijft onder zijn partitiewortel; zet partition op self om het te verplaatsen"
+
+#: morphic/src/Store.php
+msgid "a delete sends the rev it read"
+msgstr "een verwijdering stuurt de rev die je hebt gelezen"
+
+#: morphic/src/Store.php
+msgid "a node cannot be its own parent"
+msgstr "een knooppunt kan niet zijn eigen bovenliggende knooppunt zijn"
+
+#: morphic/src/Store.php
+msgid "a range needs the next field of the index after the equality prefix"
+msgstr "een bereik heeft het volgende veld van de index na het gelijkheidsvoorvoegsel nodig"
+
+#: morphic/src/Store.php
+msgid "an update sends the rev it read"
+msgstr "een bijwerking stuurt de rev die je hebt gelezen"
+
+#: morphic/src/Store.php
+msgid "another %1$s already has this %2$s"
+msgstr "een andere %1$s heeft deze %2$s al"
+
+#: morphic/src/Store.php
+msgid "cursor is not one this server issued"
+msgstr "cursor is niet door deze server uitgegeven"
+
+#: morphic/src/Store.php
+msgid "delete a node before purging it"
+msgstr "verwijder een knooppunt voordat je het definitief wist"
+
+#: morphic/src/Store.php
+msgid "deleted node %s"
+msgstr "verwijderd knooppunt %s"
+
+#: morphic/src/Store.php
+msgid "edge %s"
+msgstr "verbinding %s"
+
+#: morphic/src/Store.php
+msgid "equality fields must be a prefix of %s"
+msgstr "gelijkheidsvelden moeten een voorvoegsel van %s zijn"
+
+#: morphic/src/Store.php
+msgid "getBy needs every field of %s"
+msgstr "getBy heeft elk veld van %s nodig"
+
+#: morphic/src/Store.php
+msgid "limit is 1 to %d"
+msgstr "limiet is 1 tot %d"
+
+#: morphic/src/Store.php
+msgid "parent %s does not exist"
+msgstr "bovenliggend %s bestaat niet"
+
+#: morphic/src/Store.php
+msgid "range operators are gt, gte, lt, lte"
+msgstr "bereikoperators zijn gt, gte, lt, lte"
+
+#: morphic/src/Store.php
+msgid "request key %s was used concurrently"
+msgstr "verzoeksleutel %s is gelijktijdig gebruikt"
+
+#: morphic/src/Store.php
+msgid "request keys are 1 to 128 characters"
+msgstr "verzoeksleutels zijn 1 tot 128 tekens"
+
+#: morphic/src/Store.php
+msgid "restore the parent %s first"
+msgstr "herstel eerst het bovenliggende %s"
+
+#: morphic/src/Theme.php
+msgid "Morphic field"
+msgstr "Morphic-veld"
+
+#: morphic/src/Transfer.php
+msgid "import at most %d entries at once"
+msgstr "importeer maximaal %d items tegelijk"
+
+#: morphic/src/Validator.php
+msgid "%1$s does not match %2$s"
+msgstr "%1$s komt niet overeen met %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s has fewer than %2$s items"
+msgstr "%1$s heeft minder dan %2$s items"
+
+#: morphic/src/Validator.php
+msgid "%1$s has more than %2$s items"
+msgstr "%1$s heeft meer dan %2$s items"
+
+#: morphic/src/Validator.php
+msgid "%1$s is above %2$s"
+msgstr "%1$s is hoger dan %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is below %2$s"
+msgstr "%1$s is lager dan %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is larger than %2$s bytes"
+msgstr "%1$s is groter dan %2$s bytes"
+
+#: morphic/src/Validator.php
+msgid "%1$s is longer than %2$s"
+msgstr "%1$s is langer dan %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is one of %2$s"
+msgstr "%1$s is een van %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is shorter than %2$s"
+msgstr "%1$s is korter dan %2$s"
+
+#: morphic/src/Validator.php
+msgid "%s holds WordPress ids"
+msgstr "%s bevat WordPress-id's"
+
+#: morphic/src/Validator.php
+msgid "%s is a color like #5b5bf6"
+msgstr "%s is een kleur zoals #5b5bf6"
+
+#: morphic/src/Validator.php
+msgid "%s is a list"
+msgstr "%s is een lijst"
+
+#: morphic/src/Validator.php
+msgid "%s is a list of components"
+msgstr "%s is een lijst met componenten"
+
+#: morphic/src/Validator.php
+msgid "%s is a media library attachment id"
+msgstr "%s is een bijlage-id uit de mediabibliotheek"
+
+#: morphic/src/Validator.php
+msgid "%s is a node id"
+msgstr "%s is een knooppunt-id"
+
+#: morphic/src/Validator.php
+msgid "%s is a sealed field; sealing needs Morphic Pro"
+msgstr "%s is een afgeschermd veld; afschermen vereist Morphic Pro"
+
+#: morphic/src/Validator.php
+msgid "%s is a time in Unix milliseconds"
+msgstr "%s is een tijd in Unix-milliseconden"
+
+#: morphic/src/Validator.php
+msgid "%s is a time in Unix milliseconds or ISO 8601"
+msgstr "%s is een tijd in Unix-milliseconden of ISO 8601"
+
+#: morphic/src/Validator.php
+msgid "%s is a web address starting with http:// or https://"
+msgstr "%s is een webadres dat begint met http:// of https://"
+
+#: morphic/src/Validator.php
+msgid "%s is a whole number"
+msgstr "%s is een geheel getal"
+
+#: morphic/src/Validator.php
+msgid "%s is an object"
+msgstr "%s is een object"
+
+#: morphic/src/Validator.php
+msgid "%s is not a media library attachment"
+msgstr "%s is geen bijlage uit de mediabibliotheek"
+
+#: morphic/src/Validator.php
+msgid "%s is not one of the site languages"
+msgstr "%s is geen van de website-talen"
+
+#: morphic/src/Validator.php
+msgid "%s is not translatable"
+msgstr "%s is niet vertaalbaar"
+
+#: morphic/src/Validator.php
+msgid "%s is text"
+msgstr "%s is tekst"
+
+#: morphic/src/Validator.php
+msgid "%s is true or false"
+msgstr "%s is waar of onwaar"
+
+#: morphic/src/Validator.php
+msgid "%s links to more than 500 items"
+msgstr "%s verwijst naar meer dan 500 items"
+
+#: morphic/src/Validator.php
+msgid "%s links to something that does not exist"
+msgstr "%s verwijst naar iets dat niet bestaat"
+
+#: morphic/src/Validator.php
+msgid "%s nests too deep"
+msgstr "%s is te diep genest"
+
+#: morphic/src/Validator.php
+msgid "data is %1$d bytes; the limit is %2$d"
+msgstr "gegevens zijn %1$d bytes; de limiet is %2$d"
+
+#: morphic/src/Validator.php
+msgid "each item names one of %s in __component"
+msgstr "elk item noemt een van %s in __component"
+
+#: morphic/src/Validator.php
+msgid "translations are an object keyed by language code"
+msgstr "vertalingen zijn een object met taalcodes als sleutel"
+
+#: morphic/src/Validator.php
+msgid "translations of %s are an object"
+msgstr "vertalingen van %s zijn een object"
+
+#: morphic/src/Validator.php
+msgid "unknown kind %s"
+msgstr "onbekend type %s"
+
+#: morphic/src/Webhooks.php
+msgid "%1$s answered %2$s for op %3$s"
+msgstr "%1$s antwoordde %2$s op bewerking %3$s"
+
+#: morphic/src/Webhooks.php
+msgid "HTTP %d"
+msgstr "HTTP %d"
+
+#: morphic/src/Webhooks.php
+msgid "webhook urls are public http or https urls"
+msgstr "webhook-urls moeten openbare http- of https-urls zijn"
+
+#: plugin header
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptieve Content Engine"
+
+#: plugin header
+msgid "Custom fields, custom post types and relations in a visual builder. A fast ACF alternative with a REST API for headless sites."
+msgstr "Aangepaste velden, modellen en relaties in een visuele builder. Een snel alternatief voor ACF met een REST API voor headless websites."
+
+
+msgid "Interface language"
+msgstr "Interfacetaal"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Site default"
+msgstr "Standaard van de site"
+
+msgid "English (United States)"
+msgstr "Engels (Verenigde Staten)"
+
+msgid "Changes the language of the Morphic admin screens for your user only."
+msgstr "Wijzigt de taal van de Morphic-beheerschermen alleen voor jouw gebruiker."
+
+msgid "choose a language from the list"
+msgstr "kies een taal uit de lijst"

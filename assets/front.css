@@ -1,0 +1,19 @@
+.morphic-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin:1.5em 0}
+.morphic-card{border:1px solid rgba(0,0,0,.1);border-radius:10px;padding:18px}
+.morphic-card-title{margin:0 0 .6em;font-size:1.15em}
+.morphic-field{margin:0 0 .8em}
+.morphic-label{display:block;font-size:.8em;opacity:.65;text-transform:uppercase;letter-spacing:.04em}
+.morphic-table{width:100%;border-collapse:collapse}
+.morphic-table th,.morphic-table td{padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);text-align:left}
+.morphic-list{padding-left:1.2em}
+.morphic-error{padding:10px 12px;border-left:3px solid #c9372c;background:rgba(201,55,44,.08)}
+.morphic-json{white-space:pre-wrap;font-size:.85em}
+.morphic-next{display:inline-block;margin-top:1em}
+dl.morphic-fields{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:.55em 1.5em;margin:1.5em 0;padding:1em 0;border-top:1px solid currentColor;border-bottom:1px solid currentColor;border-color:rgba(127,127,127,.25)}
+dl.morphic-fields .morphic-field{display:contents}
+dl.morphic-fields dt.morphic-label{display:block;margin:0;font-size:.85em;opacity:.7;text-transform:none;letter-spacing:0}
+dl.morphic-fields dd.morphic-value{margin:0}
+.morphic-body>*:first-child{margin-top:0}
+.morphic-block{margin:1.5em 0}
+.morphic-block .morphic-field{margin:0 0 .4em}
+.morphic-block .morphic-label{display:inline;text-transform:none;letter-spacing:0;font-size:.9em;opacity:.7;margin-right:.4em}

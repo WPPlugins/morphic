@@ -1,0 +1,866 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: morphic\n"
+"Language: ro_RO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : ((n == 0 || (n % 100 > 0 && n % 100 < 20)) ? 1 : 2);\n"
+
+#: morphic/morphic.php
+msgid "Every minute (Morphic)"
+msgstr "În fiecare minut (Morphic)"
+
+#: morphic/morphic.php
+msgid "Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. Ask your host to switch to PHP 8.0 or newer."
+msgstr "Morphic necesită PHP 8.0 sau o versiune mai nouă. Acest site rulează PHP %s, prin urmare Morphic este suspendat. Solicitați furnizorului de găzduire trecerea la PHP 8.0 sau o versiune mai nouă."
+
+#: morphic/src/Access.php
+msgid "you may not %1$s %2$s"
+msgstr "nu aveți voie să %1$s %2$s"
+
+#: morphic/src/Admin.php
+msgid "Help"
+msgstr "Ajutor"
+
+#: morphic/src/Admin.php
+msgid "Open"
+msgstr "Deschide"
+
+#: morphic/src/Api.php
+msgid "search needs q"
+msgstr "căutarea necesită parametrul q"
+
+#: morphic/src/Api.php
+msgid "you may not see deleted %s"
+msgstr "nu aveți voie să vedeți %s șterse"
+
+#: morphic/src/Attach.php
+msgid "Morphic fields were not saved: %s"
+msgstr "Câmpurile Morphic nu au fost salvate: %s"
+
+#: morphic/src/Attach.php
+msgid "you may not see the fields attached to this item"
+msgstr "nu aveți voie să vedeți câmpurile atașate acestui element"
+
+#: morphic/src/Failure.php
+msgid "%s not found"
+msgstr "%s nu a fost găsit"
+
+#: morphic/src/Frontend.php
+msgid "No"
+msgstr "Nu"
+
+#: morphic/src/Frontend.php
+msgid "No filter of %1$s matches this list. Turn on \"Filter by this field\" for: %2$s"
+msgstr "Niciun filtru de %1$s nu se potrivește cu această listă. Activați „Filtrează după acest câmp” pentru: %2$s"
+
+#: morphic/src/Frontend.php
+msgid "Nothing here yet."
+msgstr "Nimic aici încă."
+
+#: morphic/src/Frontend.php
+msgid "Title"
+msgstr "Titlu"
+
+#: morphic/src/Frontend.php
+msgid "Untitled"
+msgstr "Fără titlu"
+
+#: morphic/src/Frontend.php
+msgid "Yes"
+msgstr "Da"
+
+#: morphic/src/Keys.php
+msgid "API key"
+msgstr "Cheie API"
+
+#: morphic/src/Keys.php
+msgid "key %s"
+msgstr "cheia %s"
+
+#: morphic/src/Languages.php
+msgid "at most 100 languages"
+msgstr "cel mult 100 de limbi"
+
+#: morphic/src/Languages.php
+msgid "keep at least one language"
+msgstr "păstrați cel puțin o limbă"
+
+#: morphic/src/Languages.php
+msgid "language codes look like en, fr or pt-br"
+msgstr "codurile de limbă arată ca en, fr sau pt-br"
+
+#: morphic/src/Manifest.php
+msgid "%1$s is not a field of %2$s"
+msgstr "%1$s nu este un câmp din %2$s"
+
+#: morphic/src/Manifest.php
+msgid "%s is a system field"
+msgstr "%s este un câmp de sistem"
+
+#: morphic/src/Manifest.php
+msgid "%s is not an indexable field, relation or system field"
+msgstr "%s nu este un câmp, o relație sau un câmp de sistem care poate fi indexat"
+
+#: morphic/src/Manifest.php
+msgid "%s is secret and cannot be indexed, sorted or grouped"
+msgstr "%s este secret și nu poate fi indexat, sortat sau grupat"
+
+#: morphic/src/Manifest.php
+msgid "; sealed fields need Morphic Pro"
+msgstr "; câmpurile criptate necesită Morphic Pro"
+
+#: morphic/src/Manifest.php
+msgid "a composite index has 2 to 4 fields"
+msgstr "un index compus are între 2 și 4 câmpuri"
+
+#: morphic/src/Manifest.php
+msgid "a dynamic zone lists its components"
+msgstr "o zonă dinamică își enumeră componentele"
+
+#: morphic/src/Manifest.php
+msgid "a field that links to several items cannot be a filter"
+msgstr "un câmp care leagă mai multe elemente nu poate fi un filtru"
+
+#: morphic/src/Manifest.php
+msgid "a list holds text, number, bool, time, enum, id, media or object"
+msgstr "o listă conține text, număr, bool, timp, enum, id, media sau obiect"
+
+#: morphic/src/Manifest.php
+msgid "a relation cannot share a name with a field"
+msgstr "o relație nu poate avea același nume ca un câmp"
+
+#: morphic/src/Manifest.php
+msgid "a relation names its target types"
+msgstr "o relație își numește tipurile țintă"
+
+#: morphic/src/Manifest.php
+msgid "access rules are lists"
+msgstr "regulile de acces sunt liste"
+
+#: morphic/src/Manifest.php
+msgid "an enum list lists its values"
+msgstr "o listă enum își enumeră valorile"
+
+#: morphic/src/Manifest.php
+msgid "an enum lists its values"
+msgstr "un enum își enumeră valorile"
+
+#: morphic/src/Manifest.php
+msgid "an indexed list sets max of at most %d"
+msgstr "o listă indexată setează un max de cel mult %d"
+
+#: morphic/src/Manifest.php
+msgid "an ordered index needs max of at most %1$d; use fulltext"
+msgstr "un index ordonat necesită un max de cel mult %1$d; folosiți fulltext"
+
+#: morphic/src/Manifest.php
+msgid "an upgrade step is a list of operations"
+msgstr "un pas de actualizare este o listă de operații"
+
+#: morphic/src/Manifest.php
+msgid "at most %d composite indexes"
+msgstr "cel mult %d indecși compuși"
+
+#: morphic/src/Manifest.php
+msgid "at most %d fulltext fields"
+msgstr "cel mult %d câmpuri fulltext"
+
+#: morphic/src/Manifest.php
+msgid "at most %d single-field indexes"
+msgstr "cel mult %d indecși pe un singur câmp"
+
+#: morphic/src/Manifest.php
+msgid "attached models need a filterable, unique number field called wpId"
+msgstr "modelele atașate necesită un câmp numeric filtrabil și unic, numit wpId"
+
+#: morphic/src/Manifest.php
+msgid "cardinality is one or many"
+msgstr "cardinalitatea este una sau multe"
+
+#: morphic/src/Manifest.php
+msgid "choose posts, pages, users, a taxonomy or a post type"
+msgstr "alegeți articole, pagini, utilizatori, o taxonomie sau un tip de articol"
+
+#: morphic/src/Manifest.php
+msgid "choose what this field links to: posts, pages, users or terms"
+msgstr "alegeți ce leagă acest câmp: articole, pagini, utilizatori sau termeni"
+
+#: morphic/src/Manifest.php
+msgid "component %s does not exist"
+msgstr "componenta %s nu există"
+
+#: morphic/src/Manifest.php
+msgid "field kind is one of %s"
+msgstr "tipul de câmp trebuie să fie unul dintre %s"
+
+#: morphic/src/Manifest.php
+msgid "field names are lowerCamel"
+msgstr "numele câmpurilor sunt în lowerCamel"
+
+#: morphic/src/Manifest.php
+msgid "fields nest at most 8 levels"
+msgstr "câmpurile se pot imbrica pe cel mult 8 niveluri"
+
+#: morphic/src/Manifest.php
+msgid "index name %s is used twice"
+msgstr "numele indexului %s este folosit de două ori"
+
+#: morphic/src/Manifest.php
+msgid "kind is one of %s"
+msgstr "tipul trebuie să fie unul dintre %s"
+
+#: morphic/src/Manifest.php
+msgid "maxBytes is 1 to %d"
+msgstr "maxBytes este între 1 și %d"
+
+#: morphic/src/Manifest.php
+msgid "normalise steps are trim, lower, upper, slug"
+msgstr "pașii de normalizare sunt trim, lower, upper, slug"
+
+#: morphic/src/Manifest.php
+msgid "only text fields can be secret"
+msgstr "doar câmpurile text pot fi secrete"
+
+#: morphic/src/Manifest.php
+msgid "only text, number, bool, time, enum, id and media are indexable"
+msgstr "doar text, număr, bool, timp, enum, id și media pot fi indexate"
+
+#: morphic/src/Manifest.php
+msgid "only top-level fields can be secret"
+msgstr "doar câmpurile de nivel superior pot fi secrete"
+
+#: morphic/src/Manifest.php
+msgid "only top-level, non-secret content fields can be translated"
+msgstr "doar câmpurile de conținut de nivel superior, care nu sunt secrete, pot fi traduse"
+
+#: morphic/src/Manifest.php
+msgid "parent type %s does not exist"
+msgstr "tipul părinte %s nu există"
+
+#: morphic/src/Manifest.php
+msgid "partition is self or parent"
+msgstr "partiția este self sau parent"
+
+#: morphic/src/Manifest.php
+msgid "pattern is not a valid regular expression"
+msgstr "expresia regulată nu este validă"
+
+#: morphic/src/Manifest.php
+msgid "prefix %1$s belongs to %2$s"
+msgstr "prefixul %1$s aparține lui %2$s"
+
+#: morphic/src/Manifest.php
+msgid "prefix is exactly three lowercase letters"
+msgstr "prefixul are exact trei litere mici"
+
+#: morphic/src/Manifest.php
+msgid "publishing needs an options field that has the value published"
+msgstr "publicarea necesită un câmp de opțiuni cu valoarea published"
+
+#: morphic/src/Manifest.php
+msgid "relation %s must have cardinality one to be used here"
+msgstr "relația %s trebuie să aibă cardinalitate unu pentru a fi folosită aici"
+
+#: morphic/src/Manifest.php
+msgid "relation names are lowercase snake"
+msgstr "numele relațiilor sunt în lowercase snake"
+
+#: morphic/src/Manifest.php
+msgid "secret fields are not indexable"
+msgstr "câmpurile secrete nu pot fi indexate"
+
+#: morphic/src/Manifest.php
+msgid "secret fields cannot be unique"
+msgstr "câmpurile secrete nu pot fi unice"
+
+#: morphic/src/Manifest.php
+msgid "secret is one of %1$s%2$s"
+msgstr "secret trebuie să fie unul dintre %1$s%2$s"
+
+#: morphic/src/Manifest.php
+msgid "target type %s does not exist"
+msgstr "tipul țintă %s nu există"
+
+#: morphic/src/Manifest.php
+msgid "turn on \"Filter by this field\" for %s"
+msgstr "activați „Filtrează după acest câmp” pentru %s"
+
+#: morphic/src/Manifest.php
+msgid "type names are lowercase snake, up to 64 characters"
+msgstr "numele tipurilor sunt în lowercase snake, de cel mult 64 de caractere"
+
+#: morphic/src/Manifest.php
+msgid "upgrade operations are %s"
+msgstr "operațiile de actualizare sunt %s"
+
+#: morphic/src/Manifest.php
+msgid "write cost %1$d keys exceeds %2$d"
+msgstr "costul de scriere de %1$d chei depășește %2$d"
+
+#: morphic/src/Migrate.php
+msgid "20 with %1$s = %2$s"
+msgstr "20 cu %1$s = %2$s"
+
+#: morphic/src/Migrate.php
+msgid "Author"
+msgstr "Autor"
+
+#: morphic/src/Migrate.php
+msgid "Content"
+msgstr "Conținut"
+
+#: morphic/src/Migrate.php
+msgid "Excerpt"
+msgstr "Extras"
+
+#: morphic/src/Migrate.php
+msgid "Featured image"
+msgstr "Imagine reprezentativă"
+
+#: morphic/src/Migrate.php
+msgid "Original post"
+msgstr "Articol original"
+
+#: morphic/src/Migrate.php
+msgid "Published"
+msgstr "Publicat"
+
+#: morphic/src/Migrate.php
+msgid "Slug"
+msgstr "Slug"
+
+#: morphic/src/Migrate.php
+msgid "Status"
+msgstr "Stare"
+
+#: morphic/src/Migrate.php
+msgid "a model called %s already exists"
+msgstr "un model numit %s există deja"
+
+#: morphic/src/Migrate.php
+msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
+msgstr "modelul trebuie să înceapă cu o literă și să conțină doar a-z, 0-9 și _ (max 64)"
+
+#: morphic/src/Migrate.php
+msgid "no free prefix for %s"
+msgstr "nu există un prefix liber pentru %s"
+
+#: morphic/src/Migrate.php
+msgid "post type %s cannot be imported"
+msgstr "tipul de articol %s nu poate fi importat"
+
+#: morphic/src/Morphic.php
+msgid "no index of %s answers this query; add a filter for these fields"
+msgstr "niciun index al lui %s nu răspunde acestei interogări; adăugați un filtru pentru aceste câmpuri"
+
+#: morphic/src/OpenApi.php
+msgid "%s content API"
+msgstr "API de conținut %s"
+
+#: morphic/src/OpenApi.php
+msgid "Change some fields (send rev)"
+msgstr "Modificați unele câmpuri (trimiteți rev)"
+
+#: morphic/src/OpenApi.php
+msgid "Comma separated relation and media field names."
+msgstr "Numele câmpurilor de relație și media, separate prin virgulă."
+
+#: morphic/src/OpenApi.php
+msgid "Create"
+msgstr "Creează"
+
+#: morphic/src/OpenApi.php
+msgid "Created"
+msgstr "Creat"
+
+#: morphic/src/OpenApi.php
+msgid "Equality; fill a prefix of the index fields in order."
+msgstr "Egalitate; completați un prefix al câmpurilor indexului, în ordine."
+
+#: morphic/src/OpenApi.php
+msgid "Filter by %s"
+msgstr "Filtrează după %s"
+
+#: morphic/src/OpenApi.php
+msgid "Full-text search"
+msgstr "Căutare full-text"
+
+#: morphic/src/OpenApi.php
+msgid "Generated by Morphic from the content models of this site. Writes are compare-and-swap on rev; send the rev you read."
+msgstr "Generat de Morphic din modelele de conținut ale acestui site. Scrierile verifică rev-ul (compare-and-swap); trimiteți rev-ul pe care l-ați citit."
+
+#: morphic/src/OpenApi.php
+msgid "Get by %s"
+msgstr "Obține după %s"
+
+#: morphic/src/OpenApi.php
+msgid "Get one"
+msgstr "Obține unul"
+
+#: morphic/src/OpenApi.php
+msgid "Id, or the entry with ?expand=%s"
+msgstr "ID, sau intrarea cu ?expand=%s"
+
+#: morphic/src/OpenApi.php
+msgid "Idempotency key; a repeat returns the first result."
+msgstr "Cheie de idempotență; o repetare returnează primul rezultat."
+
+#: morphic/src/OpenApi.php
+msgid "Invalid input"
+msgstr "Date de intrare nevalide"
+
+#: morphic/src/OpenApi.php
+msgid "List %s"
+msgstr "Listează %s"
+
+#: morphic/src/OpenApi.php
+msgid "Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
+msgstr "ID-ul atașamentului din biblioteca media. Adăugați ?expand=<field> pentru url, dimensiuni și text alternativ."
+
+#: morphic/src/OpenApi.php
+msgid "Move to the bin"
+msgstr "Mută în coșul de gunoi"
+
+#: morphic/src/OpenApi.php
+msgid "Not allowed"
+msgstr "Neautorizat"
+
+#: morphic/src/OpenApi.php
+msgid "Not found"
+msgstr "Negăsit"
+
+#: morphic/src/OpenApi.php
+msgid "OK"
+msgstr "OK"
+
+#: morphic/src/OpenApi.php
+msgid "Range on the first index field after the equality prefix."
+msgstr "Interval pe primul câmp al indexului după prefixul de egalitate."
+
+#: morphic/src/OpenApi.php
+msgid "Replace data (send rev)"
+msgstr "Înlocuiește datele (trimiteți rev)"
+
+#: morphic/src/OpenApi.php
+msgid "Required on update: the rev you read."
+msgstr "Obligatoriu la actualizare: rev-ul pe care l-ați citit."
+
+#: morphic/src/OpenApi.php
+msgid "Restore from the bin"
+msgstr "Restaurează din coșul de gunoi"
+
+#: morphic/src/OpenApi.php
+msgid "Secret: reads return <redacted>."
+msgstr "Secret: citirile returnează <redacted>."
+
+#: morphic/src/OpenApi.php
+msgid "Someone saved first; read again and retry"
+msgstr "Altcineva a salvat între timp; citiți din nou și reîncercați"
+
+#: morphic/src/OpenApi.php
+msgid "Temporarily unavailable or index building; retry"
+msgstr "Temporar indisponibil sau index în construire; reîncercați"
+
+#: morphic/src/OpenApi.php
+msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
+msgstr "Timp Unix în milisecunde (șirurile ISO 8601 sunt acceptate la scriere)."
+
+#: morphic/src/OpenApi.php
+msgid "WordPress %s id"
+msgstr "ID-ul %s din WordPress"
+
+#: morphic/src/OpenApi.php
+msgid "WordPress username and an application password."
+msgstr "Nume de utilizator WordPress și o parolă de aplicație."
+
+#: morphic/src/Registry.php
+msgid "%1$s %2$s.%3$s is %4$s"
+msgstr "%1$s %2$s.%3$s este %4$s"
+
+#: morphic/src/Registry.php
+msgid "%1$s is referenced by %2$s"
+msgstr "%1$s este referențiat de %2$s"
+
+#: morphic/src/Registry.php
+msgid "node %s"
+msgstr "nodul %s"
+
+#: morphic/src/Registry.php
+msgid "the database could not complete the request; see the server error log"
+msgstr "baza de date nu a putut finaliza cererea; consultați jurnalul de erori al serverului"
+
+#: morphic/src/Registry.php
+msgid "the kind of a type never changes"
+msgstr "tipul unui model nu se modifică niciodată"
+
+#: morphic/src/Registry.php
+msgid "the prefix of a type never changes"
+msgstr "prefixul unui model nu se modifică niciodată"
+
+#: morphic/src/Registry.php
+msgid "type %s"
+msgstr "modelul %s"
+
+#: morphic/src/Rest.php
+msgid "administrators only"
+msgstr "doar administratorii"
+
+#: morphic/src/Rest.php
+msgid "history days is zero (keep forever) or more"
+msgstr "numărul de zile din istoric este zero (păstrare permanentă) sau mai mare"
+
+#: morphic/src/Rest.php
+msgid "the request could not be completed; see the server error log"
+msgstr "cererea nu a putut fi finalizată; consultați jurnalul de erori al serverului"
+
+#: morphic/src/Rest.php
+msgid "too many attempts; try again in a few minutes"
+msgstr "prea multe încercări; reîncercați peste câteva minute"
+
+#: morphic/src/Rest.php
+msgid "value is too long"
+msgstr "valoarea este prea lungă"
+
+#: morphic/src/Rest.php
+msgid "you may not read %s"
+msgstr "nu aveți permisiunea să citiți %s"
+
+#: morphic/src/Singles.php
+msgid "%s is not a settings page"
+msgstr "%s nu este o pagină de setări"
+
+#: morphic/src/Singles.php
+msgid "you may not update %s"
+msgstr "nu aveți permisiunea să actualizați %s"
+
+#: morphic/src/Store.php
+msgid "%1$s and %2$s share a value of %3$s"
+msgstr "%1$s și %2$s au aceeași valoare, %3$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no fulltext index on %2$s"
+msgstr "%1$s nu are un index full-text pe %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no index %2$s"
+msgstr "%1$s nu are indexul %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no relation %2$s"
+msgstr "%1$s nu are relația %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s has no unique rule %2$s"
+msgstr "%1$s nu are regula de unicitate %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s is at rev %2$s"
+msgstr "%1$s este la rev %2$s"
+
+#: morphic/src/Store.php
+msgid "%1$s is at rev %2$s, not %3$s"
+msgstr "%1$s este la rev %2$s, nu %3$s"
+
+#: morphic/src/Store.php
+msgid "%1$s links to %2$s, not %3$s"
+msgstr "%1$s face legătura cu %2$s, nu cu %3$s"
+
+#: morphic/src/Store.php
+msgid "%1$s with that %2$s"
+msgstr "%1$s cu acest %2$s"
+
+#: morphic/src/Store.php
+msgid "%s does not exist"
+msgstr "%s nu există"
+
+#: morphic/src/Store.php
+msgid "%s has no fulltext index"
+msgstr "%s nu are index full-text"
+
+#: morphic/src/Store.php
+msgid "%s has no parent types"
+msgstr "%s nu are modele părinte"
+
+#: morphic/src/Store.php
+msgid "%s is a number"
+msgstr "%s este un număr"
+
+#: morphic/src/Store.php
+msgid "%s is a time"
+msgstr "%s este o oră"
+
+#: morphic/src/Store.php
+msgid "%s is not a hashed secret"
+msgstr "%s nu este un secret cu hash"
+
+#: morphic/src/Store.php
+msgid "%s is not a node id of a known type"
+msgstr "%s nu este un ID de nod al unui model cunoscut"
+
+#: morphic/src/Store.php
+msgid "%s links to one node"
+msgstr "%s face legătura cu un singur nod"
+
+#: morphic/src/Store.php
+msgid "a %1$s cannot be under a %2$s"
+msgstr "un %1$s nu poate fi sub un %2$s"
+
+#: morphic/src/Store.php
+msgid "a %s stays under its partition root; set partition self to move it"
+msgstr "un %s rămâne sub rădăcina partiției sale; setați partition self pentru a-l muta"
+
+#: morphic/src/Store.php
+msgid "a delete sends the rev it read"
+msgstr "o ștergere trimite rev-ul citit"
+
+#: morphic/src/Store.php
+msgid "a node cannot be its own parent"
+msgstr "un nod nu poate fi propriul părinte"
+
+#: morphic/src/Store.php
+msgid "a range needs the next field of the index after the equality prefix"
+msgstr "un interval necesită următorul câmp al indexului după prefixul de egalitate"
+
+#: morphic/src/Store.php
+msgid "an update sends the rev it read"
+msgstr "o actualizare trimite rev-ul citit"
+
+#: morphic/src/Store.php
+msgid "another %1$s already has this %2$s"
+msgstr "un alt %1$s are deja acest %2$s"
+
+#: morphic/src/Store.php
+msgid "cursor is not one this server issued"
+msgstr "cursorul nu a fost emis de acest server"
+
+#: morphic/src/Store.php
+msgid "delete a node before purging it"
+msgstr "ștergeți nodul înainte de eliminarea definitivă"
+
+#: morphic/src/Store.php
+msgid "deleted node %s"
+msgstr "nod șters %s"
+
+#: morphic/src/Store.php
+msgid "edge %s"
+msgstr "muchia %s"
+
+#: morphic/src/Store.php
+msgid "equality fields must be a prefix of %s"
+msgstr "câmpurile de egalitate trebuie să fie un prefix al lui %s"
+
+#: morphic/src/Store.php
+msgid "getBy needs every field of %s"
+msgstr "getBy necesită toate câmpurile din %s"
+
+#: morphic/src/Store.php
+msgid "limit is 1 to %d"
+msgstr "limita este între 1 și %d"
+
+#: morphic/src/Store.php
+msgid "parent %s does not exist"
+msgstr "părintele %s nu există"
+
+#: morphic/src/Store.php
+msgid "range operators are gt, gte, lt, lte"
+msgstr "operatorii de interval sunt gt, gte, lt, lte"
+
+#: morphic/src/Store.php
+msgid "request key %s was used concurrently"
+msgstr "cheia de cerere %s a fost folosită concomitent"
+
+#: morphic/src/Store.php
+msgid "request keys are 1 to 128 characters"
+msgstr "cheile de cerere au între 1 și 128 de caractere"
+
+#: morphic/src/Store.php
+msgid "restore the parent %s first"
+msgstr "restaurați mai întâi părintele %s"
+
+#: morphic/src/Theme.php
+msgid "Morphic field"
+msgstr "Câmp Morphic"
+
+#: morphic/src/Transfer.php
+msgid "import at most %d entries at once"
+msgstr "importați cel mult %d intrări odată"
+
+#: morphic/src/Validator.php
+msgid "%1$s does not match %2$s"
+msgstr "%1$s nu corespunde cu %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s has fewer than %2$s items"
+msgstr "%1$s are mai puțin de %2$s elemente"
+
+#: morphic/src/Validator.php
+msgid "%1$s has more than %2$s items"
+msgstr "%1$s are mai mult de %2$s elemente"
+
+#: morphic/src/Validator.php
+msgid "%1$s is above %2$s"
+msgstr "%1$s este peste %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is below %2$s"
+msgstr "%1$s este sub %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is larger than %2$s bytes"
+msgstr "%1$s este mai mare de %2$s octeți"
+
+#: morphic/src/Validator.php
+msgid "%1$s is longer than %2$s"
+msgstr "%1$s este mai lung de %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is one of %2$s"
+msgstr "%1$s este unul dintre %2$s"
+
+#: morphic/src/Validator.php
+msgid "%1$s is shorter than %2$s"
+msgstr "%1$s este mai scurt decât %2$s"
+
+#: morphic/src/Validator.php
+msgid "%s holds WordPress ids"
+msgstr "%s conține ID-uri WordPress"
+
+#: morphic/src/Validator.php
+msgid "%s is a color like #5b5bf6"
+msgstr "%s este o culoare, de exemplu #5b5bf6"
+
+#: morphic/src/Validator.php
+msgid "%s is a list"
+msgstr "%s este o listă"
+
+#: morphic/src/Validator.php
+msgid "%s is a list of components"
+msgstr "%s este o listă de componente"
+
+#: morphic/src/Validator.php
+msgid "%s is a media library attachment id"
+msgstr "%s este un ID de atașament din biblioteca media"
+
+#: morphic/src/Validator.php
+msgid "%s is a node id"
+msgstr "%s este un ID de nod"
+
+#: morphic/src/Validator.php
+msgid "%s is a sealed field; sealing needs Morphic Pro"
+msgstr "%s este un câmp criptat; criptarea necesită Morphic Pro"
+
+#: morphic/src/Validator.php
+msgid "%s is a time in Unix milliseconds"
+msgstr "%s este o oră în milisecunde Unix"
+
+#: morphic/src/Validator.php
+msgid "%s is a time in Unix milliseconds or ISO 8601"
+msgstr "%s este o oră în milisecunde Unix sau în format ISO 8601"
+
+#: morphic/src/Validator.php
+msgid "%s is a web address starting with http:// or https://"
+msgstr "%s este o adresă web care începe cu http:// sau https://"
+
+#: morphic/src/Validator.php
+msgid "%s is a whole number"
+msgstr "%s este un număr întreg"
+
+#: morphic/src/Validator.php
+msgid "%s is an object"
+msgstr "%s este un obiect"
+
+#: morphic/src/Validator.php
+msgid "%s is not a media library attachment"
+msgstr "%s nu este un atașament din biblioteca media"
+
+#: morphic/src/Validator.php
+msgid "%s is not one of the site languages"
+msgstr "%s nu este una dintre limbile site-ului"
+
+#: morphic/src/Validator.php
+msgid "%s is not translatable"
+msgstr "%s nu este traductibil"
+
+#: morphic/src/Validator.php
+msgid "%s is text"
+msgstr "%s este text"
+
+#: morphic/src/Validator.php
+msgid "%s is true or false"
+msgstr "%s este adevărat sau fals"
+
+#: morphic/src/Validator.php
+msgid "%s links to more than 500 items"
+msgstr "%s leagă mai mult de 500 de elemente"
+
+#: morphic/src/Validator.php
+msgid "%s links to something that does not exist"
+msgstr "%s leagă către ceva care nu există"
+
+#: morphic/src/Validator.php
+msgid "%s nests too deep"
+msgstr "%s este imbricat prea adânc"
+
+#: morphic/src/Validator.php
+msgid "data is %1$d bytes; the limit is %2$d"
+msgstr "datele au %1$d octeți; limita este %2$d"
+
+#: morphic/src/Validator.php
+msgid "each item names one of %s in __component"
+msgstr "fiecare element indică unul dintre %s în __component"
+
+#: morphic/src/Validator.php
+msgid "translations are an object keyed by language code"
+msgstr "traducerile sunt un obiect indexat după codul limbii"
+
+#: morphic/src/Validator.php
+msgid "translations of %s are an object"
+msgstr "traducerile lui %s sunt un obiect"
+
+#: morphic/src/Validator.php
+msgid "unknown kind %s"
+msgstr "tip necunoscut %s"
+
+#: morphic/src/Webhooks.php
+msgid "%1$s answered %2$s for op %3$s"
+msgstr "%1$s a returnat %2$s pentru operația %3$s"
+
+#: morphic/src/Webhooks.php
+msgid "HTTP %d"
+msgstr "HTTP %d"
+
+#: morphic/src/Webhooks.php
+msgid "webhook urls are public http or https urls"
+msgstr "adresele URL ale webhook-urilor trebuie să fie adrese http sau https publice"
+
+#: plugin header
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Motor de conținut adaptiv"
+
+#: plugin header
+msgid "Custom fields, custom post types and relations in a visual builder. A fast ACF alternative with a REST API for headless sites."
+msgstr "Câmpuri personalizate, tipuri de conținut personalizate și relații, într-un constructor vizual. O alternativă rapidă la ACF, cu REST API pentru site-uri headless."
+
+
+msgid "Interface language"
+msgstr "Limba interfeței"
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Site default"
+msgstr "Implicită pentru site"
+
+msgid "English (United States)"
+msgstr "Engleză (Statele Unite)"
+
+msgid "Changes the language of the Morphic admin screens for your user only."
+msgstr "Modifică limba ecranelor de administrare Morphic doar pentru contul dumneavoastră."
+
+msgid "Save"
+msgstr "Salvează"
+
+msgid "choose a language from the list"
+msgstr "Alegeți o limbă din listă"
