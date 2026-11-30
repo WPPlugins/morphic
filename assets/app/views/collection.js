@@ -178,7 +178,7 @@ export default async function collection({ type, params }, ctx) {
         from.addEventListener('input', () => { values.gte = from.value; });
         to.addEventListener('input', () => { values.lte = to.value; });
         fill(box,
-          indexes.length > 1 ? ctx.field(__('Filter by'), select(indexes.map((p) => [p.name, p.fields.map((f) => ctx.titleCase(f.replace(/^-/, ''))).join(' + ')]), chosen.name, { onchange: (e) => { chosen = indexes.find((p) => p.name === e.target.value); Object.keys(values).forEach((k) => delete values[k]); draw(); } })) : null,
+          indexes.length > 1 ? ctx.field(__('Filter by'), select(indexes.map((p) => [p.name, p.fields.map((f) => ctx.titleCase(f.replace(/^-/, ''))).join(' + ')]), chosen.name, { onchange: (e) => { chosen = indexes.find((p) => p.name === e.target.value); Object.keys(values).forEach((k) => delete values[k]); draw(); box.querySelector('.mx-select').focus(); } })) : null,
           fieldInputs,
           ctx.field(__('Range on the next field'), h('div', { class: 'mx-row' }, from, to), { hint: __('Fill equality from the top, then a range on the first empty field.') }),
           h('div', { class: 'mx-row' }, h('div', { class: 'mx-spacer' }), button(__('Apply'), { primary: true, small: true, onClick: () => {

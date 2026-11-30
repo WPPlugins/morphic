@@ -4,7 +4,7 @@ Tags: custom fields, custom post types, headless, rest api, meta box
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.7.6
+Stable tag: 2.7.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -178,6 +178,11 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 6. API and integration page with ready-to-copy request snippets.
 
 == Changelog ==
+
+= 2.7.7 =
+* Every dropdown in the admin app is now a styled list that looks the same on every system, with keyboard support, dark mode and phone sizing.
+* Fixed the entry drawer and dialogs staying open after you navigate to another page.
+* A missing entry now shows a Not found page.
 
 = 2.7.6 =
 * Fixed the API and Settings screens showing a broken Fast endpoint address.

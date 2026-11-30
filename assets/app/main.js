@@ -1,6 +1,6 @@
 import * as core from './core.js';
 import * as fields from './fields.js';
-import { __, sprintf, fill, h, icon, state, cfg, refresh, models, label, emojiOf, navigate, menu, theme, applyTheme, overlay, shortcut, hasPro, fail, tip } from './core.js';
+import { __, sprintf, fill, h, icon, state, cfg, refresh, models, label, emojiOf, navigate, menu, theme, applyTheme, overlay, closeOverlays, shortcut, hasPro, fail, tip } from './core.js';
 import { GUIDES } from './guides.js';
 import { languageButton } from './langswitch.js';
 
@@ -146,7 +146,8 @@ async function route() {
     fill(shell.view, el);
     shell.view.scrollTop = 0;
   } catch (error) {
-    fill(shell.view, h('div', { class: 'mx-page' }, core.empty({ art: '⚠️', title: error.code === 'not_found' ? __('Not found') : __('Something went wrong'), text: error.message, action: core.button(__('Go home'), { onClick: () => navigate('#/') }) })));
+    const missing = error.code === 'not_found' || error.status === 404;
+    fill(shell.view, h('div', { class: 'mx-page' }, core.empty({ art: '⚠️', title: missing ? __('Not found') : __('Something went wrong'), text: missing ? __('This entry or page does not exist.') : error.message, action: core.button(__('Go home'), { onClick: () => navigate('#/') }) })));
   }
 }
 
@@ -244,7 +245,7 @@ async function boot() {
   app.classList.toggle('mx-collapsed', collapsed);
   fill(app, shell.sidebar, h('div', { class: 'mx-main' }, shell.topbar, shell.view));
   state.listeners.add(drawSidebar);
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => { closeOverlays(); route(); });
   route();
   if (state.user.admin && state.pending) core.api('POST', 'work').then((r) => { if (!r.pending) refresh(); }).catch(() => {});
 }

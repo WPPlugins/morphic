@@ -197,7 +197,7 @@ export default async function apiView({ type }, ctx) {
 
   let playgroundState = { method: 'GET', path: current ? 'items/' + current + '?limit=5' : 'stats', body: '' };
   function playground() {
-    const method = select(['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], playgroundState.method, { style: { width: '110px' } });
+    const method = select(['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], playgroundState.method, { style: { width: '110px', flexShrink: '0' } });
     const path = input(playgroundState.path, { code: true });
     const bodyIn = h('textarea', { class: 'mx-textarea is-code', rows: 6, placeholder: '{ "data": { } }' });
     bodyIn.value = playgroundState.body;
@@ -217,7 +217,7 @@ export default async function apiView({ type }, ctx) {
     path.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
     return h('div', { class: 'mx-stack' },
       h('p', { class: 'mx-muted' }, sprintf(__('Requests run as you (%s), with your permissions. Changes are real.'), state.user.name)),
-      h('div', { class: 'mx-row' }, method, h('div', { class: 'mx-row', style: { flex: 1, gap: 0 } }, h('span', { class: 'mx-input mx-mono', style: { width: 'auto', display: 'flex', alignItems: 'center', borderRight: 0, borderRadius: '6px 0 0 6px', background: 'var(--mx-surface)', color: 'var(--mx-text-3)', fontSize: '12px' } }, base.replace(/^https?:\/\/[^/]+/, '')), path), ctx.button(__('Send'), { primary: true, icon: 'arrowRight', onClick: send })),
+      h('div', { class: 'mx-row wrap' }, method, h('div', { class: 'mx-row', style: { flex: '1 1 220px', gap: 0, minWidth: 0 } }, h('span', { class: 'mx-input mx-mono', style: { width: 'auto', display: 'flex', alignItems: 'center', borderRight: 0, borderRadius: '6px 0 0 6px', background: 'var(--mx-surface)', color: 'var(--mx-text-3)', fontSize: '12px' } }, base.replace(/^https?:\/\/[^/]+/, '')), path), ctx.button(__('Send'), { primary: true, icon: 'arrowRight', onClick: send })),
       bodyIn, out);
   }
 

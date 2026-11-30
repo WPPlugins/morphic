@@ -343,6 +343,10 @@ function onKey(e) {
 }
 document.addEventListener('keydown', onKey);
 
+export function closeOverlays() {
+  while (stack.length) stack[stack.length - 1].close();
+}
+
 export function overlay(build, { closeOnBackdrop = true, onClose } = {}) {
   const root = layer();
   const backdrop = h('div', { class: 'mx-overlay' });
@@ -491,11 +495,149 @@ export function input(value, attrs = {}) {
   return h('input', Object.assign({ class: 'mx-input' + (attrs.code ? ' is-code' : ''), type: 'text', value: value ?? '' }, attrs, { code: null }));
 }
 
+let openSelect = null;
+let selectSeq = 0;
+
+function selectChild(o, value) {
+  if (!Array.isArray(o) && o && Array.isArray(o.options)) return h('optgroup', { label: o.label }, o.options.map((x) => selectChild(x, value)));
+  const [v, text, extra = {}] = Array.isArray(o) ? o : [o, o];
+  return h('option', { value: v, disabled: extra.disabled ? true : null, selected: String(v) === String(value ?? '') ? 'selected' : null }, text);
+}
+
 export function select(options, value, attrs = {}) {
-  return h('select', Object.assign({ class: 'mx-select' }, attrs), options.map((o) => {
-    const [v, text] = Array.isArray(o) ? o : [o, o];
-    return h('option', { value: v, selected: String(v) === String(value ?? '') ? 'selected' : null }, text);
-  }));
+  const { style, disabled, ...nativeAttrs } = attrs;
+  const id = 'mx-select-' + ++selectSeq;
+  const native = h('select', Object.assign({ class: 'mx-select-native', hidden: true, tabindex: '-1', 'aria-hidden': 'true' }, nativeAttrs), options.map((o) => selectChild(o, value)));
+  const text = h('span', { class: 'mx-select-label' });
+  const button = h('button', { type: 'button', class: 'mx-select', role: 'combobox', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-controls': id + '-list' }, text);
+  const wrap = h('span', { class: 'mx-select-wrap', style }, button, native);
+  let listEl = null;
+  let popHandle = null;
+  let items = [];
+  let active = -1;
+  let typed = '';
+  let typedTimer = null;
+  let closedAt = 0;
+
+  const paintLabel = () => {
+    const picked = native.options[native.selectedIndex];
+    text.textContent = picked ? picked.textContent : '';
+    button.classList.toggle('is-placeholder', !picked || picked.value === '');
+  };
+  for (const key of ['value', 'selectedIndex']) {
+    const descriptor = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, key);
+    Object.defineProperty(native, key, { configurable: true, get: () => descriptor.get.call(native), set: (v) => { descriptor.set.call(native, v); paintLabel(); } });
+  }
+  native.disabled = !!disabled;
+  button.disabled = !!disabled;
+  paintLabel();
+
+  const highlight = (pos) => {
+    if (!items.length) return;
+    active = Math.max(0, Math.min(items.length - 1, pos));
+    items.forEach((item, i) => item.row.classList.toggle('is-focus', i === active));
+    button.setAttribute('aria-activedescendant', items[active].row.id);
+    items[active].row.scrollIntoView({ block: 'nearest' });
+  };
+  const closeMenu = () => { if (popHandle) popHandle.close(); };
+  const onScroll = (e) => { if (!listEl || !listEl.contains(e.target)) closeMenu(); };
+  const detach = () => {
+    popHandle = null;
+    listEl = null;
+    items = [];
+    active = -1;
+    closedAt = performance.now();
+    button.setAttribute('aria-expanded', 'false');
+    button.removeAttribute('aria-activedescendant');
+    document.removeEventListener('scroll', onScroll, true);
+    window.removeEventListener('resize', closeMenu);
+    if (openSelect === closeMenu) openSelect = null;
+  };
+  const pick = (index) => {
+    const changed = native.selectedIndex !== index;
+    native.selectedIndex = index;
+    closeMenu();
+    button.focus();
+    if (changed) {
+      native.dispatchEvent(new Event('input', { bubbles: true }));
+      native.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  };
+  const optionRow = (option) => {
+    const index = Array.prototype.indexOf.call(native.options, option);
+    const chosen = index === native.selectedIndex;
+    const row = h('div', {
+      class: 'mx-lang-row mx-select-option' + (chosen ? ' is-selected' : '') + (option.value === '' ? ' is-placeholder' : '') + (option.disabled ? ' is-disabled' : ''),
+      role: 'option', id: id + '-o' + index, 'aria-selected': chosen ? 'true' : 'false', 'aria-disabled': option.disabled ? 'true' : null,
+    }, h('span', { class: 'mx-lang-name' }, option.textContent), h('span', { class: 'mx-lang-tick' }, chosen ? icon('check', 14) : null));
+    if (!option.disabled) {
+      const pos = items.length;
+      items.push({ row, index });
+      row.addEventListener('pointerenter', () => highlight(pos));
+      row.addEventListener('click', () => pick(index));
+    }
+    return row;
+  };
+  const openMenu = () => {
+    if (button.disabled || listEl) return;
+    if (openSelect) openSelect();
+    items = [];
+    const nodes = [];
+    for (const node of native.children) {
+      if (node.tagName === 'OPTGROUP') nodes.push(h('div', { class: 'mx-menu-label', role: 'presentation' }, node.label), Array.from(node.children).map(optionRow));
+      else nodes.push(optionRow(node));
+    }
+    listEl = h('div', { class: 'mx-lang-list mx-select-list', role: 'listbox', id: id + '-list' }, nodes);
+    popHandle = popover(button, () => listEl, { width: Math.max(button.offsetWidth, 240) });
+    listEl.parentElement.style.minWidth = Math.max(button.offsetWidth, 140) + 'px';
+    const closeBox = popHandle.close;
+    popHandle.close = () => { closeBox(); detach(); };
+    openSelect = closeMenu;
+    button.setAttribute('aria-expanded', 'true');
+    document.addEventListener('scroll', onScroll, true);
+    window.addEventListener('resize', closeMenu);
+    const selected = items.findIndex((item) => item.index === native.selectedIndex);
+    highlight(selected >= 0 ? selected : 0);
+  };
+  const typeAhead = (key) => {
+    clearTimeout(typedTimer);
+    typed += key.toLowerCase();
+    typedTimer = setTimeout(() => { typed = ''; }, 600);
+    const from = Math.max(active, 0) + (typed.length === 1 ? 1 : 0);
+    for (let k = 0; k < items.length; k++) {
+      const pos = (from + k) % items.length;
+      if (items[pos].row.textContent.toLowerCase().startsWith(typed)) { highlight(pos); return; }
+    }
+  };
+
+  button.addEventListener('click', () => { if (performance.now() - closedAt > 300) openMenu(); });
+  button.addEventListener('keydown', (e) => {
+    if (!listEl) {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); openMenu(); }
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { openMenu(); typeAhead(e.key); }
+      return;
+    }
+    if (e.key === 'Tab') { closeMenu(); return; }
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.key === 'ArrowDown') highlight(active + 1);
+    else if (e.key === 'ArrowUp') highlight(active - 1);
+    else if (e.key === 'Home') highlight(0);
+    else if (e.key === 'End') highlight(items.length - 1);
+    else if (e.key === 'Enter' || e.key === ' ') { if (items[active]) pick(items[active].index); else closeMenu(); }
+    else if (e.key === 'Escape') closeMenu();
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) typeAhead(e.key);
+  });
+
+  Object.defineProperties(wrap, {
+    value: { get: () => native.value, set: (v) => { native.value = v; } },
+    selectedIndex: { get: () => native.selectedIndex, set: (v) => { native.selectedIndex = v; } },
+    options: { get: () => native.options },
+    name: { get: () => native.name, set: (v) => { native.name = v; } },
+    disabled: { get: () => native.disabled, set: (v) => { native.disabled = !!v; button.disabled = !!v; } },
+    focus: { value: () => button.focus() },
+  });
+  return wrap;
 }
 
 export async function copy(text) {
