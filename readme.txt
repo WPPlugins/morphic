@@ -4,7 +4,7 @@ Tags: custom fields, custom post types, headless, rest api, meta box
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.7.3
+Stable tag: 2.7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,7 +174,11 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 
 == Changelog ==
 
-= 2.7.3 =
+= 2.7.4 =
+* Requests that send a list where a single value is expected (search, cursor, filters) now return a clear error instead of PHP warnings.
+* Importing a file that is not a Morphic export, or saving a non-numeric history period, is now rejected with an error.
+
+= 2.7.4 =
 * Fixed creating a model in the admin, which failed while typing the name.
 * Fixed saving entries and loading related content on sites that use plain permalinks.
 

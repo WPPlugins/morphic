@@ -303,6 +303,11 @@ final class Api
     public function search(string $type, array $q): array
     {
         $manifest = $this->manifest($type, 'read');
+        foreach (['lang', 'q', 'field'] as $key) {
+            if (isset($q[$key]) && !is_scalar($q[$key])) {
+                throw Failure::invalid($key, 'invalid', __('must be a single value', 'morphic'));
+            }
+        }
         if (array_key_exists('lang', $q)) {
             $this->language((string) $q['lang']);
         }

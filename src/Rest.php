@@ -211,14 +211,33 @@ final class Rest
         return ['state' => 'building'];
     }
 
+    public static function query(\WP_REST_Request $request): array
+    {
+        $params = $request->get_query_params();
+        foreach ($params as $key => $value) {
+            if ($key === 'eq' && is_array($value)) {
+                foreach ($value as $inner) {
+                    if (!is_scalar($inner)) {
+                        throw Failure::invalid('eq', 'invalid', __('must be field=value pairs', 'morphic'));
+                    }
+                }
+                continue;
+            }
+            if (!is_scalar($value)) {
+                throw Failure::invalid((string) $key, 'invalid', __('must be a single value', 'morphic'));
+            }
+        }
+        return $params;
+    }
+
     private static function items(\WP_REST_Request $request): array
     {
-        return self::api()->items((string) $request['type'], $request->get_query_params());
+        return self::api()->items((string) $request['type'], self::query($request));
     }
 
     private static function item(\WP_REST_Request $request): array
     {
-        return self::api()->item((string) $request['type'], (string) $request['id'], $request->get_query_params());
+        return self::api()->item((string) $request['type'], (string) $request['id'], self::query($request));
     }
 
     private static function write(\WP_REST_Request $request, ?string $id, bool $merge): array
@@ -303,17 +322,17 @@ final class Rest
 
     private static function find(\WP_REST_Request $request): array
     {
-        return self::api()->find((string) $request['type'], (string) $request['index'], $request->get_query_params());
+        return self::api()->find((string) $request['type'], (string) $request['index'], self::query($request));
     }
 
     private static function by(\WP_REST_Request $request): array
     {
-        return self::api()->by((string) $request['type'], (string) $request['unique'], $request->get_query_params());
+        return self::api()->by((string) $request['type'], (string) $request['unique'], self::query($request));
     }
 
     private static function edges(\WP_REST_Request $request): array
     {
-        return self::api()->edges((string) $request['id'], (string) $request['rel'], $request->get_query_params());
+        return self::api()->edges((string) $request['id'], (string) $request['rel'], self::query($request));
     }
 
     private static function edgeWriter(string $src): void
@@ -339,7 +358,7 @@ final class Rest
 
     private static function search(\WP_REST_Request $request): array
     {
-        return self::api()->search((string) $request['type'], $request->get_query_params());
+        return self::api()->search((string) $request['type'], self::query($request));
     }
 
     private static function webhooks(\WP_REST_Request $request): array
@@ -369,6 +388,9 @@ final class Rest
     {
         self::admin();
         $body = self::body($request);
+        if (isset($body['historyDays']) && !is_numeric($body['historyDays'])) {
+            throw Failure::invalid('historyDays', 'range', __('history days is zero (keep forever) or more', 'morphic'));
+        }
         $days = (int) ($body['historyDays'] ?? 0);
         if ($days < 0) {
             throw Failure::invalid('historyDays', 'range', __('history days is zero (keep forever) or more', 'morphic'));

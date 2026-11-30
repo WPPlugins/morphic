@@ -65,6 +65,9 @@ final class Transfer
         Rest::admin();
         $body = Rest::body($r);
         $type = (string) $r['type'];
+        if (isset($body['format']) && $body['format'] !== 'morphic.export.v1') {
+            throw Failure::invalid('format', 'unsupported', __('this is not a Morphic export file', 'morphic'));
+        }
         $entries = is_array($body['entries'] ?? null) ? array_values($body['entries']) : [];
         $mode = ($body['mode'] ?? 'create') === 'upsert' ? 'upsert' : 'create';
 

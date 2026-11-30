@@ -74,7 +74,7 @@ final class Singles
             if ($id === null) {
                 return ['id' => null, 'type' => $type, 'rev' => 0, 'data' => new \stdClass()];
             }
-            return (new Api([Access::class, 'can'], true))->item($type, $id, $r->get_query_params());
+            return (new Api([Access::class, 'can'], true))->item($type, $id, Rest::query($r));
         });
         Rest::route('/single/(?P<type>[a-z][a-z0-9_]{0,63})', 'PUT', function (\WP_REST_Request $r) {
             $type = (string) $r['type'];
