@@ -4,7 +4,7 @@ Tags: performance, speed, custom fields, custom post types, headless cms
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.7.9
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,6 +216,10 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 
 == Changelog ==
 
+= 2.8.0 =
+A clearer plugin description and a fuller FAQ.
+Small polish throughout.
+
 = 2.7.9 =
 Smoother, more reliable everyday editing.
 Small fixes and polish throughout.
@@ -281,6 +285,9 @@ A friendlier help area to get you started.
 A big release that brings a lot under one roof.
 
 == Upgrade Notice ==
+
+= 2.8.0 =
+A recommended update with small improvements.
 
 = 2.7.9 =
 A recommended update with small improvements.
