@@ -1,872 +1,1074 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: morphic\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 06:56+0100\n"
 "Language: pt_PT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: morphic/morphic.php
+#: /Users/bogdan/projects/datacms/morphic/morphic.php:22
+#, php-format
+msgid ""
+"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. "
+"Ask your host to switch to PHP 8.0 or newer."
+msgstr ""
+"O Morphic precisa do PHP 8.0 ou mais recente. Este site usa o PHP %s, por "
+"isso o Morphic está em pausa. Peça ao seu alojamento para mudar para o PHP "
+"8.0 ou mais recente."
+
+#: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
 msgstr "A cada minuto (Morphic)"
 
-#: morphic/morphic.php
-msgid "Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. Ask your host to switch to PHP 8.0 or newer."
-msgstr "O Morphic precisa do PHP 8.0 ou mais recente. Este site usa o PHP %s, por isso o Morphic está em pausa. Peça ao seu alojamento para mudar para o PHP 8.0 ou mais recente."
-
-#: morphic/src/Access.php
+#: /Users/bogdan/projects/datacms/morphic/src/Access.php:72
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:36
+#, php-format
 msgid "you may not %1$s %2$s"
 msgstr "não tem permissão para %1$s %2$s"
 
-#: morphic/src/Admin.php
-msgid "Help"
-msgstr "Ajuda"
-
-#: morphic/src/Admin.php
+#: /Users/bogdan/projects/datacms/morphic/src/Admin.php:35
 msgid "Open"
 msgstr "Abrir"
 
-#: morphic/src/Api.php
-msgid "search needs q"
-msgstr "a pesquisa precisa de q"
+#: /Users/bogdan/projects/datacms/morphic/src/Admin.php:36
+msgid "Help"
+msgstr "Ajuda"
 
-#: morphic/src/Api.php
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:31
+#, php-format
+msgid "%1$s is a %2$s model; it needs Morphic Pro"
+msgstr "%1$s é um modelo do tipo %2$s; requer o Morphic Pro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:193
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:225
+#, php-format
 msgid "you may not see deleted %s"
 msgstr "não tem permissão para ver %s no lixo"
 
-#: morphic/src/Attach.php
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:312
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:228
+msgid "must be a single value"
+msgstr "tem de ser um único valor"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:320
+msgid "search needs q"
+msgstr "a pesquisa precisa de q"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:173
+#, php-format
 msgid "Morphic fields were not saved: %s"
 msgstr "Os campos do Morphic não foram guardados: %s"
 
-#: morphic/src/Attach.php
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:262
+#, php-format
+msgid "%s needs a valid email address, for example name@example.com"
+msgstr "%s precisa de um endereço de e-mail válido, por exemplo name@example.com"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:338
 msgid "you may not see the fields attached to this item"
 msgstr "não tem permissão para ver os campos associados a este item"
 
-#: morphic/src/Failure.php
+#: /Users/bogdan/projects/datacms/morphic/src/Failure.php:41
+#, php-format
 msgid "%s not found"
 msgstr "%s não encontrado"
 
-#: morphic/src/Frontend.php
-msgid "No"
-msgstr "Não"
-
-#: morphic/src/Frontend.php
-msgid "No filter of %1$s matches this list. Turn on \"Filter by this field\" for: %2$s"
-msgstr "Nenhum filtro de %1$s corresponde a esta lista. Ative «Filtrar por este campo» para: %2$s"
-
-#: morphic/src/Frontend.php
-msgid "Nothing here yet."
-msgstr "Ainda não há nada aqui."
-
-#: morphic/src/Frontend.php
-msgid "Title"
-msgstr "Título"
-
-#: morphic/src/Frontend.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:54
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:58
 msgid "Untitled"
 msgstr "Sem título"
 
-#: morphic/src/Frontend.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:104
 msgid "Yes"
 msgstr "Sim"
 
-#: morphic/src/Keys.php
-msgid "API key"
-msgstr "Chave de API"
-
-#: morphic/src/Keys.php
-msgid "key %s"
-msgstr "chave %s"
-
-#: morphic/src/Languages.php
-msgid "at most 100 languages"
-msgstr "no máximo 100 idiomas"
-
-#: morphic/src/Languages.php
-msgid "keep at least one language"
-msgstr "mantenha pelo menos um idioma"
-
-#: morphic/src/Languages.php
-msgid "language codes look like en, fr or pt-br"
-msgstr "os códigos de idioma têm este formato: en, fr ou pt-br"
-
-#: morphic/src/Manifest.php
-msgid "%1$s is not a field of %2$s"
-msgstr "%1$s não é um campo de %2$s"
-
-#: morphic/src/Manifest.php
-msgid "%s is a system field"
-msgstr "%s é um campo do sistema"
-
-#: morphic/src/Manifest.php
-msgid "%s is not an indexable field, relation or system field"
-msgstr "%s não é um campo indexável, relação ou campo do sistema"
-
-#: morphic/src/Manifest.php
-msgid "%s is secret and cannot be indexed, sorted or grouped"
-msgstr "%s é secreto e não pode ser indexado, ordenado nem agrupado"
-
-#: morphic/src/Manifest.php
-msgid "; sealed fields need Morphic Pro"
-msgstr "; os campos selados precisam do Morphic Pro"
-
-#: morphic/src/Manifest.php
-msgid "a composite index has 2 to 4 fields"
-msgstr "um índice composto tem de 2 a 4 campos"
-
-#: morphic/src/Manifest.php
-msgid "a dynamic zone lists its components"
-msgstr "uma zona dinâmica lista os seus componentes"
-
-#: morphic/src/Manifest.php
-msgid "a field that links to several items cannot be a filter"
-msgstr "um campo que liga a vários itens não pode ser um filtro"
-
-#: morphic/src/Manifest.php
-msgid "a list holds text, number, bool, time, enum, id, media or object"
-msgstr "uma lista contém texto, número, booleano, hora, enumeração, id, multimédia ou objeto"
-
-#: morphic/src/Manifest.php
-msgid "a relation cannot share a name with a field"
-msgstr "uma relação não pode ter o mesmo nome que um campo"
-
-#: morphic/src/Manifest.php
-msgid "a relation names its target types"
-msgstr "uma relação indica os tipos de destino"
-
-#: morphic/src/Manifest.php
-msgid "access rules are lists"
-msgstr "as regras de acesso são listas"
-
-#: morphic/src/Manifest.php
-msgid "an enum list lists its values"
-msgstr "uma lista de enumeração indica os seus valores"
-
-#: morphic/src/Manifest.php
-msgid "an enum lists its values"
-msgstr "uma enumeração indica os seus valores"
-
-#: morphic/src/Manifest.php
-msgid "an indexed list sets max of at most %d"
-msgstr "uma lista indexada define max com no máximo %d"
-
-#: morphic/src/Manifest.php
-msgid "an ordered index needs max of at most %1$d; use fulltext"
-msgstr "um índice ordenado precisa de max com no máximo %1$d; use texto integral"
-
-#: morphic/src/Manifest.php
-msgid "an upgrade step is a list of operations"
-msgstr "um passo de atualização é uma lista de operações"
-
-#: morphic/src/Manifest.php
-msgid "at most %d composite indexes"
-msgstr "no máximo %d índices compostos"
-
-#: morphic/src/Manifest.php
-msgid "at most %d fulltext fields"
-msgstr "no máximo %d campos de texto integral"
-
-#: morphic/src/Manifest.php
-msgid "at most %d single-field indexes"
-msgstr "no máximo %d índices de campo único"
-
-#: morphic/src/Manifest.php
-msgid "attached models need a filterable, unique number field called wpId"
-msgstr "os modelos associados precisam de um campo numérico filtrável e único chamado wpId"
-
-#: morphic/src/Manifest.php
-msgid "cardinality is one or many"
-msgstr "a cardinalidade é um ou muitos"
-
-#: morphic/src/Manifest.php
-msgid "choose posts, pages, users, a taxonomy or a post type"
-msgstr "escolha publicações, páginas, utilizadores, uma taxonomia ou um tipo de publicação"
-
-#: morphic/src/Manifest.php
-msgid "choose what this field links to: posts, pages, users or terms"
-msgstr "escolha o que este campo liga: publicações, páginas, utilizadores ou termos"
-
-#: morphic/src/Manifest.php
-msgid "component %s does not exist"
-msgstr "o componente %s não existe"
-
-#: morphic/src/Manifest.php
-msgid "field kind is one of %s"
-msgstr "o tipo de campo é um dos seguintes: %s"
-
-#: morphic/src/Manifest.php
-msgid "field names are lowerCamel"
-msgstr "os nomes dos campos são lowerCamel"
-
-#: morphic/src/Manifest.php
-msgid "fields nest at most 8 levels"
-msgstr "os campos podem ter no máximo 8 níveis de aninhamento"
-
-#: morphic/src/Manifest.php
-msgid "index name %s is used twice"
-msgstr "o nome de índice %s está repetido"
-
-#: morphic/src/Manifest.php
-msgid "kind is one of %s"
-msgstr "o tipo é um dos seguintes: %s"
-
-#: morphic/src/Manifest.php
-msgid "maxBytes is 1 to %d"
-msgstr "maxBytes vai de 1 a %d"
-
-#: morphic/src/Manifest.php
-msgid "normalise steps are trim, lower, upper, slug"
-msgstr "os passos de normalização são trim, lower, upper, slug"
-
-#: morphic/src/Manifest.php
-msgid "only text fields can be secret"
-msgstr "só os campos de texto podem ser secretos"
-
-#: morphic/src/Manifest.php
-msgid "only text, number, bool, time, enum, id and media are indexable"
-msgstr "só texto, número, booleano, hora, enumeração, id e multimédia são indexáveis"
-
-#: morphic/src/Manifest.php
-msgid "only top-level fields can be secret"
-msgstr "só os campos de nível superior podem ser secretos"
-
-#: morphic/src/Manifest.php
-msgid "only top-level, non-secret content fields can be translated"
-msgstr "só os campos de conteúdo de nível superior e não secretos podem ser traduzidos"
-
-#: morphic/src/Manifest.php
-msgid "parent type %s does not exist"
-msgstr "o tipo pai %s não existe"
-
-#: morphic/src/Manifest.php
-msgid "partition is self or parent"
-msgstr "a partição é self ou parent"
-
-#: morphic/src/Manifest.php
-msgid "pattern is not a valid regular expression"
-msgstr "o padrão não é uma expressão regular válida"
-
-#: morphic/src/Manifest.php
-msgid "prefix %1$s belongs to %2$s"
-msgstr "o prefixo %1$s pertence a %2$s"
-
-#: morphic/src/Manifest.php
-msgid "prefix is exactly three lowercase letters"
-msgstr "o prefixo tem exatamente três letras minúsculas"
-
-#: morphic/src/Manifest.php
-msgid "publishing needs an options field that has the value published"
-msgstr "a publicação precisa de um campo de opções com o valor published"
-
-#: morphic/src/Manifest.php
-msgid "relation %s must have cardinality one to be used here"
-msgstr "a relação %s tem de ter cardinalidade um para ser usada aqui"
-
-#: morphic/src/Manifest.php
-msgid "relation names are lowercase snake"
-msgstr "os nomes de relação são snake_case em minúsculas"
-
-#: morphic/src/Manifest.php
-msgid "secret fields are not indexable"
-msgstr "os campos secretos não são indexáveis"
-
-#: morphic/src/Manifest.php
-msgid "secret fields cannot be unique"
-msgstr "os campos secretos não podem ser únicos"
-
-#: morphic/src/Manifest.php
-msgid "secret is one of %1$s%2$s"
-msgstr "secret é um dos seguintes: %1$s%2$s"
-
-#: morphic/src/Manifest.php
-msgid "target type %s does not exist"
-msgstr "o tipo de destino %s não existe"
-
-#: morphic/src/Manifest.php
-msgid "turn on \"Filter by this field\" for %s"
-msgstr "ative «Filtrar por este campo» em %s"
-
-#: morphic/src/Manifest.php
-msgid "type names are lowercase snake, up to 64 characters"
-msgstr "os nomes de tipo são snake_case em minúsculas, até 64 caracteres"
-
-#: morphic/src/Manifest.php
-msgid "upgrade operations are %s"
-msgstr "as operações de atualização são %s"
-
-#: morphic/src/Manifest.php
-msgid "write cost %1$d keys exceeds %2$d"
-msgstr "o custo de escrita de %1$d chaves excede %2$d"
-
-#: morphic/src/Migrate.php
-msgid "20 with %1$s = %2$s"
-msgstr "20 com %1$s = %2$s"
-
-#: morphic/src/Migrate.php
-msgid "Author"
-msgstr "Autor"
-
-#: morphic/src/Migrate.php
-msgid "Content"
-msgstr "Conteúdo"
-
-#: morphic/src/Migrate.php
-msgid "Excerpt"
-msgstr "Resumo"
-
-#: morphic/src/Migrate.php
-msgid "Featured image"
-msgstr "Imagem destacada"
-
-#: morphic/src/Migrate.php
-msgid "Original post"
-msgstr "Publicação original"
-
-#: morphic/src/Migrate.php
-msgid "Published"
-msgstr "Publicado"
-
-#: morphic/src/Migrate.php
-msgid "Slug"
-msgstr "Slug"
-
-#: morphic/src/Migrate.php
-msgid "Status"
-msgstr "Estado"
-
-#: morphic/src/Migrate.php
-msgid "a model called %s already exists"
-msgstr "já existe um modelo chamado %s"
-
-#: morphic/src/Migrate.php
-msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
-msgstr "o modelo tem de começar com uma letra e usar apenas a-z, 0-9 e _ (máx. 64)"
-
-#: morphic/src/Migrate.php
-msgid "no free prefix for %s"
-msgstr "não há prefixo livre para %s"
-
-#: morphic/src/Migrate.php
-msgid "post type %s cannot be imported"
-msgstr "o tipo de publicação %s não pode ser importado"
-
-#: morphic/src/Morphic.php
-msgid "no index of %s answers this query; add a filter for these fields"
-msgstr "nenhum índice de %s responde a esta consulta; adicione um filtro para estes campos"
-
-#: morphic/src/OpenApi.php
-msgid "%s content API"
-msgstr "API de conteúdo %s"
-
-#: morphic/src/OpenApi.php
-msgid "Change some fields (send rev)"
-msgstr "Alterar alguns campos (enviar rev)"
-
-#: morphic/src/OpenApi.php
-msgid "Comma separated relation and media field names."
-msgstr "Nomes dos campos de relação e multimédia, separados por vírgulas."
-
-#: morphic/src/OpenApi.php
-msgid "Create"
-msgstr "Criar"
-
-#: morphic/src/OpenApi.php
-msgid "Created"
-msgstr "Criado"
-
-#: morphic/src/OpenApi.php
-msgid "Equality; fill a prefix of the index fields in order."
-msgstr "Igualdade; preencha um prefixo dos campos do índice, por ordem."
-
-#: morphic/src/OpenApi.php
-msgid "Filter by %s"
-msgstr "Filtrar por %s"
-
-#: morphic/src/OpenApi.php
-msgid "Full-text search"
-msgstr "Pesquisa de texto integral"
-
-#: morphic/src/OpenApi.php
-msgid "Generated by Morphic from the content models of this site. Writes are compare-and-swap on rev; send the rev you read."
-msgstr "Gerado pelo Morphic a partir dos modelos de conteúdo deste site. As escritas verificam o rev (compare-and-swap); envie o rev que leu."
-
-#: morphic/src/OpenApi.php
-msgid "Get by %s"
-msgstr "Obter por %s"
-
-#: morphic/src/OpenApi.php
-msgid "Get one"
-msgstr "Obter um"
-
-#: morphic/src/OpenApi.php
-msgid "Id, or the entry with ?expand=%s"
-msgstr "ID, ou a entrada com ?expand=%s"
-
-#: morphic/src/OpenApi.php
-msgid "Idempotency key; a repeat returns the first result."
-msgstr "Chave de idempotência; uma repetição devolve o primeiro resultado."
-
-#: morphic/src/OpenApi.php
-msgid "Invalid input"
-msgstr "Dados inválidos"
-
-#: morphic/src/OpenApi.php
-msgid "List %s"
-msgstr "Listar %s"
-
-#: morphic/src/OpenApi.php
-msgid "Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
-msgstr "ID do anexo na biblioteca de multimédia. Adicione ?expand=<field> para obter o URL, os tamanhos e o texto alternativo."
-
-#: morphic/src/OpenApi.php
-msgid "Move to the bin"
-msgstr "Mover para o lixo"
-
-#: morphic/src/OpenApi.php
-msgid "Not allowed"
-msgstr "Não permitido"
-
-#: morphic/src/OpenApi.php
-msgid "Not found"
-msgstr "Não encontrado"
-
-#: morphic/src/OpenApi.php
-msgid "OK"
-msgstr "OK"
-
-#: morphic/src/OpenApi.php
-msgid "Range on the first index field after the equality prefix."
-msgstr "Intervalo no primeiro campo do índice após o prefixo de igualdade."
-
-#: morphic/src/OpenApi.php
-msgid "Replace data (send rev)"
-msgstr "Substituir dados (enviar rev)"
-
-#: morphic/src/OpenApi.php
-msgid "Required on update: the rev you read."
-msgstr "Obrigatório na atualização: o rev que leu."
-
-#: morphic/src/OpenApi.php
-msgid "Restore from the bin"
-msgstr "Restaurar do lixo"
-
-#: morphic/src/OpenApi.php
-msgid "Secret: reads return <redacted>."
-msgstr "Secreto: as leituras devolvem <redacted>."
-
-#: morphic/src/OpenApi.php
-msgid "Someone saved first; read again and retry"
-msgstr "Alguém guardou primeiro; leia novamente e tente de novo"
-
-#: morphic/src/OpenApi.php
-msgid "Temporarily unavailable or index building; retry"
-msgstr "Temporariamente indisponível ou índice em construção; tente novamente"
-
-#: morphic/src/OpenApi.php
-msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
-msgstr "Hora em milissegundos Unix (são aceites cadeias ISO 8601 na escrita)."
-
-#: morphic/src/OpenApi.php
-msgid "WordPress %s id"
-msgstr "ID %s no WordPress"
-
-#: morphic/src/OpenApi.php
-msgid "WordPress username and an application password."
-msgstr "Nome de utilizador do WordPress e uma palavra-passe de aplicação."
-
-#: morphic/src/Registry.php
-msgid "%1$s %2$s.%3$s is %4$s"
-msgstr "%1$s %2$s.%3$s é %4$s"
-
-#: morphic/src/Registry.php
-msgid "%1$s is referenced by %2$s"
-msgstr "%1$s é referenciado por %2$s"
-
-#: morphic/src/Registry.php
-msgid "node %s"
-msgstr "nó %s"
-
-#: morphic/src/Registry.php
-msgid "the database could not complete the request; see the server error log"
-msgstr "a base de dados não conseguiu concluir o pedido; consulte o registo de erros do servidor"
-
-#: morphic/src/Registry.php
-msgid "the kind of a type never changes"
-msgstr "a categoria de um tipo nunca muda"
-
-#: morphic/src/Registry.php
-msgid "the prefix of a type never changes"
-msgstr "o prefixo de um tipo nunca muda"
-
-#: morphic/src/Registry.php
-msgid "type %s"
-msgstr "tipo %s"
-
-#: morphic/src/Rest.php
-msgid "administrators only"
-msgstr "apenas administradores"
-
-#: morphic/src/Rest.php
-msgid "history days is zero (keep forever) or more"
-msgstr "os dias de histórico têm de ser zero (manter para sempre) ou mais"
-
-#: morphic/src/Rest.php
-msgid "the request could not be completed; see the server error log"
-msgstr "o pedido não pôde ser concluído; consulte o registo de erros do servidor"
-
-#: morphic/src/Rest.php
-msgid "too many attempts; try again in a few minutes"
-msgstr "demasiadas tentativas; tente novamente dentro de alguns minutos"
-
-#: morphic/src/Rest.php
-msgid "value is too long"
-msgstr "o valor é demasiado longo"
-
-#: morphic/src/Rest.php
-msgid "you may not read %s"
-msgstr "não tem permissão para ler %s"
-
-#: morphic/src/Singles.php
-msgid "%s is not a settings page"
-msgstr "%s não é uma página de definições"
-
-#: morphic/src/Singles.php
-msgid "you may not update %s"
-msgstr "não tem permissão para atualizar %s"
-
-#: morphic/src/Store.php
-msgid "%1$s and %2$s share a value of %3$s"
-msgstr "%1$s e %2$s partilham um valor de %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no fulltext index on %2$s"
-msgstr "%1$s não tem índice de texto integral em %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no index %2$s"
-msgstr "%1$s não tem o índice %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no relation %2$s"
-msgstr "%1$s não tem a relação %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no unique rule %2$s"
-msgstr "%1$s não tem a regra de unicidade %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s is at rev %2$s"
-msgstr "%1$s está na rev %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s is at rev %2$s, not %3$s"
-msgstr "%1$s está na rev %2$s, não na %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s links to %2$s, not %3$s"
-msgstr "%1$s liga-se a %2$s, não a %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s with that %2$s"
-msgstr "%1$s com esse %2$s"
-
-#: morphic/src/Store.php
-msgid "%s does not exist"
-msgstr "%s não existe"
-
-#: morphic/src/Store.php
-msgid "%s has no fulltext index"
-msgstr "%s não tem índice de texto integral"
-
-#: morphic/src/Store.php
-msgid "%s has no parent types"
-msgstr "%s não tem tipos pai"
-
-#: morphic/src/Store.php
-msgid "%s is a number"
-msgstr "%s é um número"
-
-#: morphic/src/Store.php
-msgid "%s is a time"
-msgstr "%s é uma data e hora"
-
-#: morphic/src/Store.php
-msgid "%s is not a hashed secret"
-msgstr "%s não é um segredo com hash"
-
-#: morphic/src/Store.php
-msgid "%s is not a node id of a known type"
-msgstr "%s não é um ID de nó de um tipo conhecido"
-
-#: morphic/src/Store.php
-msgid "%s links to one node"
-msgstr "%s liga-se a um só nó"
-
-#: morphic/src/Store.php
-msgid "a %1$s cannot be under a %2$s"
-msgstr "um %1$s não pode estar sob um %2$s"
-
-#: morphic/src/Store.php
-msgid "a %s stays under its partition root; set partition self to move it"
-msgstr "um %s permanece sob a raiz da sua partição; defina partition self para o mover"
-
-#: morphic/src/Store.php
-msgid "a delete sends the rev it read"
-msgstr "uma eliminação envia o rev que leu"
-
-#: morphic/src/Store.php
-msgid "a node cannot be its own parent"
-msgstr "um nó não pode ser o seu próprio pai"
-
-#: morphic/src/Store.php
-msgid "a range needs the next field of the index after the equality prefix"
-msgstr "um intervalo precisa do campo seguinte do índice após o prefixo de igualdade"
-
-#: morphic/src/Store.php
-msgid "an update sends the rev it read"
-msgstr "uma atualização envia o rev que leu"
-
-#: morphic/src/Store.php
-msgid "another %1$s already has this %2$s"
-msgstr "outro %1$s já tem este %2$s"
-
-#: morphic/src/Store.php
-msgid "cursor is not one this server issued"
-msgstr "o cursor não foi emitido por este servidor"
-
-#: morphic/src/Store.php
-msgid "delete a node before purging it"
-msgstr "elimine o nó antes de o remover definitivamente"
-
-#: morphic/src/Store.php
-msgid "deleted node %s"
-msgstr "nó eliminado %s"
-
-#: morphic/src/Store.php
-msgid "edge %s"
-msgstr "aresta %s"
-
-#: morphic/src/Store.php
-msgid "equality fields must be a prefix of %s"
-msgstr "os campos de igualdade têm de ser um prefixo de %s"
-
-#: morphic/src/Store.php
-msgid "getBy needs every field of %s"
-msgstr "getBy precisa de todos os campos de %s"
-
-#: morphic/src/Store.php
-msgid "limit is 1 to %d"
-msgstr "o limite é de 1 a %d"
-
-#: morphic/src/Store.php
-msgid "parent %s does not exist"
-msgstr "o pai %s não existe"
-
-#: morphic/src/Store.php
-msgid "range operators are gt, gte, lt, lte"
-msgstr "os operadores de intervalo são gt, gte, lt, lte"
-
-#: morphic/src/Store.php
-msgid "request key %s was used concurrently"
-msgstr "a chave de pedido %s foi usada em simultâneo"
-
-#: morphic/src/Store.php
-msgid "request keys are 1 to 128 characters"
-msgstr "as chaves de pedido têm de 1 a 128 caracteres"
-
-#: morphic/src/Store.php
-msgid "restore the parent %s first"
-msgstr "restaure primeiro o pai %s"
-
-#: morphic/src/Theme.php
-msgid "Morphic field"
-msgstr "Campo Morphic"
-
-#: morphic/src/Transfer.php
-msgid "import at most %d entries at once"
-msgstr "importe no máximo %d entradas de cada vez"
-
-#: morphic/src/Validator.php
-msgid "%1$s does not match %2$s"
-msgstr "%1$s não corresponde a %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s has fewer than %2$s items"
-msgstr "%1$s tem menos de %2$s itens"
-
-#: morphic/src/Validator.php
-msgid "%1$s has more than %2$s items"
-msgstr "%1$s tem mais de %2$s itens"
-
-#: morphic/src/Validator.php
-msgid "%1$s is above %2$s"
-msgstr "%1$s é superior a %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is below %2$s"
-msgstr "%1$s é inferior a %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is larger than %2$s bytes"
-msgstr "%1$s é maior do que %2$s bytes"
-
-#: morphic/src/Validator.php
-msgid "%1$s is longer than %2$s"
-msgstr "%1$s é mais longo do que %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is one of %2$s"
-msgstr "%1$s é um dos valores %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is shorter than %2$s"
-msgstr "%1$s é mais curto do que %2$s"
-
-#: morphic/src/Validator.php
-msgid "%s holds WordPress ids"
-msgstr "%s guarda IDs do WordPress"
-
-#: morphic/src/Validator.php
-msgid "%s is a color like #5b5bf6"
-msgstr "%s é uma cor como #5b5bf6"
-
-#: morphic/src/Validator.php
-msgid "%s is a list"
-msgstr "%s é uma lista"
-
-#: morphic/src/Validator.php
-msgid "%s is a list of components"
-msgstr "%s é uma lista de componentes"
-
-#: morphic/src/Validator.php
-msgid "%s is a media library attachment id"
-msgstr "%s é um ID de anexo da biblioteca de multimédia"
-
-#: morphic/src/Validator.php
-msgid "%s is a node id"
-msgstr "%s é um ID de nó"
-
-#: morphic/src/Validator.php
-msgid "%s is a sealed field; sealing needs Morphic Pro"
-msgstr "%s é um campo selado; a selagem requer o Morphic Pro"
-
-#: morphic/src/Validator.php
-msgid "%s is a time in Unix milliseconds"
-msgstr "%s é uma hora em milissegundos Unix"
-
-#: morphic/src/Validator.php
-msgid "%s is a time in Unix milliseconds or ISO 8601"
-msgstr "%s é uma hora em milissegundos Unix ou em ISO 8601"
-
-#: morphic/src/Validator.php
-msgid "%s is a web address starting with http:// or https://"
-msgstr "%s é um endereço web que começa por http:// ou https://"
-
-#: morphic/src/Validator.php
-msgid "%s is a whole number"
-msgstr "%s é um número inteiro"
-
-#: morphic/src/Validator.php
-msgid "%s is an object"
-msgstr "%s é um objeto"
-
-#: morphic/src/Validator.php
-msgid "%s is not a media library attachment"
-msgstr "%s não é um anexo da biblioteca de multimédia"
-
-#: morphic/src/Validator.php
-msgid "%s is not one of the site languages"
-msgstr "%s não é um dos idiomas do site"
-
-#: morphic/src/Validator.php
-msgid "%s is not translatable"
-msgstr "%s não é traduzível"
-
-#: morphic/src/Validator.php
-msgid "%s is text"
-msgstr "%s é texto"
-
-#: morphic/src/Validator.php
-msgid "%s is true or false"
-msgstr "%s é verdadeiro ou falso"
-
-#: morphic/src/Validator.php
-msgid "%s links to more than 500 items"
-msgstr "%s liga a mais de 500 itens"
-
-#: morphic/src/Validator.php
-msgid "%s links to something that does not exist"
-msgstr "%s liga a algo que não existe"
-
-#: morphic/src/Validator.php
-msgid "%s nests too deep"
-msgstr "%s tem um aninhamento excessivo"
-
-#: morphic/src/Validator.php
-msgid "data is %1$d bytes; the limit is %2$d"
-msgstr "os dados têm %1$d bytes; o limite é %2$d"
-
-#: morphic/src/Validator.php
-msgid "each item names one of %s in __component"
-msgstr "cada item indica um de %s em __component"
-
-#: morphic/src/Validator.php
-msgid "translations are an object keyed by language code"
-msgstr "as traduções são um objeto indexado pelo código do idioma"
-
-#: morphic/src/Validator.php
-msgid "translations of %s are an object"
-msgstr "as traduções de %s são um objeto"
-
-#: morphic/src/Validator.php
-msgid "unknown kind %s"
-msgstr "tipo desconhecido %s"
-
-#: morphic/src/Webhooks.php
-msgid "%1$s answered %2$s for op %3$s"
-msgstr "%1$s respondeu %2$s para a operação %3$s"
-
-#: morphic/src/Webhooks.php
-msgid "HTTP %d"
-msgstr "HTTP %d"
-
-#: morphic/src/Webhooks.php
-msgid "webhook urls are public http or https urls"
-msgstr "os URLs de webhook têm de ser URLs http ou https públicos"
-
-#: plugin header
-msgid "Morphic – Adaptive Content Engine"
-msgstr "Morphic – Motor de Conteúdo Adaptativo"
-
-#: plugin header
-msgid "Custom fields, custom post types and relations in a visual builder. A fast ACF alternative with a REST API for headless sites."
-msgstr "Campos personalizados, tipos de conteúdo personalizados e relações num construtor visual. Uma alternativa rápida ao ACF com uma REST API para sites desacoplados."
-
-#: morphic/assets/app
-msgid "Interface language"
-msgstr "Idioma da interface"
-
-#: morphic/assets/app
-msgid "Language"
-msgstr "Idioma"
-
-#: morphic/assets/app
-msgid "Site default"
-msgstr "Predefinição do site"
-
-#: morphic/assets/app
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:104
+msgid "No"
+msgstr "Não"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:228
+msgid "Nothing here yet."
+msgstr "Ainda não há nada aqui."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:264
+#, php-format
+msgid ""
+"No filter of %1$s matches this list. Turn on \"Filter by this field\" for: "
+"%2$s"
+msgstr ""
+"Nenhum filtro de %1$s corresponde a esta lista. Ative «Filtrar por este "
+"campo» para: %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:433
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:238
+msgid "Title"
+msgstr "Título"
+
+#: /Users/bogdan/projects/datacms/morphic/src/I18n.php:74
 msgid "English (United States)"
 msgstr "Inglês (Estados Unidos)"
 
-#: morphic/assets/app
-msgid "Changes the language of the Morphic admin screens for your user only."
-msgstr "Altera o idioma dos ecrãs de administração do Morphic apenas para o seu utilizador."
+#: /Users/bogdan/projects/datacms/morphic/src/Keys.php:34
+msgid "API key"
+msgstr "Chave de API"
 
-#: morphic/assets/app
+#: /Users/bogdan/projects/datacms/morphic/src/Keys.php:54
+#, php-format
+msgid "key %s"
+msgstr "chave %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
+msgid "Morphic: the stored languages are invalid, so the site locale is used."
+msgstr "Morphic: os idiomas guardados são inválidos, por isso é usado o idioma do site."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
+msgid "language codes look like en, fr or pt-br"
+msgstr "os códigos de idioma têm este formato: en, fr ou pt-br"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:54
+msgid "keep at least one language"
+msgstr "mantenha pelo menos um idioma"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:57
+msgid "at most 100 languages"
+msgstr "no máximo 100 idiomas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:163
+msgid "type names are lowercase snake, up to 64 characters"
+msgstr "os nomes de tipo são snake_case em minúsculas, até 64 caracteres"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:167
+#, php-format
+msgid "kind is one of %s"
+msgstr "o tipo é um dos seguintes: %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:175
+msgid "prefix is exactly three lowercase letters"
+msgstr "o prefixo tem exatamente três letras minúsculas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:180
+#, php-format
+msgid "prefix %1$s belongs to %2$s"
+msgstr "o prefixo %1$s pertence a %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:184
+#, php-format
+msgid "maxBytes is 1 to %d"
+msgstr "maxBytes vai de 1 a %d"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:187
+msgid "partition is self or parent"
+msgstr "a partição é self ou parent"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:192
+#, php-format
+msgid "parent type %s does not exist"
+msgstr "o tipo pai %s não existe"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:200
+msgid "secret fields are not supported inside components"
+msgstr "os campos secretos não são suportados dentro de componentes"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:207
+msgid "relation names are lowercase snake"
+msgstr "os nomes de relação são snake_case em minúsculas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:210
+msgid "a relation cannot share a name with a field"
+msgstr "uma relação não pode ter o mesmo nome que um campo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:214
+msgid "a relation names its target types"
+msgstr "uma relação indica os tipos de destino"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:219
+#, php-format
+msgid "target type %s does not exist"
+msgstr "o tipo de destino %s não existe"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:223
+msgid "cardinality is one or many"
+msgstr "a cardinalidade é um ou muitos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:228
+#, php-format
+msgid "index name %s is used twice"
+msgstr "o nome de índice %s está repetido"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:236
+msgid "a composite index has 2 to 4 fields"
+msgstr "um índice composto tem de 2 a 4 campos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:249
+msgid "only text, number, bool, time, enum, id and media are indexable"
+msgstr ""
+"só texto, número, booleano, hora, enumeração, id e multimédia são indexáveis"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:253
+#, php-format
+msgid "an ordered index needs max of at most %1$d; use fulltext"
+msgstr ""
+"um índice ordenado precisa de max com no máximo %1$d; use texto integral"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:256
+msgid "secret fields are not indexable"
+msgstr "os campos secretos não são indexáveis"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:262
+#, php-format
+msgid "at most %d single-field indexes"
+msgstr "no máximo %d índices de campo único"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:266
+#, php-format
+msgid "at most %d composite indexes"
+msgstr "no máximo %d índices compostos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:270
+#, php-format
+msgid "at most %d fulltext fields"
+msgstr "no máximo %d campos de texto integral"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:276
+#, php-format
+msgid "%1$s is not a field of %2$s"
+msgstr "%1$s não é um campo de %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:280
+msgid "secret fields cannot be unique"
+msgstr "os campos secretos não podem ser únicos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:288
+msgid "publishing needs an options field that has the value published"
+msgstr "a publicação precisa de um campo de opções com o valor published"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:292
+#, php-format
+msgid "turn on \"Filter by this field\" for %s"
+msgstr "ative «Filtrar por este campo» em %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:298
+msgid "choose posts, pages, users, a taxonomy or a post type"
+msgstr ""
+"escolha publicações, páginas, utilizadores, uma taxonomia ou um tipo de "
+"publicação"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:308
+msgid "attached models need a filterable, unique number field called wpId"
+msgstr ""
+"os modelos associados precisam de um campo numérico filtrável e único "
+"chamado wpId"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:314
+#, php-format
+msgid "write cost %1$d keys exceeds %2$d"
+msgstr "o custo de escrita de %1$d chaves excede %2$d"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:318
+msgid "access rules are lists"
+msgstr "as regras de acesso são listas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:323
+msgid "an upgrade step is a list of operations"
+msgstr "um passo de atualização é uma lista de operações"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:328
+#, php-format
+msgid "upgrade operations are %s"
+msgstr "as operações de atualização são %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:338
+#, php-format
+msgid "%s is not an indexable field, relation or system field"
+msgstr "%s não é um campo indexável, relação ou campo do sistema"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:342
+#, php-format
+msgid "relation %s must have cardinality one to be used here"
+msgstr "a relação %s tem de ter cardinalidade um para ser usada aqui"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:346
+#, php-format
+msgid "%s is secret and cannot be indexed, sorted or grouped"
+msgstr "%s é secreto e não pode ser indexado, ordenado nem agrupado"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:353
+msgid "fields nest at most 8 levels"
+msgstr "os campos podem ter no máximo 8 níveis de aninhamento"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:358
+msgid "field names are lowerCamel"
+msgstr "os nomes dos campos são lowerCamel"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:362
+#, php-format
+msgid "%s is a system field"
+msgstr "%s é um campo do sistema"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:366
+#, php-format
+msgid "field kind is one of %s"
+msgstr "o tipo de campo é um dos seguintes: %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:370
+msgid "an enum lists its values"
+msgstr "uma enumeração indica os seus valores"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:378
+msgid "choose what this field links to: posts, pages, users or terms"
+msgstr ""
+"escolha o que este campo liga: publicações, páginas, utilizadores ou termos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:381
+msgid "a field that links to several items cannot be a filter"
+msgstr "um campo que liga a vários itens não pode ser um filtro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:389
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:399
+#, php-format
+msgid "component %s does not exist"
+msgstr "o componente %s não existe"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:394
+msgid "a dynamic zone lists its components"
+msgstr "uma zona dinâmica lista os seus componentes"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:406
+msgid "a list holds text, number, bool, time, enum, id, media or object"
+msgstr ""
+"uma lista contém texto, número, booleano, hora, enumeração, id, multimédia "
+"ou objeto"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:412
+msgid "an enum list lists its values"
+msgstr "uma lista de enumeração indica os seus valores"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:416
+#, php-format
+msgid "an indexed list sets max of at most %d"
+msgstr "uma lista indexada define max com no máximo %d"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:421
+#, php-format
+msgid "secret is one of %1$s%2$s"
+msgstr "secret é um dos seguintes: %1$s%2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:421
+msgid "; sealed fields need Morphic Pro"
+msgstr "; os campos selados precisam do Morphic Pro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:424
+msgid "only text fields can be secret"
+msgstr "só os campos de texto podem ser secretos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:427
+msgid "only top-level fields can be secret"
+msgstr "só os campos de nível superior podem ser secretos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:435
+msgid "only top-level, non-secret content fields can be translated"
+msgstr ""
+"só os campos de conteúdo de nível superior e não secretos podem ser "
+"traduzidos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:438
+msgid "pattern is not a valid regular expression"
+msgstr "o padrão não é uma expressão regular válida"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:442
+msgid "normalise steps are trim, lower, upper, slug"
+msgstr "os passos de normalização são trim, lower, upper, slug"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:231
+#, php-format
+msgid "no free prefix for %s"
+msgstr "não há prefixo livre para %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:239
+msgid "Slug"
+msgstr "Slug"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:240
+msgid "Status"
+msgstr "Estado"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:241
+msgid "Published"
+msgstr "Publicado"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:242
+msgid "Content"
+msgstr "Conteúdo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:243
+msgid "Excerpt"
+msgstr "Resumo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:244
+msgid "Featured image"
+msgstr "Imagem destacada"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:245
+msgid "Author"
+msgstr "Autor"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:246
+msgid "Original post"
+msgstr "Publicação original"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:296
+#, php-format
+msgid "post type %s cannot be imported"
+msgstr "o tipo de publicação %s não pode ser importado"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:299
+msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
+msgstr ""
+"o modelo tem de começar com uma letra e usar apenas a-z, 0-9 e _ (máx. 64)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:303
+#, php-format
+msgid "a model called %s already exists"
+msgstr "já existe um modelo chamado %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:529
+#, php-format
+msgid "20 with %1$s = %2$s"
+msgstr "20 com %1$s = %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Morphic.php:84
+#, php-format
+msgid "no index of %s answers this query; add a filter for these fields"
+msgstr ""
+"nenhum índice de %s responde a esta consulta; adicione um filtro para estes "
+"campos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:61
+#, php-format
+msgid "%s content API"
+msgstr "API de conteúdo %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:63
+msgid ""
+"Generated by Morphic from the content models of this site. Writes are "
+"compare-and-swap on rev; send the rev you read."
+msgstr ""
+"Gerado pelo Morphic a partir dos modelos de conteúdo deste site. As escritas "
+"verificam o rev (compare-and-swap); envie o rev que leu."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:69
+msgid "WordPress username and an application password."
+msgstr "Nome de utilizador do WordPress e uma palavra-passe de aplicação."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:132
+msgid "Secret: reads return <redacted>."
+msgstr "Secreto: as leituras devolvem <redacted>."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:148
+msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
+msgstr "Hora em milissegundos Unix (são aceites cadeias ISO 8601 na escrita)."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:157
+msgid ""
+"Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
+msgstr ""
+"ID do anexo na biblioteca de multimédia. Adicione ?expand=<field> para obter "
+"o URL, os tamanhos e o texto alternativo."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:164
+#, php-format
+msgid "WordPress %s id"
+msgstr "ID %s no WordPress"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:211
+#, php-format
+msgid "Id, or the entry with ?expand=%s"
+msgstr "ID, ou a entrada com ?expand=%s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:238
+msgid "Required on update: the rev you read."
+msgstr "Obrigatório na atualização: o rev que leu."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:239
+msgid "Idempotency key; a repeat returns the first result."
+msgstr "Chave de idempotência; uma repetição devolve o primeiro resultado."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:244
+msgid "OK"
+msgstr "OK"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:249
+msgid "Comma separated relation and media field names."
+msgstr "Nomes dos campos de relação e multimédia, separados por vírgulas."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:255
+#, php-format
+msgid "List %s"
+msgstr "Listar %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:259
+msgid "Create"
+msgstr "Criar"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:260
+msgid "Created"
+msgstr "Criado"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:264
+msgid "Get one"
+msgstr "Obter um"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:265
+msgid "Replace data (send rev)"
+msgstr "Substituir dados (enviar rev)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:266
+msgid "Change some fields (send rev)"
+msgstr "Alterar alguns campos (enviar rev)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:267
+msgid "Move to the bin"
+msgstr "Mover para o lixo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:269
+msgid "Restore from the bin"
+msgstr "Restaurar do lixo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:274
+msgid "Equality; fill a prefix of the index fields in order."
+msgstr "Igualdade; preencha um prefixo dos campos do índice, por ordem."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:277
+msgid "Range on the first index field after the equality prefix."
+msgstr "Intervalo no primeiro campo do índice após o prefixo de igualdade."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:280
+#, php-format
+msgid "Filter by %s"
+msgstr "Filtrar por %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:285
+#, php-format
+msgid "Get by %s"
+msgstr "Obter por %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:290
+msgid "Full-text search"
+msgstr "Pesquisa de texto integral"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:302
+#: /Users/bogdan/projects/datacms/morphic/src/Theme.php:54
+msgid "Not allowed"
+msgstr "Não permitido"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:303
+msgid "Not found"
+msgstr "Não encontrado"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:304
+msgid "Someone saved first; read again and retry"
+msgstr "Alguém guardou primeiro; leia novamente e tente de novo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:305
+msgid "Invalid input"
+msgstr "Dados inválidos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:306
+msgid "Temporarily unavailable or index building; retry"
+msgstr "Temporariamente indisponível ou índice em construção; tente novamente"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:50
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:60
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:187
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:291
+#: /Users/bogdan/projects/datacms/morphic/src/Schema.php:125
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:609
+msgid "the database could not complete the request; see the server error log"
+msgstr ""
+"a base de dados não conseguiu concluir o pedido; consulte o registo de erros "
+"do servidor"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:120
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:237
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:156
+#, php-format
+msgid "type %s"
+msgstr "tipo %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:141
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:239
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:244
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:763
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:834
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:904
+#, php-format
+msgid "node %s"
+msgstr "nó %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:163
+#, php-format
+msgid "%1$s %2$s.%3$s is %4$s"
+msgstr "%1$s %2$s.%3$s é %4$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:201
+msgid ""
+"the model changed since you opened it; reload and apply your changes again"
+msgstr ""
+"o modelo mudou desde que o abriu; recarregue e aplique as suas alterações "
+"novamente"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:204
+msgid "the kind of a type never changes"
+msgstr "a categoria de um tipo nunca muda"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:207
+msgid "the prefix of a type never changes"
+msgstr "o prefixo de um tipo nunca muda"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:250
+#, php-format
+msgid "%1$s is referenced by %2$s"
+msgstr "%1$s é referenciado por %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:93
+msgid "the request could not be completed; see the server error log"
+msgstr ""
+"o pedido não pôde ser concluído; consulte o registo de erros do servidor"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:118
+msgid "administrators only"
+msgstr "apenas administradores"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:161
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:71
+#, php-format
+msgid "you may not read %s"
+msgstr "não tem permissão para ler %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:222
+msgid "must be field=value pairs"
+msgstr "tem de ser pares campo=valor"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:313
+msgid "value is too long"
+msgstr "o valor é demasiado longo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:318
+msgid "too many attempts; try again in a few minutes"
+msgstr "demasiadas tentativas; tente novamente dentro de alguns minutos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:393
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:397
+msgid "history days is zero (keep forever) or more"
+msgstr "os dias de histórico têm de ser zero (manter para sempre) ou mais"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:408
+msgid "choose a language from the list"
+msgstr "escolha um idioma da lista"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:49
+#, php-format
+msgid "%s is not a settings page"
+msgstr "%s não é uma página de definições"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:84
+#, php-format
+msgid "you may not update %s"
+msgstr "não tem permissão para atualizar %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:163
+#, php-format
+msgid "limit is 1 to %d"
+msgstr "o limite é de 1 a %d"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:180
+msgid "cursor is not one this server issued"
+msgstr "o cursor não foi emitido por este servidor"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:330
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:226
+#, php-format
+msgid "%s is a number"
+msgstr "%s é um número"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:338
+#, php-format
+msgid "%s is a time"
+msgstr "%s é uma data e hora"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:356
+#, php-format
+msgid "%1$s has no index %2$s"
+msgstr "%1$s não tem o índice %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:371
+#, php-format
+msgid "equality fields must be a prefix of %s"
+msgstr "os campos de igualdade têm de ser um prefixo de %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:377
+msgid "a range needs the next field of the index after the equality prefix"
+msgstr ""
+"um intervalo precisa do campo seguinte do índice após o prefixo de igualdade"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:400
+msgid "range operators are gt, gte, lt, lte"
+msgstr "os operadores de intervalo são gt, gte, lt, lte"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:447
+#, php-format
+msgid "%1$s has no unique rule %2$s"
+msgstr "%1$s não tem a regra de unicidade %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:454
+#, php-format
+msgid "getBy needs every field of %s"
+msgstr "getBy precisa de todos os campos de %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:463
+#, php-format
+msgid "%1$s with that %2$s"
+msgstr "%1$s com esse %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:531
+#, php-format
+msgid "%1$s has no fulltext index on %2$s"
+msgstr "%1$s não tem índice de texto integral em %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:531
+#, php-format
+msgid "%s has no fulltext index"
+msgstr "%s não tem índice de texto integral"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:575
+msgid "request keys are 1 to 128 characters"
+msgstr "as chaves de pedido têm de 1 a 128 caracteres"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:599
+#, php-format
+msgid "request key %s was used concurrently"
+msgstr "a chave de pedido %s foi usada em simultâneo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:633
+#, php-format
+msgid "%s has no parent types"
+msgstr "%s não tem tipos pai"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:638
+#, php-format
+msgid "parent %s does not exist"
+msgstr "o pai %s não existe"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:642
+#, php-format
+msgid "a %1$s cannot be under a %2$s"
+msgstr "um %1$s não pode estar sob um %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:683
+msgid "an update sends the rev it read"
+msgstr "uma atualização envia o rev que leu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:687
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:770
+#, php-format
+msgid "%1$s is at rev %2$s, not %3$s"
+msgstr "%1$s está na rev %2$s, não na %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:703
+#, php-format
+msgid "a %s stays under its partition root; set partition self to move it"
+msgstr ""
+"um %s permanece sob a raiz da sua partição; defina partition self para o "
+"mover"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:706
+msgid "a node cannot be its own parent"
+msgstr "um nó não pode ser o seu próprio pai"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:766
+msgid "a delete sends the rev it read"
+msgstr "uma eliminação envia o rev que leu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:798
+#, php-format
+msgid "deleted node %s"
+msgstr "nó eliminado %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:802
+#, php-format
+msgid "%1$s is at rev %2$s"
+msgstr "%1$s está na rev %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:809
+#, php-format
+msgid "restore the parent %s first"
+msgstr "restaure primeiro o pai %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:837
+msgid "delete a node before purging it"
+msgstr "elimine o nó antes de o remover definitivamente"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:918
+#, php-format
+msgid "edge %s"
+msgstr "aresta %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:929
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:990
+#, php-format
+msgid "%1$s has no relation %2$s"
+msgstr "%1$s não tem a relação %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:934
+#, php-format
+msgid "%s is not a node id of a known type"
+msgstr "%s não é um ID de nó de um tipo conhecido"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:938
+#, php-format
+msgid "%1$s links to %2$s, not %3$s"
+msgstr "%1$s liga-se a %2$s, não a %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:944
+#, php-format
+msgid "%s does not exist"
+msgstr "%s não existe"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:995
+#, php-format
+msgid "%s links to one node"
+msgstr "%s liga-se a um só nó"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1046
+#, php-format
+msgid "another %1$s already has this %2$s"
+msgstr "outro %1$s já tem este %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1240
+#, php-format
+msgid "%s is not a hashed secret"
+msgstr "%s não é um segredo com hash"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1308
+#, php-format
+msgid "%1$s and %2$s share a value of %3$s"
+msgstr "%1$s e %2$s partilham um valor de %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Theme.php:441
+msgid "Morphic field"
+msgstr "Campo Morphic"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Transfer.php:69
+msgid "this is not a Morphic export file"
+msgstr "este não é um ficheiro de exportação do Morphic"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Transfer.php:83
+#, php-format
+msgid "import at most %d entries at once"
+msgstr "importe no máximo %d entradas de cada vez"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:64
+#, php-format
+msgid "%s is a sealed field; sealing needs Morphic Pro"
+msgstr "%s é um campo selado; a selagem requer o Morphic Pro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:99
+#, php-format
+msgid "data is %1$d bytes; the limit is %2$d"
+msgstr "os dados têm %1$d bytes; o limite é %2$d"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:107
+msgid "translations are an object keyed by language code"
+msgstr "as traduções são um objeto indexado pelo código do idioma"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:115
+#, php-format
+msgid "%s is the default language. Enter its values in the main fields."
+msgstr "%s é o idioma predefinido. Introduza os valores nos campos principais."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:119
+#, php-format
+msgid "translations of %s are an object"
+msgstr "as traduções de %s são um objeto"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:125
+#, php-format
+msgid "%s is not translatable"
+msgstr "%s não é traduzível"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:188
+#, php-format
+msgid "%s is text"
+msgstr "%s é texto"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:197
+#, php-format
+msgid "%1$s is shorter than %2$s"
+msgstr "%1$s é mais curto do que %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:201
+#, php-format
+msgid "%1$s is longer than %2$s"
+msgstr "%1$s é mais longo do que %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:205
+#, php-format
+msgid "%1$s does not match %2$s"
+msgstr "%1$s não corresponde a %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:210
+#, php-format
+msgid "%s is a web address starting with http:// or https://"
+msgstr "%s é um endereço web que começa por http:// ou https://"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:216
+#, php-format
+msgid "%s is a color like #5b5bf6"
+msgstr "%s é uma cor como #5b5bf6"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:230
+#, php-format
+msgid "%s is a whole number"
+msgstr "%s é um número inteiro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:234
+#, php-format
+msgid "%1$s is below %2$s"
+msgstr "%1$s é inferior a %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:238
+#, php-format
+msgid "%1$s is above %2$s"
+msgstr "%1$s é superior a %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:244
+#, php-format
+msgid "%s is true or false"
+msgstr "%s é verdadeiro ou falso"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:252
+#, php-format
+msgid "%s is a time in Unix milliseconds or ISO 8601"
+msgstr "%s é uma hora em milissegundos Unix ou em ISO 8601"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:259
+#, php-format
+msgid "%s is a time in Unix milliseconds"
+msgstr "%s é uma hora em milissegundos Unix"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:269
+#, php-format
+msgid "%s links to more than 500 items"
+msgstr "%s liga a mais de 500 itens"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:277
+#, php-format
+msgid "%s holds WordPress ids"
+msgstr "%s guarda IDs do WordPress"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:281
+#, php-format
+msgid "%s links to something that does not exist"
+msgstr "%s liga a algo que não existe"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:289
+#, php-format
+msgid "%1$s is one of %2$s"
+msgstr "%1$s é um dos valores %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:295
+#, php-format
+msgid "%s is a node id"
+msgstr "%s é um ID de nó"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:301
+#, php-format
+msgid "%s is a media library attachment id"
+msgstr "%s é um ID de anexo da biblioteca de multimédia"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:305
+#, php-format
+msgid "%s is not a media library attachment"
+msgstr "%s não é um anexo da biblioteca de multimédia"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:312
+#, php-format
+msgid "%1$s is larger than %2$s bytes"
+msgstr "%1$s é maior do que %2$s bytes"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:323
+#, php-format
+msgid "%s is a list of components"
+msgstr "%s é uma lista de componentes"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:331
+#, php-format
+msgid "each item names one of %s in __component"
+msgstr "cada item indica um de %s em __component"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:341
+#, php-format
+msgid "%s is a list"
+msgstr "%s é uma lista"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:352
+#, php-format
+msgid "unknown kind %s"
+msgstr "tipo desconhecido %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:370
+#, php-format
+msgid "%1$s has fewer than %2$s items"
+msgstr "%1$s tem menos de %2$s itens"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:374
+#, php-format
+msgid "%1$s has more than %2$s items"
+msgstr "%1$s tem mais de %2$s itens"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:382
+#, php-format
+msgid "%s is an object"
+msgstr "%s é um objeto"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:386
+#, php-format
+msgid "%s nests too deep"
+msgstr "%s tem um aninhamento excessivo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:32
+msgid "webhook urls are public http or https urls"
+msgstr "os URLs de webhook têm de ser URLs http ou https públicos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:110
+#, php-format
+msgid "%1$s answered %2$s for op %3$s"
+msgstr "%1$s respondeu %2$s para a operação %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:110
+#, php-format
+msgid "HTTP %d"
+msgstr "HTTP %d"
+
+
+msgid "Interface language"
+msgstr "Idioma da interface"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Site default"
+msgstr "Predefinição do site"
+
+msgid "Changes the language of the Morphic admin screens for your user only."
+msgstr ""
+"Altera o idioma dos ecrãs de administração do Morphic apenas para o seu "
+"utilizador."
+
 msgid "Save"
 msgstr "Guardar"
 
-#: morphic/assets/app
-msgid "choose a language from the list"
-msgstr "escolha um idioma da lista"

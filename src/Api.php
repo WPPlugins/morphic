@@ -26,6 +26,10 @@ final class Api
 
     public function manifest(string $type, string $action): Manifest
     {
+        $kind = $this->registry->kindOf($type);
+        if ($kind !== null && !in_array($kind, Manifest::kinds(), true)) {
+            throw new Failure('pro_required', sprintf(__('%1$s is a %2$s model; it needs Morphic Pro', 'morphic'), $type, $kind));
+        }
         $manifest = $this->registry->get($type);
         if (!($this->can)($manifest, $action)) {
             /* translators: 1: action name, 2: model type name */
@@ -220,7 +224,7 @@ final class Api
             /* translators: %s: model type name */
             throw new Failure('forbidden', sprintf(__('you may not see deleted %s', 'morphic'), $type));
         }
-        $reverse = !empty($q['reverse']);
+        $reverse = filter_var($q['reverse'] ?? false, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) === true;
         if (array_key_exists('parent', $q)) {
             $parent = $q['parent'] === '' || $q['parent'] === 'null' ? null : (string) $q['parent'];
             $page = $this->store->children($parent, $type, $q['cursor'] ?? null, $q['limit'] ?? null, $bin, $reverse);

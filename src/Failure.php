@@ -13,6 +13,7 @@ final class Failure extends \RuntimeException
         'conflict' => 409,
         'invalid' => 422,
         'forbidden' => 403,
+        'pro_required' => 403,
         'closed' => 503,
         'unavailable' => 503,
         'quota' => 429,

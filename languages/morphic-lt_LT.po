@@ -1,847 +1,1059 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: morphic\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 06:56+0100\n"
 "Language: lt_LT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && (n % 100 < 11 || n % 100 > 19)) ? 0 : ((n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19)) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && (n % 100 < 11 || n % 100 > "
+"19)) ? 0 : ((n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19)) ? "
+"1 : 2);\n"
 
-#: morphic/morphic.php
+#: /Users/bogdan/projects/datacms/morphic/morphic.php:22
+#, php-format
+msgid ""
+"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. "
+"Ask your host to switch to PHP 8.0 or newer."
+msgstr ""
+"Morphic reikalauja PHP 8.0 ar naujesnės versijos. Ši svetainė veikia su PHP "
+"%s, todėl Morphic sustabdytas. Prašykite savo paslaugų teikėjo perjungti į "
+"PHP 8.0 ar naujesnę versiją."
+
+#: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
 msgstr "Kas minutę (Morphic)"
 
-#: morphic/morphic.php
-msgid "Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. Ask your host to switch to PHP 8.0 or newer."
-msgstr "Morphic reikalauja PHP 8.0 ar naujesnės versijos. Ši svetainė veikia su PHP %s, todėl Morphic sustabdytas. Prašykite savo paslaugų teikėjo perjungti į PHP 8.0 ar naujesnę versiją."
-
-#: morphic/src/Access.php
+#: /Users/bogdan/projects/datacms/morphic/src/Access.php:72
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:36
+#, php-format
 msgid "you may not %1$s %2$s"
 msgstr "neturite leidimo %1$s %2$s"
 
-#: morphic/src/Admin.php
-msgid "Help"
-msgstr "Pagalba"
-
-#: morphic/src/Admin.php
+#: /Users/bogdan/projects/datacms/morphic/src/Admin.php:35
 msgid "Open"
 msgstr "Atidaryti"
 
-#: morphic/src/Api.php
-msgid "search needs q"
-msgstr "paieškai reikalingas parametras q"
+#: /Users/bogdan/projects/datacms/morphic/src/Admin.php:36
+msgid "Help"
+msgstr "Pagalba"
 
-#: morphic/src/Api.php
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:31
+#, php-format
+msgid "%1$s is a %2$s model; it needs Morphic Pro"
+msgstr "%1$s yra %2$s modelis; jam reikia Morphic Pro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:193
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:225
+#, php-format
 msgid "you may not see deleted %s"
 msgstr "neturite leidimo matyti ištrintų %s"
 
-#: morphic/src/Attach.php
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:312
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:228
+msgid "must be a single value"
+msgstr "turi būti viena reikšmė"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:320
+msgid "search needs q"
+msgstr "paieškai reikalingas parametras q"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:173
+#, php-format
 msgid "Morphic fields were not saved: %s"
 msgstr "Morphic laukai neišsaugoti: %s"
 
-#: morphic/src/Attach.php
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:262
+#, php-format
+msgid "%s needs a valid email address, for example name@example.com"
+msgstr "%s reikia galiojančio el. pašto adreso, pavyzdžiui name@example.com"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:338
 msgid "you may not see the fields attached to this item"
 msgstr "neturite leidimo matyti šiam elementui priskirtų laukų"
 
-#: morphic/src/Failure.php
+#: /Users/bogdan/projects/datacms/morphic/src/Failure.php:41
+#, php-format
 msgid "%s not found"
 msgstr "%s nerasta"
 
-#: morphic/src/Frontend.php
-msgid "No"
-msgstr "Ne"
-
-#: morphic/src/Frontend.php
-msgid "No filter of %1$s matches this list. Turn on \"Filter by this field\" for: %2$s"
-msgstr "Nė vienas %1$s filtras neatitinka šio sąrašo. Įjunkite „Filtruoti pagal šį lauką“ šiems: %2$s"
-
-#: morphic/src/Frontend.php
-msgid "Nothing here yet."
-msgstr "Kol kas čia tuščia."
-
-#: morphic/src/Frontend.php
-msgid "Title"
-msgstr "Pavadinimas"
-
-#: morphic/src/Frontend.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:54
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:58
 msgid "Untitled"
 msgstr "Be pavadinimo"
 
-#: morphic/src/Frontend.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:104
 msgid "Yes"
 msgstr "Taip"
 
-#: morphic/src/Keys.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:104
+msgid "No"
+msgstr "Ne"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:228
+msgid "Nothing here yet."
+msgstr "Kol kas čia tuščia."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:264
+#, php-format
+msgid ""
+"No filter of %1$s matches this list. Turn on \"Filter by this field\" for: "
+"%2$s"
+msgstr ""
+"Nė vienas %1$s filtras neatitinka šio sąrašo. Įjunkite „Filtruoti pagal šį "
+"lauką“ šiems: %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:433
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:238
+msgid "Title"
+msgstr "Pavadinimas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/I18n.php:74
+msgid "English (United States)"
+msgstr "Anglų (JAV)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Keys.php:34
 msgid "API key"
 msgstr "API raktas"
 
-#: morphic/src/Keys.php
+#: /Users/bogdan/projects/datacms/morphic/src/Keys.php:54
+#, php-format
 msgid "key %s"
 msgstr "raktas %s"
 
-#: morphic/src/Languages.php
-msgid "at most 100 languages"
-msgstr "ne daugiau kaip 100 kalbų"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
+msgid "Morphic: the stored languages are invalid, so the site locale is used."
+msgstr "Morphic: išsaugotos kalbos neteisingos, todėl naudojama svetainės kalba."
 
-#: morphic/src/Languages.php
-msgid "keep at least one language"
-msgstr "palikite bent vieną kalbą"
-
-#: morphic/src/Languages.php
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
 msgstr "kalbų kodai atrodo taip: en, fr arba pt-br"
 
-#: morphic/src/Manifest.php
-msgid "%1$s is not a field of %2$s"
-msgstr "%1$s nėra modelio %2$s laukas"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:54
+msgid "keep at least one language"
+msgstr "palikite bent vieną kalbą"
 
-#: morphic/src/Manifest.php
-msgid "%s is a system field"
-msgstr "%s yra sisteminis laukas"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:57
+msgid "at most 100 languages"
+msgstr "ne daugiau kaip 100 kalbų"
 
-#: morphic/src/Manifest.php
-msgid "%s is not an indexable field, relation or system field"
-msgstr "%s nėra indeksuojamas laukas, ryšys ar sisteminis laukas"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:163
+msgid "type names are lowercase snake, up to 64 characters"
+msgstr ""
+"tipų pavadinimai rašomi mažosiomis raidėmis su pabraukimais, iki 64 simbolių"
 
-#: morphic/src/Manifest.php
-msgid "%s is secret and cannot be indexed, sorted or grouped"
-msgstr "%s yra slaptas, todėl negali būti indeksuojamas, rikiuojamas ar grupuojamas"
-
-#: morphic/src/Manifest.php
-msgid "; sealed fields need Morphic Pro"
-msgstr "; užšifruotiems laukams reikia Morphic Pro"
-
-#: morphic/src/Manifest.php
-msgid "a composite index has 2 to 4 fields"
-msgstr "sudėtiniame indekse turi būti nuo 2 iki 4 laukų"
-
-#: morphic/src/Manifest.php
-msgid "a dynamic zone lists its components"
-msgstr "dinaminė zona turi nurodyti savo komponentus"
-
-#: morphic/src/Manifest.php
-msgid "a field that links to several items cannot be a filter"
-msgstr "lauko, susieto su keliais elementais, negalima naudoti kaip filtro"
-
-#: morphic/src/Manifest.php
-msgid "a list holds text, number, bool, time, enum, id, media or object"
-msgstr "sąraše gali būti tekstas, skaičius, bool, laikas, išvardijimas, id, medija arba objektas"
-
-#: morphic/src/Manifest.php
-msgid "a relation cannot share a name with a field"
-msgstr "ryšys negali turėti to paties pavadinimo kaip laukas"
-
-#: morphic/src/Manifest.php
-msgid "a relation names its target types"
-msgstr "ryšys nurodo savo tikslinius tipus"
-
-#: morphic/src/Manifest.php
-msgid "access rules are lists"
-msgstr "prieigos taisyklės turi būti sąrašai"
-
-#: morphic/src/Manifest.php
-msgid "an enum list lists its values"
-msgstr "išvardijimo sąraše nurodykite jo reikšmes"
-
-#: morphic/src/Manifest.php
-msgid "an enum lists its values"
-msgstr "išvardijime nurodykite jo reikšmes"
-
-#: morphic/src/Manifest.php
-msgid "an indexed list sets max of at most %d"
-msgstr "indeksuoto sąrašo maks. reikšmė gali būti ne didesnė kaip %d"
-
-#: morphic/src/Manifest.php
-msgid "an ordered index needs max of at most %1$d; use fulltext"
-msgstr "rikiuojamam indeksui maks. reikšmė turi būti ne didesnė kaip %1$d; naudokite visateksčią paiešką"
-
-#: morphic/src/Manifest.php
-msgid "an upgrade step is a list of operations"
-msgstr "naujinimo žingsnis yra operacijų sąrašas"
-
-#: morphic/src/Manifest.php
-msgid "at most %d composite indexes"
-msgstr "ne daugiau kaip %d sudėtinių indeksų"
-
-#: morphic/src/Manifest.php
-msgid "at most %d fulltext fields"
-msgstr "ne daugiau kaip %d visateksčių laukų"
-
-#: morphic/src/Manifest.php
-msgid "at most %d single-field indexes"
-msgstr "ne daugiau kaip %d vieno lauko indeksų"
-
-#: morphic/src/Manifest.php
-msgid "attached models need a filterable, unique number field called wpId"
-msgstr "priskirtiems modeliams reikia filtruojamo, unikalaus skaitmeninio lauko, pavadinto wpId"
-
-#: morphic/src/Manifest.php
-msgid "cardinality is one or many"
-msgstr "kardinalumas: vienas arba daug"
-
-#: morphic/src/Manifest.php
-msgid "choose posts, pages, users, a taxonomy or a post type"
-msgstr "pasirinkite įrašus, puslapius, naudotojus, taksonomiją ar įrašo tipą"
-
-#: morphic/src/Manifest.php
-msgid "choose what this field links to: posts, pages, users or terms"
-msgstr "pasirinkite, į ką šis laukas rodo: įrašus, puslapius, naudotojus ar terminus"
-
-#: morphic/src/Manifest.php
-msgid "component %s does not exist"
-msgstr "komponentas %s neegzistuoja"
-
-#: morphic/src/Manifest.php
-msgid "field kind is one of %s"
-msgstr "lauko rūšis yra viena iš: %s"
-
-#: morphic/src/Manifest.php
-msgid "field names are lowerCamel"
-msgstr "laukų pavadinimai rašomi lowerCamel formatu"
-
-#: morphic/src/Manifest.php
-msgid "fields nest at most 8 levels"
-msgstr "laukai gali būti įdedami ne daugiau kaip 8 lygmenimis"
-
-#: morphic/src/Manifest.php
-msgid "index name %s is used twice"
-msgstr "indekso pavadinimas %s naudojamas du kartus"
-
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:167
+#, php-format
 msgid "kind is one of %s"
 msgstr "rūšis yra viena iš: %s"
 
-#: morphic/src/Manifest.php
-msgid "maxBytes is 1 to %d"
-msgstr "maxBytes reikšmė nuo 1 iki %d"
-
-#: morphic/src/Manifest.php
-msgid "normalise steps are trim, lower, upper, slug"
-msgstr "normalizavimo žingsniai: trim, lower, upper, slug"
-
-#: morphic/src/Manifest.php
-msgid "only text fields can be secret"
-msgstr "slaptais gali būti tik tekstiniai laukai"
-
-#: morphic/src/Manifest.php
-msgid "only text, number, bool, time, enum, id and media are indexable"
-msgstr "indeksuojami yra tik tekstas, skaičius, bool, laikas, išvardijimas, id ir medija"
-
-#: morphic/src/Manifest.php
-msgid "only top-level fields can be secret"
-msgstr "slaptais gali būti tik aukščiausio lygio laukai"
-
-#: morphic/src/Manifest.php
-msgid "only top-level, non-secret content fields can be translated"
-msgstr "versti galima tik aukščiausio lygio neslaptus turinio laukus"
-
-#: morphic/src/Manifest.php
-msgid "parent type %s does not exist"
-msgstr "tėvinis tipas %s neegzistuoja"
-
-#: morphic/src/Manifest.php
-msgid "partition is self or parent"
-msgstr "skaidinys yra pats arba tėvinis"
-
-#: morphic/src/Manifest.php
-msgid "pattern is not a valid regular expression"
-msgstr "šablonas nėra tinkama reguliarioji išraiška"
-
-#: morphic/src/Manifest.php
-msgid "prefix %1$s belongs to %2$s"
-msgstr "priešdėlis %1$s priklauso %2$s"
-
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:175
 msgid "prefix is exactly three lowercase letters"
 msgstr "priešdėlį sudaro tiksliai trys mažosios raidės"
 
-#: morphic/src/Manifest.php
-msgid "publishing needs an options field that has the value published"
-msgstr "skelbimui reikia parinkčių lauko, kurio reikšmė yra paskelbta"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:180
+#, php-format
+msgid "prefix %1$s belongs to %2$s"
+msgstr "priešdėlis %1$s priklauso %2$s"
 
-#: morphic/src/Manifest.php
-msgid "relation %s must have cardinality one to be used here"
-msgstr "ryšys %s čia turi būti su kardinalumu vienas"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:184
+#, php-format
+msgid "maxBytes is 1 to %d"
+msgstr "maxBytes reikšmė nuo 1 iki %d"
 
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:187
+msgid "partition is self or parent"
+msgstr "skaidinys yra pats arba tėvinis"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:192
+#, php-format
+msgid "parent type %s does not exist"
+msgstr "tėvinis tipas %s neegzistuoja"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:200
+msgid "secret fields are not supported inside components"
+msgstr "slapti laukai komponentuose nepalaikomi"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:207
 msgid "relation names are lowercase snake"
 msgstr "ryšių pavadinimai rašomi mažosiomis raidėmis su pabraukimais"
 
-#: morphic/src/Manifest.php
-msgid "secret fields are not indexable"
-msgstr "slapti laukai neindeksuojami"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:210
+msgid "a relation cannot share a name with a field"
+msgstr "ryšys negali turėti to paties pavadinimo kaip laukas"
 
-#: morphic/src/Manifest.php
-msgid "secret fields cannot be unique"
-msgstr "slapti laukai negali būti unikalūs"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:214
+msgid "a relation names its target types"
+msgstr "ryšys nurodo savo tikslinius tipus"
 
-#: morphic/src/Manifest.php
-msgid "secret is one of %1$s%2$s"
-msgstr "slaptas yra viena iš reikšmių: %1$s%2$s"
-
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:219
+#, php-format
 msgid "target type %s does not exist"
 msgstr "tikslinis tipas %s neegzistuoja"
 
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:223
+msgid "cardinality is one or many"
+msgstr "kardinalumas: vienas arba daug"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:228
+#, php-format
+msgid "index name %s is used twice"
+msgstr "indekso pavadinimas %s naudojamas du kartus"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:236
+msgid "a composite index has 2 to 4 fields"
+msgstr "sudėtiniame indekse turi būti nuo 2 iki 4 laukų"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:249
+msgid "only text, number, bool, time, enum, id and media are indexable"
+msgstr ""
+"indeksuojami yra tik tekstas, skaičius, bool, laikas, išvardijimas, id ir "
+"medija"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:253
+#, php-format
+msgid "an ordered index needs max of at most %1$d; use fulltext"
+msgstr ""
+"rikiuojamam indeksui maks. reikšmė turi būti ne didesnė kaip %1$d; naudokite "
+"visateksčią paiešką"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:256
+msgid "secret fields are not indexable"
+msgstr "slapti laukai neindeksuojami"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:262
+#, php-format
+msgid "at most %d single-field indexes"
+msgstr "ne daugiau kaip %d vieno lauko indeksų"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:266
+#, php-format
+msgid "at most %d composite indexes"
+msgstr "ne daugiau kaip %d sudėtinių indeksų"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:270
+#, php-format
+msgid "at most %d fulltext fields"
+msgstr "ne daugiau kaip %d visateksčių laukų"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:276
+#, php-format
+msgid "%1$s is not a field of %2$s"
+msgstr "%1$s nėra modelio %2$s laukas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:280
+msgid "secret fields cannot be unique"
+msgstr "slapti laukai negali būti unikalūs"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:288
+msgid "publishing needs an options field that has the value published"
+msgstr "skelbimui reikia parinkčių lauko, kurio reikšmė yra paskelbta"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:292
+#, php-format
 msgid "turn on \"Filter by this field\" for %s"
 msgstr "įjunkite „Filtruoti pagal šį lauką“ %s"
 
-#: morphic/src/Manifest.php
-msgid "type names are lowercase snake, up to 64 characters"
-msgstr "tipų pavadinimai rašomi mažosiomis raidėmis su pabraukimais, iki 64 simbolių"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:298
+msgid "choose posts, pages, users, a taxonomy or a post type"
+msgstr "pasirinkite įrašus, puslapius, naudotojus, taksonomiją ar įrašo tipą"
 
-#: morphic/src/Manifest.php
-msgid "upgrade operations are %s"
-msgstr "naujinimo operacijos: %s"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:308
+msgid "attached models need a filterable, unique number field called wpId"
+msgstr ""
+"priskirtiems modeliams reikia filtruojamo, unikalaus skaitmeninio lauko, "
+"pavadinto wpId"
 
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:314
+#, php-format
 msgid "write cost %1$d keys exceeds %2$d"
 msgstr "rašymo kaina %1$d raktų viršija %2$d"
 
-#: morphic/src/Migrate.php
-msgid "20 with %1$s = %2$s"
-msgstr "20 su %1$s = %2$s"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:318
+msgid "access rules are lists"
+msgstr "prieigos taisyklės turi būti sąrašai"
 
-#: morphic/src/Migrate.php
-msgid "Author"
-msgstr "Autorius"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:323
+msgid "an upgrade step is a list of operations"
+msgstr "naujinimo žingsnis yra operacijų sąrašas"
 
-#: morphic/src/Migrate.php
-msgid "Content"
-msgstr "Turinys"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:328
+#, php-format
+msgid "upgrade operations are %s"
+msgstr "naujinimo operacijos: %s"
 
-#: morphic/src/Migrate.php
-msgid "Excerpt"
-msgstr "Santrauka"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:338
+#, php-format
+msgid "%s is not an indexable field, relation or system field"
+msgstr "%s nėra indeksuojamas laukas, ryšys ar sisteminis laukas"
 
-#: morphic/src/Migrate.php
-msgid "Featured image"
-msgstr "Iškeltas paveikslėlis"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:342
+#, php-format
+msgid "relation %s must have cardinality one to be used here"
+msgstr "ryšys %s čia turi būti su kardinalumu vienas"
 
-#: morphic/src/Migrate.php
-msgid "Original post"
-msgstr "Pradinis įrašas"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:346
+#, php-format
+msgid "%s is secret and cannot be indexed, sorted or grouped"
+msgstr ""
+"%s yra slaptas, todėl negali būti indeksuojamas, rikiuojamas ar grupuojamas"
 
-#: morphic/src/Migrate.php
-msgid "Published"
-msgstr "Paskelbta"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:353
+msgid "fields nest at most 8 levels"
+msgstr "laukai gali būti įdedami ne daugiau kaip 8 lygmenimis"
 
-#: morphic/src/Migrate.php
-msgid "Slug"
-msgstr "Nuoroda (slug)"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:358
+msgid "field names are lowerCamel"
+msgstr "laukų pavadinimai rašomi lowerCamel formatu"
 
-#: morphic/src/Migrate.php
-msgid "Status"
-msgstr "Būsena"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:362
+#, php-format
+msgid "%s is a system field"
+msgstr "%s yra sisteminis laukas"
 
-#: morphic/src/Migrate.php
-msgid "a model called %s already exists"
-msgstr "modelis pavadinimu %s jau egzistuoja"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:366
+#, php-format
+msgid "field kind is one of %s"
+msgstr "lauko rūšis yra viena iš: %s"
 
-#: morphic/src/Migrate.php
-msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
-msgstr "modelio pavadinimas turi prasidėti raide ir naudoti tik a-z, 0-9 ir _ (iki 64 simbolių)"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:370
+msgid "an enum lists its values"
+msgstr "išvardijime nurodykite jo reikšmes"
 
-#: morphic/src/Migrate.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:378
+msgid "choose what this field links to: posts, pages, users or terms"
+msgstr ""
+"pasirinkite, į ką šis laukas rodo: įrašus, puslapius, naudotojus ar terminus"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:381
+msgid "a field that links to several items cannot be a filter"
+msgstr "lauko, susieto su keliais elementais, negalima naudoti kaip filtro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:389
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:399
+#, php-format
+msgid "component %s does not exist"
+msgstr "komponentas %s neegzistuoja"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:394
+msgid "a dynamic zone lists its components"
+msgstr "dinaminė zona turi nurodyti savo komponentus"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:406
+msgid "a list holds text, number, bool, time, enum, id, media or object"
+msgstr ""
+"sąraše gali būti tekstas, skaičius, bool, laikas, išvardijimas, id, medija "
+"arba objektas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:412
+msgid "an enum list lists its values"
+msgstr "išvardijimo sąraše nurodykite jo reikšmes"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:416
+#, php-format
+msgid "an indexed list sets max of at most %d"
+msgstr "indeksuoto sąrašo maks. reikšmė gali būti ne didesnė kaip %d"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:421
+#, php-format
+msgid "secret is one of %1$s%2$s"
+msgstr "slaptas yra viena iš reikšmių: %1$s%2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:421
+msgid "; sealed fields need Morphic Pro"
+msgstr "; užšifruotiems laukams reikia Morphic Pro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:424
+msgid "only text fields can be secret"
+msgstr "slaptais gali būti tik tekstiniai laukai"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:427
+msgid "only top-level fields can be secret"
+msgstr "slaptais gali būti tik aukščiausio lygio laukai"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:435
+msgid "only top-level, non-secret content fields can be translated"
+msgstr "versti galima tik aukščiausio lygio neslaptus turinio laukus"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:438
+msgid "pattern is not a valid regular expression"
+msgstr "šablonas nėra tinkama reguliarioji išraiška"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:442
+msgid "normalise steps are trim, lower, upper, slug"
+msgstr "normalizavimo žingsniai: trim, lower, upper, slug"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:231
+#, php-format
 msgid "no free prefix for %s"
 msgstr "%s nėra laisvo priešdėlio"
 
-#: morphic/src/Migrate.php
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:239
+msgid "Slug"
+msgstr "Nuoroda (slug)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:240
+msgid "Status"
+msgstr "Būsena"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:241
+msgid "Published"
+msgstr "Paskelbta"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:242
+msgid "Content"
+msgstr "Turinys"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:243
+msgid "Excerpt"
+msgstr "Santrauka"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:244
+msgid "Featured image"
+msgstr "Iškeltas paveikslėlis"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:245
+msgid "Author"
+msgstr "Autorius"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:246
+msgid "Original post"
+msgstr "Pradinis įrašas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:296
+#, php-format
 msgid "post type %s cannot be imported"
 msgstr "įrašo tipo %s negalima importuoti"
 
-#: morphic/src/Morphic.php
-msgid "no index of %s answers this query; add a filter for these fields"
-msgstr "joks %s indeksas neatsako į šią užklausą; pridėkite filtrą šiems laukams"
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:299
+msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
+msgstr ""
+"modelio pavadinimas turi prasidėti raide ir naudoti tik a-z, 0-9 ir _ (iki "
+"64 simbolių)"
 
-#: morphic/src/OpenApi.php
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:303
+#, php-format
+msgid "a model called %s already exists"
+msgstr "modelis pavadinimu %s jau egzistuoja"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:529
+#, php-format
+msgid "20 with %1$s = %2$s"
+msgstr "20 su %1$s = %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Morphic.php:84
+#, php-format
+msgid "no index of %s answers this query; add a filter for these fields"
+msgstr ""
+"joks %s indeksas neatsako į šią užklausą; pridėkite filtrą šiems laukams"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:61
+#, php-format
 msgid "%s content API"
 msgstr "%s turinio API"
 
-#: morphic/src/OpenApi.php
-msgid "Change some fields (send rev)"
-msgstr "Keisti kai kuriuos laukus (siųsti rev)"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:63
+msgid ""
+"Generated by Morphic from the content models of this site. Writes are "
+"compare-and-swap on rev; send the rev you read."
+msgstr ""
+"Sugeneruota Morphic pagal šios svetainės turinio modelius. Įrašai atliekami "
+"pagal revizijos palyginimą (compare-and-swap); siųskite rev, kurį "
+"perskaitėte."
 
-#: morphic/src/OpenApi.php
-msgid "Comma separated relation and media field names."
-msgstr "Ryšių ir medijos laukų pavadinimai, atskirti kableliais."
-
-#: morphic/src/OpenApi.php
-msgid "Create"
-msgstr "Kurti"
-
-#: morphic/src/OpenApi.php
-msgid "Created"
-msgstr "Sukurta"
-
-#: morphic/src/OpenApi.php
-msgid "Equality; fill a prefix of the index fields in order."
-msgstr "Lygybė; užpildykite indekso laukų pradžią eilės tvarka."
-
-#: morphic/src/OpenApi.php
-msgid "Filter by %s"
-msgstr "Filtruoti pagal %s"
-
-#: morphic/src/OpenApi.php
-msgid "Full-text search"
-msgstr "Visateksčių paieška"
-
-#: morphic/src/OpenApi.php
-msgid "Generated by Morphic from the content models of this site. Writes are compare-and-swap on rev; send the rev you read."
-msgstr "Sugeneruota Morphic pagal šios svetainės turinio modelius. Įrašai atliekami pagal revizijos palyginimą (compare-and-swap); siųskite rev, kurį perskaitėte."
-
-#: morphic/src/OpenApi.php
-msgid "Get by %s"
-msgstr "Gauti pagal %s"
-
-#: morphic/src/OpenApi.php
-msgid "Get one"
-msgstr "Gauti vieną"
-
-#: morphic/src/OpenApi.php
-msgid "Id, or the entry with ?expand=%s"
-msgstr "Id arba įrašas su ?expand=%s"
-
-#: morphic/src/OpenApi.php
-msgid "Idempotency key; a repeat returns the first result."
-msgstr "Idempotentiškumo raktas; pakartotinis kvietimas grąžina pirmą rezultatą."
-
-#: morphic/src/OpenApi.php
-msgid "Invalid input"
-msgstr "Netinkama įvestis"
-
-#: morphic/src/OpenApi.php
-msgid "List %s"
-msgstr "Sąrašas: %s"
-
-#: morphic/src/OpenApi.php
-msgid "Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
-msgstr "Medijos bibliotekos priedo id. Pridėkite ?expand=<field>, kad gautumėte url, dydžius ir alt tekstą."
-
-#: morphic/src/OpenApi.php
-msgid "Move to the bin"
-msgstr "Perkelti į šiukšlinę"
-
-#: morphic/src/OpenApi.php
-msgid "Not allowed"
-msgstr "Neleidžiama"
-
-#: morphic/src/OpenApi.php
-msgid "Not found"
-msgstr "Nerasta"
-
-#: morphic/src/OpenApi.php
-msgid "OK"
-msgstr "Gerai"
-
-#: morphic/src/OpenApi.php
-msgid "Range on the first index field after the equality prefix."
-msgstr "Intervalas pirmame indekso lauke po lygybės pradžios."
-
-#: morphic/src/OpenApi.php
-msgid "Replace data (send rev)"
-msgstr "Pakeisti duomenis (siųskite rev)"
-
-#: morphic/src/OpenApi.php
-msgid "Required on update: the rev you read."
-msgstr "Privaloma atnaujinant: rev, kurį perskaitėte."
-
-#: morphic/src/OpenApi.php
-msgid "Restore from the bin"
-msgstr "Atkurti iš šiukšlinės"
-
-#: morphic/src/OpenApi.php
-msgid "Secret: reads return <redacted>."
-msgstr "Slaptas: skaitymas grąžina <redacted>."
-
-#: morphic/src/OpenApi.php
-msgid "Someone saved first; read again and retry"
-msgstr "Kažkas jau išsaugojo anksčiau; perskaitykite iš naujo ir bandykite dar kartą"
-
-#: morphic/src/OpenApi.php
-msgid "Temporarily unavailable or index building; retry"
-msgstr "Laikinai nepasiekiama arba kuriamas indeksas; bandykite dar kartą"
-
-#: morphic/src/OpenApi.php
-msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
-msgstr "Unix laikas milisekundėmis (įrašant priimamos ISO 8601 eilutės)."
-
-#: morphic/src/OpenApi.php
-msgid "WordPress %s id"
-msgstr "WordPress %s id"
-
-#: morphic/src/OpenApi.php
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:69
 msgid "WordPress username and an application password."
 msgstr "WordPress naudotojo vardas ir programos slaptažodis."
 
-#: morphic/src/Registry.php
-msgid "%1$s %2$s.%3$s is %4$s"
-msgstr "%1$s %2$s.%3$s yra %4$s"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:132
+msgid "Secret: reads return <redacted>."
+msgstr "Slaptas: skaitymas grąžina <redacted>."
 
-#: morphic/src/Registry.php
-msgid "%1$s is referenced by %2$s"
-msgstr "Į %1$s nurodo %2$s"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:148
+msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
+msgstr "Unix laikas milisekundėmis (įrašant priimamos ISO 8601 eilutės)."
 
-#: morphic/src/Registry.php
-msgid "node %s"
-msgstr "mazgas %s"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:157
+msgid ""
+"Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
+msgstr ""
+"Medijos bibliotekos priedo id. Pridėkite ?expand=<field>, kad gautumėte url, "
+"dydžius ir alt tekstą."
 
-#: morphic/src/Registry.php
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:164
+#, php-format
+msgid "WordPress %s id"
+msgstr "WordPress %s id"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:211
+#, php-format
+msgid "Id, or the entry with ?expand=%s"
+msgstr "Id arba įrašas su ?expand=%s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:238
+msgid "Required on update: the rev you read."
+msgstr "Privaloma atnaujinant: rev, kurį perskaitėte."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:239
+msgid "Idempotency key; a repeat returns the first result."
+msgstr ""
+"Idempotentiškumo raktas; pakartotinis kvietimas grąžina pirmą rezultatą."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:244
+msgid "OK"
+msgstr "Gerai"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:249
+msgid "Comma separated relation and media field names."
+msgstr "Ryšių ir medijos laukų pavadinimai, atskirti kableliais."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:255
+#, php-format
+msgid "List %s"
+msgstr "Sąrašas: %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:259
+msgid "Create"
+msgstr "Kurti"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:260
+msgid "Created"
+msgstr "Sukurta"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:264
+msgid "Get one"
+msgstr "Gauti vieną"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:265
+msgid "Replace data (send rev)"
+msgstr "Pakeisti duomenis (siųskite rev)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:266
+msgid "Change some fields (send rev)"
+msgstr "Keisti kai kuriuos laukus (siųsti rev)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:267
+msgid "Move to the bin"
+msgstr "Perkelti į šiukšlinę"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:269
+msgid "Restore from the bin"
+msgstr "Atkurti iš šiukšlinės"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:274
+msgid "Equality; fill a prefix of the index fields in order."
+msgstr "Lygybė; užpildykite indekso laukų pradžią eilės tvarka."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:277
+msgid "Range on the first index field after the equality prefix."
+msgstr "Intervalas pirmame indekso lauke po lygybės pradžios."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:280
+#, php-format
+msgid "Filter by %s"
+msgstr "Filtruoti pagal %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:285
+#, php-format
+msgid "Get by %s"
+msgstr "Gauti pagal %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:290
+msgid "Full-text search"
+msgstr "Visateksčių paieška"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:302
+#: /Users/bogdan/projects/datacms/morphic/src/Theme.php:54
+msgid "Not allowed"
+msgstr "Neleidžiama"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:303
+msgid "Not found"
+msgstr "Nerasta"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:304
+msgid "Someone saved first; read again and retry"
+msgstr ""
+"Kažkas jau išsaugojo anksčiau; perskaitykite iš naujo ir bandykite dar kartą"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:305
+msgid "Invalid input"
+msgstr "Netinkama įvestis"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:306
+msgid "Temporarily unavailable or index building; retry"
+msgstr "Laikinai nepasiekiama arba kuriamas indeksas; bandykite dar kartą"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:50
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:60
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:187
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:291
+#: /Users/bogdan/projects/datacms/morphic/src/Schema.php:125
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:609
 msgid "the database could not complete the request; see the server error log"
 msgstr "duomenų bazė negalėjo įvykdyti užklausos; žr. serverio klaidų žurnalą"
 
-#: morphic/src/Registry.php
-msgid "the kind of a type never changes"
-msgstr "tipo rūšies keisti negalima"
-
-#: morphic/src/Registry.php
-msgid "the prefix of a type never changes"
-msgstr "tipo priešdėlio keisti negalima"
-
-#: morphic/src/Registry.php
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:120
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:237
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:156
+#, php-format
 msgid "type %s"
 msgstr "tipas %s"
 
-#: morphic/src/Rest.php
-msgid "administrators only"
-msgstr "tik administratoriams"
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:141
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:239
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:244
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:763
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:834
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:904
+#, php-format
+msgid "node %s"
+msgstr "mazgas %s"
 
-#: morphic/src/Rest.php
-msgid "history days is zero (keep forever) or more"
-msgstr "istorijos dienų skaičius turi būti nulis (laikyti visada) arba daugiau"
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:163
+#, php-format
+msgid "%1$s %2$s.%3$s is %4$s"
+msgstr "%1$s %2$s.%3$s yra %4$s"
 
-#: morphic/src/Rest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:201
+msgid ""
+"the model changed since you opened it; reload and apply your changes again"
+msgstr ""
+"modelis pakeistas nuo jo atidarymo; įkelkite iš naujo ir vėl pritaikykite "
+"pakeitimus"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:204
+msgid "the kind of a type never changes"
+msgstr "tipo rūšies keisti negalima"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:207
+msgid "the prefix of a type never changes"
+msgstr "tipo priešdėlio keisti negalima"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:250
+#, php-format
+msgid "%1$s is referenced by %2$s"
+msgstr "Į %1$s nurodo %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:93
 msgid "the request could not be completed; see the server error log"
 msgstr "užklausos nepavyko įvykdyti; žr. serverio klaidų žurnalą"
 
-#: morphic/src/Rest.php
-msgid "too many attempts; try again in a few minutes"
-msgstr "per daug bandymų; bandykite dar kartą po kelių minučių"
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:118
+msgid "administrators only"
+msgstr "tik administratoriams"
 
-#: morphic/src/Rest.php
-msgid "value is too long"
-msgstr "reikšmė per ilga"
-
-#: morphic/src/Rest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:161
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:71
+#, php-format
 msgid "you may not read %s"
 msgstr "jums neleidžiama skaityti %s"
 
-#: morphic/src/Singles.php
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:222
+msgid "must be field=value pairs"
+msgstr "turi būti lauko=reikšmės poros"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:313
+msgid "value is too long"
+msgstr "reikšmė per ilga"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:318
+msgid "too many attempts; try again in a few minutes"
+msgstr "per daug bandymų; bandykite dar kartą po kelių minučių"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:393
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:397
+msgid "history days is zero (keep forever) or more"
+msgstr "istorijos dienų skaičius turi būti nulis (laikyti visada) arba daugiau"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:408
+msgid "choose a language from the list"
+msgstr "pasirinkite kalbą iš sąrašo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:49
+#, php-format
 msgid "%s is not a settings page"
 msgstr "%s nėra nustatymų puslapis"
 
-#: morphic/src/Singles.php
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:84
+#, php-format
 msgid "you may not update %s"
 msgstr "jums neleidžiama atnaujinti %s"
 
-#: morphic/src/Store.php
-msgid "%1$s and %2$s share a value of %3$s"
-msgstr "%1$s ir %2$s turi bendrą reikšmę %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no fulltext index on %2$s"
-msgstr "%1$s neturi visateksčio indekso %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no index %2$s"
-msgstr "%1$s neturi indekso %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no relation %2$s"
-msgstr "%1$s neturi ryšio %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no unique rule %2$s"
-msgstr "%1$s neturi unikalumo taisyklės %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s is at rev %2$s"
-msgstr "%1$s yra rev %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s is at rev %2$s, not %3$s"
-msgstr "%1$s yra rev %2$s, o ne %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s links to %2$s, not %3$s"
-msgstr "%1$s nurodo %2$s, o ne %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s with that %2$s"
-msgstr "%1$s su tokiu %2$s"
-
-#: morphic/src/Store.php
-msgid "%s does not exist"
-msgstr "%s neegzistuoja"
-
-#: morphic/src/Store.php
-msgid "%s has no fulltext index"
-msgstr "%s neturi visateksčio indekso"
-
-#: morphic/src/Store.php
-msgid "%s has no parent types"
-msgstr "%s neturi tėvinių tipų"
-
-#: morphic/src/Store.php
-msgid "%s is a number"
-msgstr "%s yra skaičius"
-
-#: morphic/src/Store.php
-msgid "%s is a time"
-msgstr "%s yra laikas"
-
-#: morphic/src/Store.php
-msgid "%s is not a hashed secret"
-msgstr "%s nėra maišyta paslaptis"
-
-#: morphic/src/Store.php
-msgid "%s is not a node id of a known type"
-msgstr "%s nėra žinomo tipo mazgo id"
-
-#: morphic/src/Store.php
-msgid "%s links to one node"
-msgstr "%s nurodo vieną mazgą"
-
-#: morphic/src/Store.php
-msgid "a %1$s cannot be under a %2$s"
-msgstr "%1$s negali būti po %2$s"
-
-#: morphic/src/Store.php
-msgid "a %s stays under its partition root; set partition self to move it"
-msgstr "%s lieka po savo skyriaus šaknimi; norėdami perkelti, nustatykite partition self"
-
-#: morphic/src/Store.php
-msgid "a delete sends the rev it read"
-msgstr "trinant siunčiamas rev, kurį perskaitėte"
-
-#: morphic/src/Store.php
-msgid "a node cannot be its own parent"
-msgstr "mazgas negali būti savo tėviniu mazgu"
-
-#: morphic/src/Store.php
-msgid "a range needs the next field of the index after the equality prefix"
-msgstr "intervalui reikalingas kitas indekso laukas po lygybės pradžios"
-
-#: morphic/src/Store.php
-msgid "an update sends the rev it read"
-msgstr "atnaujinant siunčiamas rev, kurį perskaitėte"
-
-#: morphic/src/Store.php
-msgid "another %1$s already has this %2$s"
-msgstr "kitas %1$s jau turi šį %2$s"
-
-#: morphic/src/Store.php
-msgid "cursor is not one this server issued"
-msgstr "žymeklis nėra išduotas šio serverio"
-
-#: morphic/src/Store.php
-msgid "delete a node before purging it"
-msgstr "prieš visam laikui pašalindami, ištrinkite mazgą"
-
-#: morphic/src/Store.php
-msgid "deleted node %s"
-msgstr "ištrintas mazgas %s"
-
-#: morphic/src/Store.php
-msgid "edge %s"
-msgstr "briauna %s"
-
-#: morphic/src/Store.php
-msgid "equality fields must be a prefix of %s"
-msgstr "lygybės laukai turi būti %s pradžia"
-
-#: morphic/src/Store.php
-msgid "getBy needs every field of %s"
-msgstr "getBy reikia visų %s laukų"
-
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:163
+#, php-format
 msgid "limit is 1 to %d"
 msgstr "riba yra nuo 1 iki %d"
 
-#: morphic/src/Store.php
-msgid "parent %s does not exist"
-msgstr "tėvinis %s neegzistuoja"
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:180
+msgid "cursor is not one this server issued"
+msgstr "žymeklis nėra išduotas šio serverio"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:330
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:226
+#, php-format
+msgid "%s is a number"
+msgstr "%s yra skaičius"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:338
+#, php-format
+msgid "%s is a time"
+msgstr "%s yra laikas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:356
+#, php-format
+msgid "%1$s has no index %2$s"
+msgstr "%1$s neturi indekso %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:371
+#, php-format
+msgid "equality fields must be a prefix of %s"
+msgstr "lygybės laukai turi būti %s pradžia"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:377
+msgid "a range needs the next field of the index after the equality prefix"
+msgstr "intervalui reikalingas kitas indekso laukas po lygybės pradžios"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:400
 msgid "range operators are gt, gte, lt, lte"
 msgstr "intervalo operatoriai: gt, gte, lt, lte"
 
-#: morphic/src/Store.php
-msgid "request key %s was used concurrently"
-msgstr "užklausos raktas %s buvo naudojamas vienu metu"
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:447
+#, php-format
+msgid "%1$s has no unique rule %2$s"
+msgstr "%1$s neturi unikalumo taisyklės %2$s"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:454
+#, php-format
+msgid "getBy needs every field of %s"
+msgstr "getBy reikia visų %s laukų"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:463
+#, php-format
+msgid "%1$s with that %2$s"
+msgstr "%1$s su tokiu %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:531
+#, php-format
+msgid "%1$s has no fulltext index on %2$s"
+msgstr "%1$s neturi visateksčio indekso %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:531
+#, php-format
+msgid "%s has no fulltext index"
+msgstr "%s neturi visateksčio indekso"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:575
 msgid "request keys are 1 to 128 characters"
 msgstr "užklausos raktai turi būti nuo 1 iki 128 simbolių"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:599
+#, php-format
+msgid "request key %s was used concurrently"
+msgstr "užklausos raktas %s buvo naudojamas vienu metu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:633
+#, php-format
+msgid "%s has no parent types"
+msgstr "%s neturi tėvinių tipų"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:638
+#, php-format
+msgid "parent %s does not exist"
+msgstr "tėvinis %s neegzistuoja"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:642
+#, php-format
+msgid "a %1$s cannot be under a %2$s"
+msgstr "%1$s negali būti po %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:683
+msgid "an update sends the rev it read"
+msgstr "atnaujinant siunčiamas rev, kurį perskaitėte"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:687
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:770
+#, php-format
+msgid "%1$s is at rev %2$s, not %3$s"
+msgstr "%1$s yra rev %2$s, o ne %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:703
+#, php-format
+msgid "a %s stays under its partition root; set partition self to move it"
+msgstr ""
+"%s lieka po savo skyriaus šaknimi; norėdami perkelti, nustatykite partition "
+"self"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:706
+msgid "a node cannot be its own parent"
+msgstr "mazgas negali būti savo tėviniu mazgu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:766
+msgid "a delete sends the rev it read"
+msgstr "trinant siunčiamas rev, kurį perskaitėte"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:798
+#, php-format
+msgid "deleted node %s"
+msgstr "ištrintas mazgas %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:802
+#, php-format
+msgid "%1$s is at rev %2$s"
+msgstr "%1$s yra rev %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:809
+#, php-format
 msgid "restore the parent %s first"
 msgstr "pirmiausia atkurkite tėvinį %s"
 
-#: morphic/src/Theme.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:837
+msgid "delete a node before purging it"
+msgstr "prieš visam laikui pašalindami, ištrinkite mazgą"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:918
+#, php-format
+msgid "edge %s"
+msgstr "briauna %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:929
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:990
+#, php-format
+msgid "%1$s has no relation %2$s"
+msgstr "%1$s neturi ryšio %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:934
+#, php-format
+msgid "%s is not a node id of a known type"
+msgstr "%s nėra žinomo tipo mazgo id"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:938
+#, php-format
+msgid "%1$s links to %2$s, not %3$s"
+msgstr "%1$s nurodo %2$s, o ne %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:944
+#, php-format
+msgid "%s does not exist"
+msgstr "%s neegzistuoja"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:995
+#, php-format
+msgid "%s links to one node"
+msgstr "%s nurodo vieną mazgą"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1046
+#, php-format
+msgid "another %1$s already has this %2$s"
+msgstr "kitas %1$s jau turi šį %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1240
+#, php-format
+msgid "%s is not a hashed secret"
+msgstr "%s nėra maišyta paslaptis"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1308
+#, php-format
+msgid "%1$s and %2$s share a value of %3$s"
+msgstr "%1$s ir %2$s turi bendrą reikšmę %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Theme.php:441
 msgid "Morphic field"
 msgstr "Morphic laukas"
 
-#: morphic/src/Transfer.php
+#: /Users/bogdan/projects/datacms/morphic/src/Transfer.php:69
+msgid "this is not a Morphic export file"
+msgstr "tai nėra Morphic eksporto failas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Transfer.php:83
+#, php-format
 msgid "import at most %d entries at once"
 msgstr "vienu metu importuokite ne daugiau kaip %d įrašų"
 
-#: morphic/src/Validator.php
-msgid "%1$s does not match %2$s"
-msgstr "%1$s neatitinka %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s has fewer than %2$s items"
-msgstr "%1$s turi mažiau nei %2$s elementų"
-
-#: morphic/src/Validator.php
-msgid "%1$s has more than %2$s items"
-msgstr "%1$s turi daugiau nei %2$s elementų"
-
-#: morphic/src/Validator.php
-msgid "%1$s is above %2$s"
-msgstr "%1$s yra didesnis nei %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is below %2$s"
-msgstr "%1$s yra mažesnis nei %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is larger than %2$s bytes"
-msgstr "%1$s yra didesnis nei %2$s baitų"
-
-#: morphic/src/Validator.php
-msgid "%1$s is longer than %2$s"
-msgstr "%1$s yra ilgesnis nei %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is one of %2$s"
-msgstr "%1$s yra vienas iš: %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is shorter than %2$s"
-msgstr "%1$s yra trumpesnis nei %2$s"
-
-#: morphic/src/Validator.php
-msgid "%s holds WordPress ids"
-msgstr "%s saugo WordPress id"
-
-#: morphic/src/Validator.php
-msgid "%s is a color like #5b5bf6"
-msgstr "%s yra spalvos reikšmė, pvz., #5b5bf6"
-
-#: morphic/src/Validator.php
-msgid "%s is a list"
-msgstr "%s yra sąrašas"
-
-#: morphic/src/Validator.php
-msgid "%s is a list of components"
-msgstr "%s yra komponentų sąrašas"
-
-#: morphic/src/Validator.php
-msgid "%s is a media library attachment id"
-msgstr "%s yra medijos bibliotekos priedo ID"
-
-#: morphic/src/Validator.php
-msgid "%s is a node id"
-msgstr "%s yra mazgo ID"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:64
+#, php-format
 msgid "%s is a sealed field; sealing needs Morphic Pro"
 msgstr "%s yra užšifruotas laukas; šifravimui reikia Morphic Pro"
 
-#: morphic/src/Validator.php
-msgid "%s is a time in Unix milliseconds"
-msgstr "%s yra laikas Unix milisekundėmis"
-
-#: morphic/src/Validator.php
-msgid "%s is a time in Unix milliseconds or ISO 8601"
-msgstr "%s yra laikas Unix milisekundėmis arba ISO 8601 formatu"
-
-#: morphic/src/Validator.php
-msgid "%s is a web address starting with http:// or https://"
-msgstr "%s yra interneto adresas, prasidedantis http:// arba https://"
-
-#: morphic/src/Validator.php
-msgid "%s is a whole number"
-msgstr "%s yra sveikasis skaičius"
-
-#: morphic/src/Validator.php
-msgid "%s is an object"
-msgstr "%s yra objektas"
-
-#: morphic/src/Validator.php
-msgid "%s is not a media library attachment"
-msgstr "%s nėra medijos bibliotekos priedas"
-
-#: morphic/src/Validator.php
-msgid "%s is not one of the site languages"
-msgstr "%s nėra viena iš svetainės kalbų"
-
-#: morphic/src/Validator.php
-msgid "%s is not translatable"
-msgstr "%s negalima versti"
-
-#: morphic/src/Validator.php
-msgid "%s is text"
-msgstr "%s yra tekstas"
-
-#: morphic/src/Validator.php
-msgid "%s is true or false"
-msgstr "%s yra teisingas arba klaidingas"
-
-#: morphic/src/Validator.php
-msgid "%s links to more than 500 items"
-msgstr "%s nurodo daugiau nei 500 elementų"
-
-#: morphic/src/Validator.php
-msgid "%s links to something that does not exist"
-msgstr "%s nurodo į neegzistuojantį elementą"
-
-#: morphic/src/Validator.php
-msgid "%s nests too deep"
-msgstr "%s įdėtas per giliai"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:99
+#, php-format
 msgid "data is %1$d bytes; the limit is %2$d"
 msgstr "duomenys yra %1$d baitų; riba – %2$d"
 
-#: morphic/src/Validator.php
-msgid "each item names one of %s in __component"
-msgstr "kiekvienas elementas __component lauke nurodo vieną iš: %s"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:107
 msgid "translations are an object keyed by language code"
 msgstr "vertimai yra objektas, kurio raktai – kalbos kodai"
 
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:115
+#, php-format
+msgid "%s is the default language. Enter its values in the main fields."
+msgstr "%s yra numatytoji kalba. Įveskite jos reikšmes pagrindiniuose laukuose."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:119
+#, php-format
 msgid "translations of %s are an object"
 msgstr "%s vertimai yra objektas"
 
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:125
+#, php-format
+msgid "%s is not translatable"
+msgstr "%s negalima versti"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:188
+#, php-format
+msgid "%s is text"
+msgstr "%s yra tekstas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:197
+#, php-format
+msgid "%1$s is shorter than %2$s"
+msgstr "%1$s yra trumpesnis nei %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:201
+#, php-format
+msgid "%1$s is longer than %2$s"
+msgstr "%1$s yra ilgesnis nei %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:205
+#, php-format
+msgid "%1$s does not match %2$s"
+msgstr "%1$s neatitinka %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:210
+#, php-format
+msgid "%s is a web address starting with http:// or https://"
+msgstr "%s yra interneto adresas, prasidedantis http:// arba https://"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:216
+#, php-format
+msgid "%s is a color like #5b5bf6"
+msgstr "%s yra spalvos reikšmė, pvz., #5b5bf6"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:230
+#, php-format
+msgid "%s is a whole number"
+msgstr "%s yra sveikasis skaičius"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:234
+#, php-format
+msgid "%1$s is below %2$s"
+msgstr "%1$s yra mažesnis nei %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:238
+#, php-format
+msgid "%1$s is above %2$s"
+msgstr "%1$s yra didesnis nei %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:244
+#, php-format
+msgid "%s is true or false"
+msgstr "%s yra teisingas arba klaidingas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:252
+#, php-format
+msgid "%s is a time in Unix milliseconds or ISO 8601"
+msgstr "%s yra laikas Unix milisekundėmis arba ISO 8601 formatu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:259
+#, php-format
+msgid "%s is a time in Unix milliseconds"
+msgstr "%s yra laikas Unix milisekundėmis"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:269
+#, php-format
+msgid "%s links to more than 500 items"
+msgstr "%s nurodo daugiau nei 500 elementų"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:277
+#, php-format
+msgid "%s holds WordPress ids"
+msgstr "%s saugo WordPress id"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:281
+#, php-format
+msgid "%s links to something that does not exist"
+msgstr "%s nurodo į neegzistuojantį elementą"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:289
+#, php-format
+msgid "%1$s is one of %2$s"
+msgstr "%1$s yra vienas iš: %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:295
+#, php-format
+msgid "%s is a node id"
+msgstr "%s yra mazgo ID"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:301
+#, php-format
+msgid "%s is a media library attachment id"
+msgstr "%s yra medijos bibliotekos priedo ID"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:305
+#, php-format
+msgid "%s is not a media library attachment"
+msgstr "%s nėra medijos bibliotekos priedas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:312
+#, php-format
+msgid "%1$s is larger than %2$s bytes"
+msgstr "%1$s yra didesnis nei %2$s baitų"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:323
+#, php-format
+msgid "%s is a list of components"
+msgstr "%s yra komponentų sąrašas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:331
+#, php-format
+msgid "each item names one of %s in __component"
+msgstr "kiekvienas elementas __component lauke nurodo vieną iš: %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:341
+#, php-format
+msgid "%s is a list"
+msgstr "%s yra sąrašas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:352
+#, php-format
 msgid "unknown kind %s"
 msgstr "nežinomas tipas %s"
 
-#: morphic/src/Webhooks.php
-msgid "%1$s answered %2$s for op %3$s"
-msgstr "%1$s atsakė %2$s operacijai %3$s"
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:370
+#, php-format
+msgid "%1$s has fewer than %2$s items"
+msgstr "%1$s turi mažiau nei %2$s elementų"
 
-#: morphic/src/Webhooks.php
-msgid "HTTP %d"
-msgstr "HTTP %d"
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:374
+#, php-format
+msgid "%1$s has more than %2$s items"
+msgstr "%1$s turi daugiau nei %2$s elementų"
 
-#: morphic/src/Webhooks.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:382
+#, php-format
+msgid "%s is an object"
+msgstr "%s yra objektas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:386
+#, php-format
+msgid "%s nests too deep"
+msgstr "%s įdėtas per giliai"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:32
 msgid "webhook urls are public http or https urls"
 msgstr "webhook URL turi būti vieši http arba https adresai"
 
-#: plugin header
-msgid "Morphic – Adaptive Content Engine"
-msgstr "Morphic – adaptyvus turinio variklis"
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:110
+#, php-format
+msgid "%1$s answered %2$s for op %3$s"
+msgstr "%1$s atsakė %2$s operacijai %3$s"
 
-#: plugin header
-msgid "Custom fields, custom post types and relations in a visual builder. A fast ACF alternative with a REST API for headless sites."
-msgstr "Pasirinktiniai laukai, pasirinktiniai įrašų tipai ir ryšiai vizualiame kūrėjuje. Greita ACF alternatyva su REST API, skirta headless svetainėms."
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:110
+#, php-format
+msgid "HTTP %d"
+msgstr "HTTP %d"
 
 
 msgid "Interface language"
@@ -853,14 +1065,9 @@ msgstr "Kalba"
 msgid "Site default"
 msgstr "Svetainės numatytoji"
 
-msgid "English (United States)"
-msgstr "Anglų (JAV)"
-
 msgid "Changes the language of the Morphic admin screens for your user only."
 msgstr "Keičia Morphic administravimo ekranų kalbą tik jūsų naudotojui."
 
 msgid "Save"
 msgstr "Išsaugoti"
 
-msgid "choose a language from the list"
-msgstr "pasirinkite kalbą iš sąrašo"

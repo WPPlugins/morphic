@@ -469,8 +469,8 @@ export function button(text, { primary, ghost, danger, small, icon: iconName, on
   return title ? tip(el, title) : el;
 }
 
-export function switchControl(on, onChange) {
-  const el = h('button', { type: 'button', class: 'mx-switch' + (on ? ' is-on' : ''), role: 'switch', 'aria-checked': on ? 'true' : 'false' });
+export function switchControl(on, onChange, accessibleName) {
+  const el = h('button', { type: 'button', class: 'mx-switch' + (on ? ' is-on' : ''), role: 'switch', 'aria-checked': on ? 'true' : 'false', 'aria-label': accessibleName });
   el.addEventListener('click', () => { on = !on; el.classList.toggle('is-on', on); el.setAttribute('aria-checked', on ? 'true' : 'false'); onChange(on); });
   return el;
 }

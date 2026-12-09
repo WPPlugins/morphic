@@ -308,11 +308,29 @@ async function editorPanel(type, params, ctx) {
     const list = h('div', { class: 'mx-fieldlist' });
     const names = Object.keys(draft.fields);
     let dragFrom = null;
+    function moveField(from, to) {
+      if (to < 0 || to >= names.length) return;
+      const order = names.slice();
+      order.splice(to, 0, order.splice(from, 1)[0]);
+      const next = {};
+      order.forEach((n) => { next[n] = draft.fields[n]; });
+      draft.fields = next;
+      changed();
+      drawBody();
+      const moved = names[from];
+      let region = document.getElementById('mx-live-region');
+      if (!region) {
+        region = h('div', { id: 'mx-live-region', role: 'status', 'aria-live': 'polite', style: { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' } });
+        document.body.append(region);
+      }
+      region.textContent = sprintf(__('%s moved to position %d of %d'), draft.fields[moved].label || titleCase(moved), to + 1, names.length);
+      document.querySelector('[data-move-field="' + CSS.escape(moved) + '"]')?.focus();
+    }
     const rows = names.map((name, i) => {
       const def = draft.fields[name];
       const k = kindOf(def);
       const row = h('div', { class: 'mx-fieldrow', draggable: 'true', onclick: () => fieldDialog(name) },
-        h('span', { class: 'mx-grip' }, icon('grip', 16)), kindIcon(def),
+        h('span', { class: 'mx-grip', tabindex: '0', role: 'button', 'aria-label': sprintf(__('Move %s'), def.label || titleCase(name)), 'data-move-field': name, onkeydown: (e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); moveField(i, i + (e.key === 'ArrowUp' ? -1 : 1)); } } }, icon('grip', 16)), kindIcon(def),
         h('div', { style: { minWidth: 0 } }, h('div', { class: 'mx-fieldrow-name' }, def.label || titleCase(name)), h('div', { class: 'mx-fieldrow-meta' }, k.name + ' · ', h('code', {}, name),
           def.kind === 'component' ? ' · ' + label(model(def.component)) : def.kind === 'dynamic' ? ' · ' + sprintf(_n('%d component', '%d components', (def.components || []).length), (def.components || []).length) : def.kind === 'list' ? sprintf(__(' of %s'), def.of) : '')),
         h('div', { class: 'mx-fieldrow-badges' }, fieldBadges(name, def)));
@@ -324,13 +342,7 @@ async function editorPanel(type, params, ctx) {
         e.preventDefault();
         row.classList.remove('is-over');
         if (dragFrom === null || dragFrom === i) return;
-        const order = names.slice();
-        order.splice(i, 0, order.splice(dragFrom, 1)[0]);
-        const next = {};
-        order.forEach((n) => { next[n] = draft.fields[n]; });
-        draft.fields = next;
-        changed();
-        drawBody();
+        moveField(dragFrom, i);
       });
       return row;
     });
@@ -369,7 +381,7 @@ async function editorPanel(type, params, ctx) {
     const helpIn = input(def.help || '', { placeholder: __('Shown to editors under the field') });
     helpIn.addEventListener('input', () => { if (helpIn.value) def.help = helpIn.value; else delete def.help; });
     const toggleRow = (text, hintText, on, onChange, extra) => h('div', { class: 'mx-row', style: { justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid var(--mx-border)' } },
-      h('div', {}, h('div', { class: 'mx-row', style: { fontWeight: 550 } }, text, extra || null), h('div', { class: 'mx-hint' }, hintText)), switchControl(on, onChange));
+      h('div', {}, h('div', { class: 'mx-row', style: { fontWeight: 550 } }, text, extra || null), h('div', { class: 'mx-hint' }, hintText)), switchControl(on, onChange, text));
     const setNum = (key) => (e) => { if (e.target.value === '') delete def[key]; else def[key] = Number(e.target.value); };
 
     function basic() {
@@ -566,8 +578,8 @@ async function editorPanel(type, params, ctx) {
           h('button', { type: 'button', class: current === id ? 'is-active' : '', onclick: () => { current = id; if (id === 'any') { def.to = ['*']; def.cardinality = 'many'; } else { def.to = (def.to || []).filter((t) => t !== '*'); def.cardinality = id; } draw(); } },
             h('span', { class: 'mx-mono', style: { fontSize: '15px', letterSpacing: '1px' } }, pictures[id]), h('strong', {}, text), h('span', { class: 'mx-faint', style: { fontWeight: 400 } }, ex))))),
         current !== 'any' ? field(__('Of model'), select([['', __('Choose…')]].concat(targets.map((t) => [t.type, emojiOf(t) + ' ' + label(t)])).concat([[type, sprintf(__('%s (this model)'), emojiOf(draft) + ' ' + (label(draft) || type))]]).filter((o, i, all) => all.findIndex((x) => x[0] === o[0]) === i), (def.to || [])[0] || '', { onchange: (e) => { def.to = e.target.value ? [e.target.value] : []; } })) : null,
-        h('div', { class: 'mx-row', style: { justifyContent: 'space-between' } }, h('div', {}, h('div', { style: { fontWeight: 550 } }, __('Must exist')), h('div', { class: 'mx-hint' }, __('Refuse links to entries that do not exist.'))), switchControl(def.mustExist !== false, (v) => { def.mustExist = v; })),
-        current !== 'one' ? h('div', { class: 'mx-row', style: { justifyContent: 'space-between' } }, h('div', {}, h('div', { style: { fontWeight: 550 } }, __('Keep order')), h('div', { class: 'mx-hint' }, __('Remember the order editors choose, for curated lists.'))), switchControl(!!def.ordered, (v) => { if (v) def.ordered = true; else delete def.ordered; })) : null,
+        h('div', { class: 'mx-row', style: { justifyContent: 'space-between' } }, h('div', {}, h('div', { style: { fontWeight: 550 } }, __('Must exist')), h('div', { class: 'mx-hint' }, __('Refuse links to entries that do not exist.'))), switchControl(def.mustExist !== false, (v) => { def.mustExist = v; }, __('Must exist'))),
+        current !== 'one' ? h('div', { class: 'mx-row', style: { justifyContent: 'space-between' } }, h('div', {}, h('div', { style: { fontWeight: 550 } }, __('Keep order')), h('div', { class: 'mx-hint' }, __('Remember the order editors choose, for curated lists.'))), switchControl(!!def.ordered, (v) => { if (v) def.ordered = true; else delete def.ordered; }, __('Keep order'))) : null,
         h('div', { class: 'mx-callout is-info' }, icon('info', 16), h('div', {}, sprintf(__('The other side does not need a field: read backlinks with %s.'), 'GET edges/{id}/' + (name || 'relation') + '?dir=in'))));
     };
     draw();
@@ -621,7 +633,7 @@ async function editorPanel(type, params, ctx) {
       return h('div', { class: 'mx-fieldrow', style: { cursor: 'default', alignItems: 'flex-start' } }, h('span', { class: 'mx-kind-icon', style: { background: '#0ea5e9' } }, icon('filter', 15)),
         h('div', { class: 'mx-stack', style: { flex: 1, gap: '8px' } }, chips,
           h('div', { class: 'mx-row' }, input(ix.name || '', { placeholder: __('Name (optional)'), code: true, style: { width: '200px', height: '28px' }, onchange: (e) => { if (e.target.value) ix.name = e.target.value.trim(); else delete ix.name; changed(); } }),
-            input(ix.where ? JSON.stringify(ix.where) : '', { placeholder: __('Only when, e.g. {"status":["published"]}'), code: true, style: { height: '28px' }, onchange: (e) => { if (!e.target.value.trim()) { delete ix.where; changed(); return; } try { ix.where = JSON.parse(e.target.value); changed(); } catch (err) { fail(new Error(__('Only when must be JSON like {"status": ["published"]}'))); } } }))),
+            input(ix.where ? JSON.stringify(ix.where) : '', { placeholder: __('Only when, for example {"status":["published"]}'), code: true, style: { height: '28px' }, onchange: (e) => { if (!e.target.value.trim()) { delete ix.where; changed(); return; } try { ix.where = JSON.parse(e.target.value); changed(); } catch (err) { fail(new Error(__('Only when must be JSON like {"status": ["published"]}'))); } } }))),
         h('div', { class: 'mx-stack', style: { alignItems: 'flex-end', gap: '6px' } }, status('idx:' + name), button('', { ghost: true, small: true, icon: 'trash', title: __('Remove'), onClick: () => { draft.indexes.splice(i, 1); changed(); drawBody(); } })));
     });
     return h('div', {},
@@ -710,7 +722,7 @@ async function editorPanel(type, params, ctx) {
         } else delete draft.publishing;
         changed();
         drawBody();
-      })),
+      }, __('Drafts & publishing'))),
       h('div', { class: 'mx-card-body mx-stack' },
         h('p', { class: 'mx-muted mx-small' }, __('Entries are drafts until their status is "published". Visitors, API keys and the website only see published entries; editors see everything.')),
         on && enums.length > 1 ? field(__('Status field'),select(enums.map((f) => [f, draft.fields[f].label || titleCase(f)]), draft.publishing.field, { onchange: (e) => { draft.publishing.field = e.target.value; draft.fields[e.target.value].index = true; changed(); } })) : null,
@@ -740,7 +752,7 @@ async function editorPanel(type, params, ctx) {
         } else delete draft.pages;
         changed();
         drawBody();
-      })),
+      }, __('Website pages'))),
       h('div', { class: 'mx-card-body mx-stack' },
         h('p', { class: 'mx-muted mx-small' }, hasPro('blocks') ? __('Give every entry its own page on your site, using your theme. Lists can also be placed on any page with shortcodes or the Morphic blocks.') : __('Give every entry its own page on your site, using your theme. Lists can also be placed on any page with shortcodes; Pro adds Gutenberg blocks.')),
         on ? h('div', { class: 'mx-grid cols-2' },
@@ -777,7 +789,7 @@ async function editorPanel(type, params, ctx) {
       .concat((state.wp.taxonomies || []).map((t) => ['term:' + t.name, t.label]));
     const attached = !!(draft.attach && draft.attach.to);
     const row = (title, text, on, onChange, extra) => h('div', { style: { padding: '12px 0', borderBottom: '1px solid var(--mx-border)' } },
-      h('div', { class: 'mx-row', style: { justifyContent: 'space-between' } }, h('div', {}, h('div', { style: { fontWeight: 600 } }, title), h('div', { class: 'mx-hint' }, text)), switchControl(on, onChange)), extra || null);
+      h('div', { class: 'mx-row', style: { justifyContent: 'space-between' } }, h('div', {}, h('div', { style: { fontWeight: 600 } }, title), h('div', { class: 'mx-hint' }, text)), switchControl(on, onChange, title)), extra || null);
     return h('div', { class: 'mx-card' }, h('div', { class: 'mx-card-head' }, icon('plug', 16), h('div', { class: 'mx-card-title' }, __('WordPress'))),
       h('div', { class: 'mx-card-body', style: { paddingTop: 0 } },
         row(__('Settings page'), __('One entry only, like "Site settings" or "Footer". Read it with morphic_setting() or get_field(…, "option").'), !!draft.single, (v) => { if (v) draft.single = true; else delete draft.single; changed(); drawBody(); },
@@ -838,11 +850,28 @@ async function editorPanel(type, params, ctx) {
       } })));
   }
 
+  function tightenedRules() {
+    const sourceName = (n) => (renames.find((r) => r.to === n) || { from: n }).from;
+    const uniqueFieldNames = (list) => (list || []).map((u) => (Array.isArray(u) ? u : u.fields)).filter((f) => f.length === 1).map((f) => f[0]);
+    const wasUnique = uniqueFieldNames(original.unique);
+    const lines = [];
+    Object.keys(draft.fields).forEach((n) => {
+      const def = draft.fields[n];
+      if (def.required && !(original.fields[sourceName(n)] || {}).required) lines.push(sprintf(__('Some existing entries may have no value for %s. They will need one the next time they are saved.'), def.label || titleCase(n)));
+    });
+    uniqueFieldNames(draft.unique).forEach((n) => {
+      if (!wasUnique.includes(sourceName(n))) lines.push(sprintf(__('Duplicates of %s may exist among existing entries. They will need a unique value the next time they are saved.'), draft.fields[n].label || titleCase(n)));
+    });
+    return lines;
+  }
+
   async function save() {
     const manifest = clone(draft);
     if (manifest.indexes) manifest.indexes = manifest.indexes.filter((ix) => ix.fields.length >= 2);
     if (manifest.unique) manifest.unique = manifest.unique.filter((u) => u.fields.length);
     if (renames.length && !(await confirmDialog({ title: sprintf(_n('Rename %d field?', 'Rename %d fields?', renames.length), renames.length), text: sprintf(__('%s. Existing entries are upgraded automatically; API clients will see the new names.'), renames.map((r) => r.from + ' → ' + r.to).join(', ')), confirm: __('Save and rename') }))) return;
+    const tightened = tightenedRules();
+    if (tightened.length && !(await confirmDialog({ title: __('Save stricter rules?'), text: tightened.join(' '), confirm: __('Save anyway') }))) return;
     try {
       const saved = await api('PUT', 'types/' + type, { manifest, steps: renames, base: original.v });
       await refresh();

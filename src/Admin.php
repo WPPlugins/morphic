@@ -71,7 +71,7 @@ final class Admin
             'assets' => plugins_url('assets/', MORPHIC_FILE),
             'version' => MORPHIC_VERSION,
             'proScript' => (string) ($pro['script'] ?? ''),
-            'upgradeUrl' => (string) apply_filters('morphic/upgrade_url', ''),
+            'upgradeUrl' => (string) apply_filters('morphic/upgrade_url', 'https://morphicwp.com'),
             'i18n' => (array) apply_filters('morphic/i18n', I18n::messages('morphic', MORPHIC_FILE)),
             'locales' => I18n::choices(),
             'flags' => plugins_url('assets/flags/', MORPHIC_FILE),

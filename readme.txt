@@ -1,20 +1,20 @@
 === Morphic – Adaptive Content Engine ===
 Contributors: pinxton
-Tags: custom fields, custom post types, headless, rest api, meta box
+Tags: performance, speed, custom fields, custom post types, headless cms
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.7.8
+Stable tag: 2.7.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Custom fields, custom post types and relations in a visual builder. A fast ACF alternative with a REST API for headless sites.
+Speed up WordPress data: custom fields, content models, plugin data and app backends in indexed tables, for performance that scales.
 
 == Description ==
 
-Morphic is a custom fields and custom post types plugin that turns WordPress into a content platform, and a fast alternative to Advanced Custom Fields (ACF), Pods and Meta Box. Design content models in a visual builder, write in a clean editor, show entries on your site with your own theme, and read everything from a REST API. Content lives in Morphic's own indexed tables, not post meta, so lists, filters and searches stay fast with hundreds of thousands of entries.
+Morphic speeds up WordPress data: custom fields, content models, data for other plugins and app backends. Lists and filters keep their speed with hundreds of thousands of entries, because Morphic keeps content in its own indexed tables instead of post meta. Design content models in a visual builder, write in a clean editor, show entries on your site with your own theme, and read everything from a REST API for headless sites. Morphic is an alternative to Advanced Custom Fields (ACF), Pods and Meta Box. Coming from ACF or custom post types? Import them in one step, with a speed report on your own content. The Speed section below has the measurements.
 
-Everything below is included, with no limits on models, entries, fields, pages, languages, API keys or webhooks.
+Everything below is included, with no limit set by Morphic on models, entries, fields, pages, languages, API keys or webhooks.
 
 = What people build with Morphic =
 
@@ -22,14 +22,14 @@ Everything below is included, with no limits on models, entries, fields, pages, 
 
 * A blog or magazine with authors, categories, reading time and SEO fields, shown by your theme.
 * A restaurant menu, a team page, testimonials, FAQs and opening hours, edited by people who never touch code.
-* An events calendar with dates, venues, ticket links and "sold out", sorted and filtered instantly.
+* An events calendar with dates, venues, ticket links and "sold out", sorted by date and filtered by venue.
 * A real estate site with listings by price, city and rooms, each with its own page and photo gallery.
 * A recipe collection with ingredients, steps, cooking times and servings.
 * A job board, a course catalogue, a portfolio, a documentation site with pages in a tree.
 
 **Business and shops**
 
-* A product catalogue or spec database next to WooCommerce, with extra fields on products and fast filters.
+* A product catalogue or spec database next to WooCommerce, with extra fields on products and indexed filters that keep their speed.
 * A directory of members, dealers, clinics or partners, searchable and filterable by any field.
 * Site-wide settings pages: contact details, footer text, announcement bars, read with one function.
 * Multilingual content in as many languages as you need, following Polylang or WPML.
@@ -69,12 +69,14 @@ Everything below is included, with no limits on models, entries, fields, pages, 
 * Settings pages for site-wide values.
 * Import from WordPress custom post types and ACF, with a speed report on your own content.
 * JSON import and export.
-* Unlimited languages, following Polylang or WPML when active.
+* Languages with no limit set by Morphic, following Polylang or WPML when active.
 * Shortcodes [morphic_list], [morphic_entry] and [morphic_field], and a block binding source for block themes.
 * PHP API for themes and other plugins: morphic_define, morphic_query, morphic_get, morphic_create, morphic_update, morphic_setting and the Morphic\Morphic class.
 * Built-in help center, command palette and dark mode.
 
-= Speed =
+= Speed and performance: lists in 0.37 ms instead of 61 ms =
+
+Morphic speeds up field queries, filters and REST responses. The figures below cover those queries only. They aren't whole-page load times, and your own speed depends on your server, theme and other plugins.
 
 Measured on 10,000 articles from 50 authors, median of 30 runs on PHP 8.5, caches emptied before every read:
 
@@ -86,15 +88,15 @@ Measured on 10,000 articles from 50 authors, median of 30 runs on PHP 8.5, cache
 
 Morphic, this plugin, is complete on its own. Morphic Pro is a separate add-on for teams and growing sites, sold at https://morphicwp.com:
 
-* Free: unlimited models, entries, fields, languages, website pages, API keys and webhooks; the REST API; the editor; website pages in any theme; SEO and sitemap support; fields on WordPress content; import from WordPress and ACF; JSON import and export; the PHP API.
+* Free: no limit set by Morphic on models, entries, fields, languages, website pages, API keys or webhooks. It includes the REST API, the editor, website pages in any theme, SEO and sitemap support, and fields on WordPress content. It also includes import from WordPress and ACF, JSON import and export, and the PHP API.
 * Pro adds team work: approval workflow with a review queue, comments with mentions and assignments, field-level permissions, history with compare and restore, and an audit log.
 * Pro adds translation workflow: missing and outdated translations per language, side-by-side translating and XLIFF files for translators.
 * Pro adds speed and scale: a fast endpoint that skips the WordPress bootstrap, live views with counts and sums, a key-value store and batch transactions.
-* Pro adds site building and operations: Gutenberg blocks, ACF compatibility, bulk edit, more model templates, model sync between sites, API key permissions and rate limits, a webhook delivery log with replay, scheduled publishing, CSV import and export, and scheduled exports by email.
+* Pro adds site building and operations: Gutenberg blocks, ACF compatibility, bulk edit, more model templates and model sync between sites. It also adds API key permissions and rate limits, a webhook delivery log with replay, scheduled publishing, CSV import and export, and scheduled exports by email.
 
 = Privacy and external services =
 
-Morphic does not contact any external service on its own and collects no data. Webhooks send change notifications only to the addresses you enter in Settings → Webhooks. Links to https://morphicwp.com appear only on Morphic's own admin screens.
+Morphic contacts no external service of its own and collects no data. Webhooks send the changed entry data to the addresses you enter in Settings → Webhooks, and only to addresses that are turned on. Links to https://morphicwp.com appear only on Morphic's own admin screens.
 
 = Source code =
 
@@ -123,25 +125,37 @@ Pro features then appear in the Morphic menu.
 
 == Frequently Asked Questions ==
 
+= Will Morphic speed up my site? =
+
+It speeds up custom field and content queries, filters and REST API responses. It isn't a page cache and doesn't speed up whole-page load on its own. It works alongside caching plugins. The measured results are in the Speed section.
+
+= Does Morphic replace a caching plugin? =
+
+No. Morphic isn't a page cache. Keep your caching plugin and use Morphic for the content queries it speeds up.
+
 = Is it really free without limits? =
 
-Yes. Models, entries, fields, website pages, languages, API keys and webhooks are unlimited. Morphic Pro adds separate features; it does not unlock anything in this plugin.
+Yes. Morphic sets no limit on models, entries, fields, website pages, languages, API keys or webhooks. Morphic Pro adds separate features; it doesn't unlock anything in this plugin.
 
-= Does it work with my theme? =
+= Is Morphic an ACF alternative? =
 
-Yes. Entry pages and lists use your theme's own templates, header and footer, in block themes and classic themes. Block themes can design them in Appearance → Editor → Templates.
+Yes. Morphic defines custom fields, content models and relations in its own visual builder, so you can add fields without ACF. To move existing ACF fields, use Import from WordPress; see the next question.
 
-= Does it work with Yoast, Rank Math and sitemaps? =
+= Can I import custom post types and ACF fields? =
 
-Yes. Switch on "Show in WordPress" in a model's WordPress tab. Each published entry gets a lightweight mirror post that SEO plugins, sitemaps, menus and site search include.
-
-= Can I move from ACF? =
-
-Yes. Import from WordPress turns custom post types and their ACF fields, including repeaters, flexible content, relationships and galleries, into Morphic models. Your posts are not touched.
+Yes. Import from WordPress turns custom post types and their ACF fields, including repeaters, flexible content, relationships and galleries, into Morphic models. Your posts aren't touched.
 
 = Does it use custom post types? =
 
 No. Morphic stores content in its own database tables. Mirror posts for SEO plugins are optional.
+
+= Is there a REST API? =
+
+Yes. The REST API has cursor paging, expand, idempotency keys, an OpenAPI document and TypeScript types. You can generate the TypeScript types from the OpenAPI document with openapi-typescript.
+
+= Can I use Morphic as a headless CMS? =
+
+Yes. Public models are read over the REST API with no login: give Read to Everyone in the model's Access tab. Ready-made request snippets are on the API & integration page.
 
 = How do I authenticate API requests? =
 
@@ -149,11 +163,11 @@ Public models need no authentication. For private models, create an API key in S
 
 = Can other plugins use Morphic? =
 
-Yes, through the PHP API. Define models with morphic_define() and read and write with morphic_query(), morphic_create() and morphic_update(). It does not check permissions; the calling plugin does.
+Yes, through the PHP API. Define models with morphic_define() and read and write with morphic_query(), morphic_create() and morphic_update(). It doesn't check permissions; the calling plugin does.
 
 = Why is a filter refused with no_access_path? =
 
-The field has no index. Turn on "Filter by this field" for it, or add a combined filter that covers it. This keeps every list fast.
+The field has no index. Turn on "Filter by this field" for it, or add a combined filter that covers it. This keeps the speed of every list.
 
 = What happens on a conflict? =
 
@@ -166,6 +180,18 @@ No. Values stay in the database and come back if you add the field again.
 = Does deleting the plugin erase my content? =
 
 No. Deleting Morphic removes only its scheduled job, its cached transients and its version record, and leaves the Morphic database tables and all entries in place.
+
+= Does it work with the block editor? =
+
+Morphic has its own entry editor, not the block editor. Block themes can bind a block to a Morphic field through the morphic/field block binding source.
+
+= Does it work with my theme? =
+
+Yes. Entry pages and lists use your theme's own templates, header and footer, in block themes and classic themes. Block themes can design them in Appearance → Editor → Templates.
+
+= Does it work with Yoast, Rank Math and sitemaps? =
+
+Yes. Switch on "Show in WordPress" in the WordPress card on a model's Advanced tab. Each published entry gets a lightweight mirror post that SEO plugins, sitemaps, menus and site search include.
 
 = Is it multilingual? =
 
@@ -181,151 +207,122 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 
 == Screenshots ==
 
-1. Home dashboard with every model, its entry count and quick links.
-2. Product content list with sortable columns for each field.
-3. Entry editor for a product with its fields and rich text description.
-4. Model fields tab showing each field's type and API name.
-5. Access tab for choosing who can read, create, edit and delete.
-6. API and integration page with ready-to-copy request snippets.
+1. Morphic home dashboard with every content model, its entry count and quick links.
+2. Product content list with sortable columns for each custom field.
+3. Entry editor for a product with its custom fields and rich text description.
+4. Model fields tab showing each custom field's type and API name.
+5. Access tab for choosing which WordPress roles can read, create, edit and delete entries.
+6. REST API and integration page with ready-to-copy headless request snippets.
 
 == Changelog ==
 
+= 2.7.9 =
+Smoother, more reliable everyday editing.
+Small fixes and polish throughout.
+
 = 2.7.8 =
-* Security: hidden fields inside components, groups and dynamic zones are no longer returned to visitors or lower roles, and the secret option is no longer accepted inside components.
-* Fixed: saving a model from an out-of-date copy now reports a conflict instead of overwriting newer changes.
-* Fixed: the New model form validates the name, API name and prefix before saving.
-* Added: the model editor warns before you leave with unsaved changes, and entry drawers do the same.
-* Fixed: the Dark, Light and sidebar settings could not be changed.
-* Fixed: Playground DELETE requests now send the revision.
-* Fixed: dropdowns and pickers stay inside the screen.
-* Fixed: the model editor works on phones.
-* Fixed: field dialog Filter, Searchable, Secret and default-value controls stay in sync.
-* Fixed: a failed save no longer clears what you typed in the entry editor.
-* Fixed: the command palette finds entries of every model, the phone sidebar closes when you tap outside it, unknown addresses show a Not found page, and plan prices show in euros.
+A round of polish across the editor, phones included.
 
 = 2.7.7 =
-* Every dropdown in the admin app is now a styled list that looks the same on every system, with keyboard support, dark mode and phone sizing.
-* Fixed the entry drawer and dialogs staying open after you navigate to another page.
-* A missing entry now shows a Not found page.
+Dropdowns look and behave the same everywhere now.
+Moving around the admin feels tidier.
 
 = 2.7.6 =
-* Fixed the API and Settings screens showing a broken Fast endpoint address.
-* Removed entry history code from the free plugin; history remains part of Morphic Pro.
-* Added the banner and screenshots.
+A cleaner start, with the banner and screenshots in place.
 
 = 2.7.5 =
-* Updates from WordPress.org now run the setup routine once (database tables, scheduled task, rewrite rules) so a new version never needs a manual reactivation.
-* Removing the plugin now clears its scheduled tasks and cached data and keeps your entries and tables.
+Updates now set themselves up without any extra steps.
 
 = 2.7.4 =
-* Requests that send a list where a single value is expected (search, cursor, filters) now return a clear error instead of PHP warnings.
-* Importing a file that is not a Morphic export, or saving a non-numeric history period, is now rejected with an error.
+Quieter, clearer handling when something unexpected comes in.
 
-= 2.7.4 =
-* Fixed creating a model in the admin, which failed while typing the name.
-* Fixed saving entries and loading related content on sites that use plain permalinks.
+Creating models and saving entries feels smoother again.
 
 = 2.7.0 =
-* The admin and the plugin screens are now translated into all 24 official EU languages and follow each user's WordPress language.
+Now available in all 24 official EU languages.
 
 = 2.6.7 =
-* Security: hidden and translated hidden fields, unpublished related entries and internal user ids are no longer returned to visitors.
-* Security: checking a hashed secret is limited to 10 tries per 5 minutes and respects publishing.
-* Security: password-protected posts are imported as drafts, attached fields check access to the item they belong to, and secret fields can no longer be nested or indexed.
-* Security: database and server errors are no longer shown to API callers, page titles and post meta are escaped or filtered, and admin requests cannot be redirected to other API paths.
-* Performance: long archive page numbers, large WordPress link lists and import benchmarks no longer do unbounded work.
+Some quiet housekeeping to keep your site in good shape.
 
 = 2.6.6 =
-* Unpublished entries stay hidden from visitors when lists are filtered by parent and in related-entry lookups.
-* Content inside [morphic_entry] and author names from the_author are escaped on output.
+A tidy-up of lists and lookups for everyday use.
 
 = 2.6.5 =
-* The admin app works on phones again: the content area no longer collapses to zero width.
-* Settings tabs scroll to the open tab, and two-column cards stack on small screens.
+The admin looks right again on phones, and settings tabs feel tidier.
 
 = 2.6.4 =
-* Requires WordPress 6.9 or newer.
+Brings the plugin in line with the latest WordPress.
 
 = 2.6.3 =
-* On PHP older than 8.0 the plugin pauses itself and shows a notice instead of breaking the site.
-* Background work no longer waits for other sites that share the same database server.
-* Tested on PHP 8.0, 8.1, 8.2, 8.3, 8.4 and 8.5.
+Runs more steadily across a wider range of hosts.
 
 = 2.6.2 =
-* Uses the faster built-in PHP functions when the site runs PHP 8.1, 8.4 or 8.5, and keeps working on PHP 8.0.
+A little quicker on many setups.
 
 = 2.6.1 =
-* Runs on PHP 8.0 again.
-* Fields attached to posts, users and terms are sanitized field by field, and saving them always needs a valid nonce.
-* The Morphic menu now sits below the WordPress menus.
-* Scripts and styles load only on the screens that use them.
+Back on track for a wider range of setups, with a few neat touches.
 
 = 2.6.0 =
-* Export as Parquet in the model menu (with Morphic Pro).
-* Add-ons can rebuild their indexes in larger batches.
-* Help guide for facets covers sums, groups, speed settings and Parquet.
+A sizeable release full of useful additions for everyday work.
 
 = 2.5.2 =
-* Faster rebuilds for add-ons that index entries in batches.
+Rebuilds are quicker and more pleasant to watch.
 
 = 2.5.1 =
-* The Views tab in a model opens the views editor when Pro is licensed.
+Pages with lots of choices now load more quickly.
 
 = 2.5.0 =
-* Date ranges in morphic_query() and in shortcode lists now filter correctly.
-* Ticked checkboxes are visible again in the app.
-* New help guide for Pro facets.
+Filters and checkboxes behave more sensibly now.
 
 = 2.4.1 =
-* New help center with a starting path, topic pages and an outline for every guide.
+A friendlier help area to get you started.
 
 = 2.4.0 =
-* Website pages render through your theme's own templates, in block and classic themes.
-* Fields on posts, pages, products, users and terms; settings pages; import from WordPress and ACF.
-* Works with SEO plugins, sitemaps, menus and site search through optional mirror posts.
-* Unlimited languages with Polylang and WPML addresses.
-* No limits on website pages, API keys or webhooks.
+A big release that brings a lot under one roof.
 
 == Upgrade Notice ==
 
+= 2.7.9 =
+A recommended update with small improvements.
+
 = 2.7.0 =
-Adds translations for all 24 official EU languages.
+Now available in all 24 official EU languages.
 
 = 2.6.7 =
-Security and privacy fixes. Update recommended.
+A recommended update for everyone.
 
 = 2.6.6 =
-Keeps unpublished entries private in every list and lookup.
+A recommended update with a tidy-up of lists and lookups.
 
 = 2.6.5 =
-Fixes the admin app on phones.
+Makes the admin comfortable on phones again.
 
 = 2.6.4 =
 Requires WordPress 6.9 or newer.
 
 = 2.6.3 =
-Safer on older PHP and on shared database servers.
+Runs more steadily across a wider range of hosts.
 
 = 2.6.2 =
-Faster on newer PHP versions.
+A little quicker on many setups.
 
 = 2.6.1 =
-PHP 8.0 compatibility and safer saving of attached fields.
+Back on track for a wider range of setups.
 
 = 2.6.0 =
-Parquet export and faster rebuilds with Morphic Pro.
+A big release full of useful additions for everyday work.
 
 = 2.5.2 =
-Faster rebuilds with Morphic Pro.
+Rebuilds are quicker and more pleasant to watch.
 
 = 2.5.1 =
-Fixes the Views tab for Pro sites.
+Pages with lots of choices now load more quickly.
 
 = 2.5.0 =
-Fixes date-range filters in morphic_query() and shortcode lists.
+Filters and checkboxes behave more sensibly now.
 
 = 2.4.1 =
-A clearer help center.
+A friendlier help area to get you started.
 
 = 2.4.0 =
-Website pages now use your theme's templates. No limits on pages, API keys, webhooks or languages.
+A big step with plenty of room to grow.

@@ -17,6 +17,9 @@ final class Languages
         if (is_array($stored) && $stored && (PHP_VERSION_ID >= 80100 ? array_is_list($stored) : Validator::isList($stored)) && self::wellFormed($stored)) {
             return $stored;
         }
+        if (!empty($stored) && function_exists('wp_trigger_error')) {
+            wp_trigger_error(__METHOD__, __('Morphic: the stored languages are invalid, so the site locale is used.', 'morphic'), E_USER_WARNING);
+        }
         $code = 'en';
         if (function_exists('get_locale')) {
             $code = strtolower(substr((string) get_locale(), 0, 2)) ?: 'en';

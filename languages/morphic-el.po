@@ -1,847 +1,1069 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: morphic\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 06:56+0100\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: morphic/morphic.php
+#: /Users/bogdan/projects/datacms/morphic/morphic.php:22
+#, php-format
+msgid ""
+"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. "
+"Ask your host to switch to PHP 8.0 or newer."
+msgstr ""
+"Η Morphic απαιτεί PHP 8.0 ή νεότερη έκδοση. Αυτός ο ιστότοπος εκτελεί PHP "
+"%s, γι' αυτό η Morphic είναι σε παύση. Ζητήστε από τον πάροχο φιλοξενίας σας "
+"να μεταβεί σε PHP 8.0 ή νεότερη έκδοση."
+
+#: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
 msgstr "Κάθε λεπτό (Morphic)"
 
-#: morphic/morphic.php
-msgid "Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. Ask your host to switch to PHP 8.0 or newer."
-msgstr "Η Morphic απαιτεί PHP 8.0 ή νεότερη έκδοση. Αυτός ο ιστότοπος εκτελεί PHP %s, γι' αυτό η Morphic είναι σε παύση. Ζητήστε από τον πάροχο φιλοξενίας σας να μεταβεί σε PHP 8.0 ή νεότερη έκδοση."
-
-#: morphic/src/Access.php
+#: /Users/bogdan/projects/datacms/morphic/src/Access.php:72
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:36
+#, php-format
 msgid "you may not %1$s %2$s"
 msgstr "δεν επιτρέπεται να %1$s %2$s"
 
-#: morphic/src/Admin.php
-msgid "Help"
-msgstr "Βοήθεια"
-
-#: morphic/src/Admin.php
+#: /Users/bogdan/projects/datacms/morphic/src/Admin.php:35
 msgid "Open"
 msgstr "Άνοιγμα"
 
-#: morphic/src/Api.php
-msgid "search needs q"
-msgstr "η αναζήτηση χρειάζεται το q"
+#: /Users/bogdan/projects/datacms/morphic/src/Admin.php:36
+msgid "Help"
+msgstr "Βοήθεια"
 
-#: morphic/src/Api.php
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:31
+#, php-format
+msgid "%1$s is a %2$s model; it needs Morphic Pro"
+msgstr "Το %1$s είναι ένα μοντέλο %2$s; απαιτεί το Morphic Pro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:193
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:225
+#, php-format
 msgid "you may not see deleted %s"
 msgstr "δεν επιτρέπεται να βλέπετε τα διαγραμμένα %s"
 
-#: morphic/src/Attach.php
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:312
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:228
+msgid "must be a single value"
+msgstr "πρέπει να είναι μία μόνο τιμή"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:320
+msgid "search needs q"
+msgstr "η αναζήτηση χρειάζεται το q"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:173
+#, php-format
 msgid "Morphic fields were not saved: %s"
 msgstr "Τα πεδία της Morphic δεν αποθηκεύτηκαν: %s"
 
-#: morphic/src/Attach.php
-msgid "you may not see the fields attached to this item"
-msgstr "δεν επιτρέπεται να βλέπετε τα πεδία που είναι συνδεδεμένα με αυτό το στοιχείο"
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:262
+#, php-format
+msgid "%s needs a valid email address, for example name@example.com"
+msgstr "Το %s χρειάζεται έγκυρη διεύθυνση email, για παράδειγμα name@example.com"
 
-#: morphic/src/Failure.php
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:338
+msgid "you may not see the fields attached to this item"
+msgstr ""
+"δεν επιτρέπεται να βλέπετε τα πεδία που είναι συνδεδεμένα με αυτό το στοιχείο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Failure.php:41
+#, php-format
 msgid "%s not found"
 msgstr "Το %s δεν βρέθηκε"
 
-#: morphic/src/Frontend.php
-msgid "No"
-msgstr "Όχι"
-
-#: morphic/src/Frontend.php
-msgid "No filter of %1$s matches this list. Turn on \"Filter by this field\" for: %2$s"
-msgstr "Κανένα φίλτρο του %1$s δεν ταιριάζει σε αυτή τη λίστα. Ενεργοποιήστε το «Φιλτράρισμα βάσει αυτού του πεδίου» για: %2$s"
-
-#: morphic/src/Frontend.php
-msgid "Nothing here yet."
-msgstr "Δεν υπάρχει τίποτα εδώ ακόμα."
-
-#: morphic/src/Frontend.php
-msgid "Title"
-msgstr "Τίτλος"
-
-#: morphic/src/Frontend.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:54
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:58
 msgid "Untitled"
 msgstr "Χωρίς τίτλο"
 
-#: morphic/src/Frontend.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:104
 msgid "Yes"
 msgstr "Ναι"
 
-#: morphic/src/Keys.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:104
+msgid "No"
+msgstr "Όχι"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:228
+msgid "Nothing here yet."
+msgstr "Δεν υπάρχει τίποτα εδώ ακόμα."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:264
+#, php-format
+msgid ""
+"No filter of %1$s matches this list. Turn on \"Filter by this field\" for: "
+"%2$s"
+msgstr ""
+"Κανένα φίλτρο του %1$s δεν ταιριάζει σε αυτή τη λίστα. Ενεργοποιήστε το "
+"«Φιλτράρισμα βάσει αυτού του πεδίου» για: %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:433
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:238
+msgid "Title"
+msgstr "Τίτλος"
+
+#: /Users/bogdan/projects/datacms/morphic/src/I18n.php:74
+msgid "English (United States)"
+msgstr "Αγγλικά (Ηνωμένες Πολιτείες)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Keys.php:34
 msgid "API key"
 msgstr "Κλειδί API"
 
-#: morphic/src/Keys.php
+#: /Users/bogdan/projects/datacms/morphic/src/Keys.php:54
+#, php-format
 msgid "key %s"
 msgstr "κλειδί %s"
 
-#: morphic/src/Languages.php
-msgid "at most 100 languages"
-msgstr "έως 100 γλώσσες"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
+msgid "Morphic: the stored languages are invalid, so the site locale is used."
+msgstr "Morphic: οι αποθηκευμένες γλώσσες δεν είναι έγκυρες, οπότε χρησιμοποιείται η γλώσσα του ιστοτόπου."
 
-#: morphic/src/Languages.php
-msgid "keep at least one language"
-msgstr "διατηρήστε τουλάχιστον μία γλώσσα"
-
-#: morphic/src/Languages.php
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
 msgstr "οι κωδικοί γλωσσών μοιάζουν με en, fr ή pt-br"
 
-#: morphic/src/Manifest.php
-msgid "%1$s is not a field of %2$s"
-msgstr "Το %1$s δεν είναι πεδίο του %2$s"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:54
+msgid "keep at least one language"
+msgstr "διατηρήστε τουλάχιστον μία γλώσσα"
 
-#: morphic/src/Manifest.php
-msgid "%s is a system field"
-msgstr "Το %s είναι πεδίο συστήματος"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:57
+msgid "at most 100 languages"
+msgstr "έως 100 γλώσσες"
 
-#: morphic/src/Manifest.php
-msgid "%s is not an indexable field, relation or system field"
-msgstr "Το %s δεν είναι πεδίο, σχέση ή πεδίο συστήματος που μπορεί να ευρετηριαστεί"
-
-#: morphic/src/Manifest.php
-msgid "%s is secret and cannot be indexed, sorted or grouped"
-msgstr "Το %s είναι μυστικό και δεν μπορεί να ευρετηριαστεί, να ταξινομηθεί ή να ομαδοποιηθεί"
-
-#: morphic/src/Manifest.php
-msgid "; sealed fields need Morphic Pro"
-msgstr "; τα κρυπτογραφημένα πεδία απαιτούν το Morphic Pro"
-
-#: morphic/src/Manifest.php
-msgid "a composite index has 2 to 4 fields"
-msgstr "ένας σύνθετος δείκτης έχει 2 έως 4 πεδία"
-
-#: morphic/src/Manifest.php
-msgid "a dynamic zone lists its components"
-msgstr "μια δυναμική ζώνη περιλαμβάνει τα στοιχεία της"
-
-#: morphic/src/Manifest.php
-msgid "a field that links to several items cannot be a filter"
-msgstr "ένα πεδίο που συνδέεται με πολλά στοιχεία δεν μπορεί να είναι φίλτρο"
-
-#: morphic/src/Manifest.php
-msgid "a list holds text, number, bool, time, enum, id, media or object"
-msgstr "μια λίστα περιέχει κείμενο, αριθμό, λογική τιμή, ώρα, απαρίθμηση, id, πολυμέσα ή αντικείμενο"
-
-#: morphic/src/Manifest.php
-msgid "a relation cannot share a name with a field"
-msgstr "μια σχέση δεν μπορεί να έχει το ίδιο όνομα με ένα πεδίο"
-
-#: morphic/src/Manifest.php
-msgid "a relation names its target types"
-msgstr "μια σχέση ορίζει τους τύπους-στόχους της"
-
-#: morphic/src/Manifest.php
-msgid "access rules are lists"
-msgstr "οι κανόνες πρόσβασης είναι λίστες"
-
-#: morphic/src/Manifest.php
-msgid "an enum list lists its values"
-msgstr "μια λίστα απαρίθμησης ορίζει τις τιμές της"
-
-#: morphic/src/Manifest.php
-msgid "an enum lists its values"
-msgstr "μια απαρίθμηση ορίζει τις τιμές της"
-
-#: morphic/src/Manifest.php
-msgid "an indexed list sets max of at most %d"
-msgstr "μια ευρετηριασμένη λίστα ορίζει max έως %d"
-
-#: morphic/src/Manifest.php
-msgid "an ordered index needs max of at most %1$d; use fulltext"
-msgstr "ένα ταξινομημένο ευρετήριο χρειάζεται max έως %1$d· χρησιμοποιήστε πλήρες κείμενο"
-
-#: morphic/src/Manifest.php
-msgid "an upgrade step is a list of operations"
-msgstr "ένα βήμα αναβάθμισης είναι λίστα λειτουργιών"
-
-#: morphic/src/Manifest.php
-msgid "at most %d composite indexes"
-msgstr "έως %d σύνθετα ευρετήρια"
-
-#: morphic/src/Manifest.php
-msgid "at most %d fulltext fields"
-msgstr "έως %d πεδία πλήρους κειμένου"
-
-#: morphic/src/Manifest.php
-msgid "at most %d single-field indexes"
-msgstr "έως %d ευρετήρια ενός πεδίου"
-
-#: morphic/src/Manifest.php
-msgid "attached models need a filterable, unique number field called wpId"
-msgstr "τα συνδεδεμένα μοντέλα χρειάζονται ένα φιλτράρισμα, μοναδικό πεδίο αριθμού με όνομα wpId"
-
-#: morphic/src/Manifest.php
-msgid "cardinality is one or many"
-msgstr "η πληθικότητα είναι ένα ή πολλά"
-
-#: morphic/src/Manifest.php
-msgid "choose posts, pages, users, a taxonomy or a post type"
-msgstr "επιλέξτε άρθρα, σελίδες, χρήστες, μια ταξινομία ή έναν τύπο άρθρου"
-
-#: morphic/src/Manifest.php
-msgid "choose what this field links to: posts, pages, users or terms"
-msgstr "επιλέξτε τι συνδέει αυτό το πεδίο: άρθρα, σελίδες, χρήστες ή όρους"
-
-#: morphic/src/Manifest.php
-msgid "component %s does not exist"
-msgstr "το στοιχείο %s δεν υπάρχει"
-
-#: morphic/src/Manifest.php
-msgid "field kind is one of %s"
-msgstr "το είδος πεδίου είναι ένα από τα %s"
-
-#: morphic/src/Manifest.php
-msgid "field names are lowerCamel"
-msgstr "τα ονόματα πεδίων είναι lowerCamel"
-
-#: morphic/src/Manifest.php
-msgid "fields nest at most 8 levels"
-msgstr "τα πεδία φωλιάζουν έως 8 επίπεδα"
-
-#: morphic/src/Manifest.php
-msgid "index name %s is used twice"
-msgstr "το όνομα ευρετηρίου %s χρησιμοποιείται δύο φορές"
-
-#: morphic/src/Manifest.php
-msgid "kind is one of %s"
-msgstr "το είδος είναι ένα από τα %s"
-
-#: morphic/src/Manifest.php
-msgid "maxBytes is 1 to %d"
-msgstr "το maxBytes είναι από 1 έως %d"
-
-#: morphic/src/Manifest.php
-msgid "normalise steps are trim, lower, upper, slug"
-msgstr "τα βήματα κανονικοποίησης είναι trim, lower, upper, slug"
-
-#: morphic/src/Manifest.php
-msgid "only text fields can be secret"
-msgstr "μόνο τα πεδία κειμένου μπορούν να είναι μυστικά"
-
-#: morphic/src/Manifest.php
-msgid "only text, number, bool, time, enum, id and media are indexable"
-msgstr "μόνο τα πεδία κειμένου, αριθμού, λογικής τιμής, ώρας, απαρίθμησης, id και πολυμέσων μπορούν να ευρετηριαστούν"
-
-#: morphic/src/Manifest.php
-msgid "only top-level fields can be secret"
-msgstr "μόνο τα πεδία ανώτατου επιπέδου μπορούν να είναι μυστικά"
-
-#: morphic/src/Manifest.php
-msgid "only top-level, non-secret content fields can be translated"
-msgstr "μόνο τα μη μυστικά πεδία περιεχομένου ανώτατου επιπέδου μπορούν να μεταφραστούν"
-
-#: morphic/src/Manifest.php
-msgid "parent type %s does not exist"
-msgstr "ο γονικός τύπος %s δεν υπάρχει"
-
-#: morphic/src/Manifest.php
-msgid "partition is self or parent"
-msgstr "η διαμέριση είναι self ή parent"
-
-#: morphic/src/Manifest.php
-msgid "pattern is not a valid regular expression"
-msgstr "το pattern δεν είναι έγκυρη κανονική έκφραση"
-
-#: morphic/src/Manifest.php
-msgid "prefix %1$s belongs to %2$s"
-msgstr "το πρόθεμα %1$s ανήκει στο %2$s"
-
-#: morphic/src/Manifest.php
-msgid "prefix is exactly three lowercase letters"
-msgstr "το πρόθεμα είναι ακριβώς τρία πεζά γράμματα"
-
-#: morphic/src/Manifest.php
-msgid "publishing needs an options field that has the value published"
-msgstr "η δημοσίευση χρειάζεται ένα πεδίο επιλογών με την τιμή published"
-
-#: morphic/src/Manifest.php
-msgid "relation %s must have cardinality one to be used here"
-msgstr "η σχέση %s πρέπει να έχει πληθικότητα ένα για να χρησιμοποιηθεί εδώ"
-
-#: morphic/src/Manifest.php
-msgid "relation names are lowercase snake"
-msgstr "τα ονόματα σχέσεων είναι πεζά snake_case"
-
-#: morphic/src/Manifest.php
-msgid "secret fields are not indexable"
-msgstr "τα μυστικά πεδία δεν μπορούν να ευρετηριαστούν"
-
-#: morphic/src/Manifest.php
-msgid "secret fields cannot be unique"
-msgstr "τα μυστικά πεδία δεν μπορούν να είναι μοναδικά"
-
-#: morphic/src/Manifest.php
-msgid "secret is one of %1$s%2$s"
-msgstr "το secret είναι ένα από τα %1$s%2$s"
-
-#: morphic/src/Manifest.php
-msgid "target type %s does not exist"
-msgstr "ο τύπος-στόχος %s δεν υπάρχει"
-
-#: morphic/src/Manifest.php
-msgid "turn on \"Filter by this field\" for %s"
-msgstr "ενεργοποιήστε το «Φιλτράρισμα βάσει αυτού του πεδίου» για %s"
-
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:163
 msgid "type names are lowercase snake, up to 64 characters"
 msgstr "τα ονόματα τύπων είναι πεζά snake_case, έως 64 χαρακτήρες"
 
-#: morphic/src/Manifest.php
-msgid "upgrade operations are %s"
-msgstr "οι λειτουργίες αναβάθμισης είναι %s"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:167
+#, php-format
+msgid "kind is one of %s"
+msgstr "το είδος είναι ένα από τα %s"
 
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:175
+msgid "prefix is exactly three lowercase letters"
+msgstr "το πρόθεμα είναι ακριβώς τρία πεζά γράμματα"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:180
+#, php-format
+msgid "prefix %1$s belongs to %2$s"
+msgstr "το πρόθεμα %1$s ανήκει στο %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:184
+#, php-format
+msgid "maxBytes is 1 to %d"
+msgstr "το maxBytes είναι από 1 έως %d"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:187
+msgid "partition is self or parent"
+msgstr "η διαμέριση είναι self ή parent"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:192
+#, php-format
+msgid "parent type %s does not exist"
+msgstr "ο γονικός τύπος %s δεν υπάρχει"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:200
+msgid "secret fields are not supported inside components"
+msgstr "τα μυστικά πεδία δεν υποστηρίζονται μέσα σε στοιχεία"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:207
+msgid "relation names are lowercase snake"
+msgstr "τα ονόματα σχέσεων είναι πεζά snake_case"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:210
+msgid "a relation cannot share a name with a field"
+msgstr "μια σχέση δεν μπορεί να έχει το ίδιο όνομα με ένα πεδίο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:214
+msgid "a relation names its target types"
+msgstr "μια σχέση ορίζει τους τύπους-στόχους της"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:219
+#, php-format
+msgid "target type %s does not exist"
+msgstr "ο τύπος-στόχος %s δεν υπάρχει"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:223
+msgid "cardinality is one or many"
+msgstr "η πληθικότητα είναι ένα ή πολλά"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:228
+#, php-format
+msgid "index name %s is used twice"
+msgstr "το όνομα ευρετηρίου %s χρησιμοποιείται δύο φορές"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:236
+msgid "a composite index has 2 to 4 fields"
+msgstr "ένας σύνθετος δείκτης έχει 2 έως 4 πεδία"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:249
+msgid "only text, number, bool, time, enum, id and media are indexable"
+msgstr ""
+"μόνο τα πεδία κειμένου, αριθμού, λογικής τιμής, ώρας, απαρίθμησης, id και "
+"πολυμέσων μπορούν να ευρετηριαστούν"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:253
+#, php-format
+msgid "an ordered index needs max of at most %1$d; use fulltext"
+msgstr ""
+"ένα ταξινομημένο ευρετήριο χρειάζεται max έως %1$d· χρησιμοποιήστε πλήρες "
+"κείμενο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:256
+msgid "secret fields are not indexable"
+msgstr "τα μυστικά πεδία δεν μπορούν να ευρετηριαστούν"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:262
+#, php-format
+msgid "at most %d single-field indexes"
+msgstr "έως %d ευρετήρια ενός πεδίου"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:266
+#, php-format
+msgid "at most %d composite indexes"
+msgstr "έως %d σύνθετα ευρετήρια"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:270
+#, php-format
+msgid "at most %d fulltext fields"
+msgstr "έως %d πεδία πλήρους κειμένου"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:276
+#, php-format
+msgid "%1$s is not a field of %2$s"
+msgstr "Το %1$s δεν είναι πεδίο του %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:280
+msgid "secret fields cannot be unique"
+msgstr "τα μυστικά πεδία δεν μπορούν να είναι μοναδικά"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:288
+msgid "publishing needs an options field that has the value published"
+msgstr "η δημοσίευση χρειάζεται ένα πεδίο επιλογών με την τιμή published"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:292
+#, php-format
+msgid "turn on \"Filter by this field\" for %s"
+msgstr "ενεργοποιήστε το «Φιλτράρισμα βάσει αυτού του πεδίου» για %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:298
+msgid "choose posts, pages, users, a taxonomy or a post type"
+msgstr "επιλέξτε άρθρα, σελίδες, χρήστες, μια ταξινομία ή έναν τύπο άρθρου"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:308
+msgid "attached models need a filterable, unique number field called wpId"
+msgstr ""
+"τα συνδεδεμένα μοντέλα χρειάζονται ένα φιλτράρισμα, μοναδικό πεδίο αριθμού "
+"με όνομα wpId"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:314
+#, php-format
 msgid "write cost %1$d keys exceeds %2$d"
 msgstr "το κόστος εγγραφής %1$d κλειδιά υπερβαίνει το %2$d"
 
-#: morphic/src/Migrate.php
-msgid "20 with %1$s = %2$s"
-msgstr "20 με %1$s = %2$s"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:318
+msgid "access rules are lists"
+msgstr "οι κανόνες πρόσβασης είναι λίστες"
 
-#: morphic/src/Migrate.php
-msgid "Author"
-msgstr "Συγγραφέας"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:323
+msgid "an upgrade step is a list of operations"
+msgstr "ένα βήμα αναβάθμισης είναι λίστα λειτουργιών"
 
-#: morphic/src/Migrate.php
-msgid "Content"
-msgstr "Περιεχόμενο"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:328
+#, php-format
+msgid "upgrade operations are %s"
+msgstr "οι λειτουργίες αναβάθμισης είναι %s"
 
-#: morphic/src/Migrate.php
-msgid "Excerpt"
-msgstr "Απόσπασμα"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:338
+#, php-format
+msgid "%s is not an indexable field, relation or system field"
+msgstr ""
+"Το %s δεν είναι πεδίο, σχέση ή πεδίο συστήματος που μπορεί να ευρετηριαστεί"
 
-#: morphic/src/Migrate.php
-msgid "Featured image"
-msgstr "Εικόνα εξωφύλλου"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:342
+#, php-format
+msgid "relation %s must have cardinality one to be used here"
+msgstr "η σχέση %s πρέπει να έχει πληθικότητα ένα για να χρησιμοποιηθεί εδώ"
 
-#: morphic/src/Migrate.php
-msgid "Original post"
-msgstr "Αρχική δημοσίευση"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:346
+#, php-format
+msgid "%s is secret and cannot be indexed, sorted or grouped"
+msgstr ""
+"Το %s είναι μυστικό και δεν μπορεί να ευρετηριαστεί, να ταξινομηθεί ή να "
+"ομαδοποιηθεί"
 
-#: morphic/src/Migrate.php
-msgid "Published"
-msgstr "Δημοσιευμένο"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:353
+msgid "fields nest at most 8 levels"
+msgstr "τα πεδία φωλιάζουν έως 8 επίπεδα"
 
-#: morphic/src/Migrate.php
-msgid "Slug"
-msgstr "Ψευδώνυμο"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:358
+msgid "field names are lowerCamel"
+msgstr "τα ονόματα πεδίων είναι lowerCamel"
 
-#: morphic/src/Migrate.php
-msgid "Status"
-msgstr "Κατάσταση"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:362
+#, php-format
+msgid "%s is a system field"
+msgstr "Το %s είναι πεδίο συστήματος"
 
-#: morphic/src/Migrate.php
-msgid "a model called %s already exists"
-msgstr "ένα μοντέλο με το όνομα %s υπάρχει ήδη"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:366
+#, php-format
+msgid "field kind is one of %s"
+msgstr "το είδος πεδίου είναι ένα από τα %s"
 
-#: morphic/src/Migrate.php
-msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
-msgstr "το μοντέλο πρέπει να ξεκινά με γράμμα και να χρησιμοποιεί μόνο a-z, 0-9 και _ (έως 64)"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:370
+msgid "an enum lists its values"
+msgstr "μια απαρίθμηση ορίζει τις τιμές της"
 
-#: morphic/src/Migrate.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:378
+msgid "choose what this field links to: posts, pages, users or terms"
+msgstr "επιλέξτε τι συνδέει αυτό το πεδίο: άρθρα, σελίδες, χρήστες ή όρους"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:381
+msgid "a field that links to several items cannot be a filter"
+msgstr "ένα πεδίο που συνδέεται με πολλά στοιχεία δεν μπορεί να είναι φίλτρο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:389
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:399
+#, php-format
+msgid "component %s does not exist"
+msgstr "το στοιχείο %s δεν υπάρχει"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:394
+msgid "a dynamic zone lists its components"
+msgstr "μια δυναμική ζώνη περιλαμβάνει τα στοιχεία της"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:406
+msgid "a list holds text, number, bool, time, enum, id, media or object"
+msgstr ""
+"μια λίστα περιέχει κείμενο, αριθμό, λογική τιμή, ώρα, απαρίθμηση, id, "
+"πολυμέσα ή αντικείμενο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:412
+msgid "an enum list lists its values"
+msgstr "μια λίστα απαρίθμησης ορίζει τις τιμές της"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:416
+#, php-format
+msgid "an indexed list sets max of at most %d"
+msgstr "μια ευρετηριασμένη λίστα ορίζει max έως %d"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:421
+#, php-format
+msgid "secret is one of %1$s%2$s"
+msgstr "το secret είναι ένα από τα %1$s%2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:421
+msgid "; sealed fields need Morphic Pro"
+msgstr "; τα κρυπτογραφημένα πεδία απαιτούν το Morphic Pro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:424
+msgid "only text fields can be secret"
+msgstr "μόνο τα πεδία κειμένου μπορούν να είναι μυστικά"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:427
+msgid "only top-level fields can be secret"
+msgstr "μόνο τα πεδία ανώτατου επιπέδου μπορούν να είναι μυστικά"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:435
+msgid "only top-level, non-secret content fields can be translated"
+msgstr ""
+"μόνο τα μη μυστικά πεδία περιεχομένου ανώτατου επιπέδου μπορούν να "
+"μεταφραστούν"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:438
+msgid "pattern is not a valid regular expression"
+msgstr "το pattern δεν είναι έγκυρη κανονική έκφραση"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:442
+msgid "normalise steps are trim, lower, upper, slug"
+msgstr "τα βήματα κανονικοποίησης είναι trim, lower, upper, slug"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:231
+#, php-format
 msgid "no free prefix for %s"
 msgstr "δεν υπάρχει ελεύθερο πρόθεμα για το %s"
 
-#: morphic/src/Migrate.php
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:239
+msgid "Slug"
+msgstr "Ψευδώνυμο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:240
+msgid "Status"
+msgstr "Κατάσταση"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:241
+msgid "Published"
+msgstr "Δημοσιευμένο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:242
+msgid "Content"
+msgstr "Περιεχόμενο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:243
+msgid "Excerpt"
+msgstr "Απόσπασμα"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:244
+msgid "Featured image"
+msgstr "Εικόνα εξωφύλλου"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:245
+msgid "Author"
+msgstr "Συγγραφέας"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:246
+msgid "Original post"
+msgstr "Αρχική δημοσίευση"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:296
+#, php-format
 msgid "post type %s cannot be imported"
 msgstr "ο τύπος άρθρου %s δεν μπορεί να εισαχθεί"
 
-#: morphic/src/Morphic.php
-msgid "no index of %s answers this query; add a filter for these fields"
-msgstr "κανένας δείκτης του %s δεν απαντά σε αυτό το ερώτημα· προσθέστε ένα φίλτρο για αυτά τα πεδία"
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:299
+msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
+msgstr ""
+"το μοντέλο πρέπει να ξεκινά με γράμμα και να χρησιμοποιεί μόνο a-z, 0-9 και "
+"_ (έως 64)"
 
-#: morphic/src/OpenApi.php
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:303
+#, php-format
+msgid "a model called %s already exists"
+msgstr "ένα μοντέλο με το όνομα %s υπάρχει ήδη"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:529
+#, php-format
+msgid "20 with %1$s = %2$s"
+msgstr "20 με %1$s = %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Morphic.php:84
+#, php-format
+msgid "no index of %s answers this query; add a filter for these fields"
+msgstr ""
+"κανένας δείκτης του %s δεν απαντά σε αυτό το ερώτημα· προσθέστε ένα φίλτρο "
+"για αυτά τα πεδία"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:61
+#, php-format
 msgid "%s content API"
 msgstr "API περιεχομένου %s"
 
-#: morphic/src/OpenApi.php
-msgid "Change some fields (send rev)"
-msgstr "Αλλαγή ορισμένων πεδίων (αποστολή rev)"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:63
+msgid ""
+"Generated by Morphic from the content models of this site. Writes are "
+"compare-and-swap on rev; send the rev you read."
+msgstr ""
+"Δημιουργείται από το Morphic με βάση τα μοντέλα περιεχομένου αυτού του "
+"ιστότοπου. Οι εγγραφές γίνονται με compare-and-swap βάσει του rev· στείλτε "
+"το rev που διαβάσατε."
 
-#: morphic/src/OpenApi.php
-msgid "Comma separated relation and media field names."
-msgstr "Ονόματα πεδίων σχέσεων και πολυμέσων, χωρισμένα με κόμμα."
-
-#: morphic/src/OpenApi.php
-msgid "Create"
-msgstr "Δημιουργία"
-
-#: morphic/src/OpenApi.php
-msgid "Created"
-msgstr "Δημιουργήθηκε"
-
-#: morphic/src/OpenApi.php
-msgid "Equality; fill a prefix of the index fields in order."
-msgstr "Ισότητα· συμπληρώστε ένα πρόθεμα των πεδίων του ευρετηρίου, με τη σειρά."
-
-#: morphic/src/OpenApi.php
-msgid "Filter by %s"
-msgstr "Φιλτράρισμα κατά %s"
-
-#: morphic/src/OpenApi.php
-msgid "Full-text search"
-msgstr "Αναζήτηση πλήρους κειμένου"
-
-#: morphic/src/OpenApi.php
-msgid "Generated by Morphic from the content models of this site. Writes are compare-and-swap on rev; send the rev you read."
-msgstr "Δημιουργείται από το Morphic με βάση τα μοντέλα περιεχομένου αυτού του ιστότοπου. Οι εγγραφές γίνονται με compare-and-swap βάσει του rev· στείλτε το rev που διαβάσατε."
-
-#: morphic/src/OpenApi.php
-msgid "Get by %s"
-msgstr "Ανάκτηση κατά %s"
-
-#: morphic/src/OpenApi.php
-msgid "Get one"
-msgstr "Ανάκτηση ενός"
-
-#: morphic/src/OpenApi.php
-msgid "Id, or the entry with ?expand=%s"
-msgstr "Αναγνωριστικό ή η εγγραφή με ?expand=%s"
-
-#: morphic/src/OpenApi.php
-msgid "Idempotency key; a repeat returns the first result."
-msgstr "Κλειδί ιδεμοτενσίας· η επανάληψη επιστρέφει το πρώτο αποτέλεσμα."
-
-#: morphic/src/OpenApi.php
-msgid "Invalid input"
-msgstr "Μη έγκυρα δεδομένα"
-
-#: morphic/src/OpenApi.php
-msgid "List %s"
-msgstr "Λίστα %s"
-
-#: morphic/src/OpenApi.php
-msgid "Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
-msgstr "Αναγνωριστικό συνημμένου της βιβλιοθήκης πολυμέσων. Προσθέστε ?expand=<field> για url, μεγέθη και κείμενο alt."
-
-#: morphic/src/OpenApi.php
-msgid "Move to the bin"
-msgstr "Μετακίνηση στον κάδο απορριμμάτων"
-
-#: morphic/src/OpenApi.php
-msgid "Not allowed"
-msgstr "Δεν επιτρέπεται"
-
-#: morphic/src/OpenApi.php
-msgid "Not found"
-msgstr "Δεν βρέθηκε"
-
-#: morphic/src/OpenApi.php
-msgid "OK"
-msgstr "OK"
-
-#: morphic/src/OpenApi.php
-msgid "Range on the first index field after the equality prefix."
-msgstr "Εύρος στο πρώτο πεδίο του ευρετηρίου μετά το πρόθεμα ισότητας."
-
-#: morphic/src/OpenApi.php
-msgid "Replace data (send rev)"
-msgstr "Αντικατάσταση δεδομένων (στείλτε rev)"
-
-#: morphic/src/OpenApi.php
-msgid "Required on update: the rev you read."
-msgstr "Απαιτείται στην ενημέρωση: το rev που διαβάσατε."
-
-#: morphic/src/OpenApi.php
-msgid "Restore from the bin"
-msgstr "Επαναφορά από τον κάδο απορριμμάτων"
-
-#: morphic/src/OpenApi.php
-msgid "Secret: reads return <redacted>."
-msgstr "Μυστικό: οι αναγνώσεις επιστρέφουν <redacted>."
-
-#: morphic/src/OpenApi.php
-msgid "Someone saved first; read again and retry"
-msgstr "Κάποιος αποθήκευσε πρώτος· διαβάστε ξανά και δοκιμάστε ξανά"
-
-#: morphic/src/OpenApi.php
-msgid "Temporarily unavailable or index building; retry"
-msgstr "Προσωρινά μη διαθέσιμο ή το ευρετήριο δημιουργείται· δοκιμάστε ξανά"
-
-#: morphic/src/OpenApi.php
-msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
-msgstr "Unix time σε χιλιοστά του δευτερολέπτου (τα αλφαριθμητικά ISO 8601 γίνονται δεκτά κατά την εγγραφή)."
-
-#: morphic/src/OpenApi.php
-msgid "WordPress %s id"
-msgstr "Αναγνωριστικό WordPress %s"
-
-#: morphic/src/OpenApi.php
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:69
 msgid "WordPress username and an application password."
 msgstr "Όνομα χρήστη WordPress και κωδικός εφαρμογής."
 
-#: morphic/src/Registry.php
-msgid "%1$s %2$s.%3$s is %4$s"
-msgstr "%1$s %2$s.%3$s είναι %4$s"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:132
+msgid "Secret: reads return <redacted>."
+msgstr "Μυστικό: οι αναγνώσεις επιστρέφουν <redacted>."
 
-#: morphic/src/Registry.php
-msgid "%1$s is referenced by %2$s"
-msgstr "Το %1$s αναφέρεται από το %2$s"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:148
+msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
+msgstr ""
+"Unix time σε χιλιοστά του δευτερολέπτου (τα αλφαριθμητικά ISO 8601 γίνονται "
+"δεκτά κατά την εγγραφή)."
 
-#: morphic/src/Registry.php
-msgid "node %s"
-msgstr "κόμβος %s"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:157
+msgid ""
+"Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
+msgstr ""
+"Αναγνωριστικό συνημμένου της βιβλιοθήκης πολυμέσων. Προσθέστε ?"
+"expand=<field> για url, μεγέθη και κείμενο alt."
 
-#: morphic/src/Registry.php
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:164
+#, php-format
+msgid "WordPress %s id"
+msgstr "Αναγνωριστικό WordPress %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:211
+#, php-format
+msgid "Id, or the entry with ?expand=%s"
+msgstr "Αναγνωριστικό ή η εγγραφή με ?expand=%s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:238
+msgid "Required on update: the rev you read."
+msgstr "Απαιτείται στην ενημέρωση: το rev που διαβάσατε."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:239
+msgid "Idempotency key; a repeat returns the first result."
+msgstr "Κλειδί ιδεμοτενσίας· η επανάληψη επιστρέφει το πρώτο αποτέλεσμα."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:244
+msgid "OK"
+msgstr "OK"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:249
+msgid "Comma separated relation and media field names."
+msgstr "Ονόματα πεδίων σχέσεων και πολυμέσων, χωρισμένα με κόμμα."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:255
+#, php-format
+msgid "List %s"
+msgstr "Λίστα %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:259
+msgid "Create"
+msgstr "Δημιουργία"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:260
+msgid "Created"
+msgstr "Δημιουργήθηκε"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:264
+msgid "Get one"
+msgstr "Ανάκτηση ενός"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:265
+msgid "Replace data (send rev)"
+msgstr "Αντικατάσταση δεδομένων (στείλτε rev)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:266
+msgid "Change some fields (send rev)"
+msgstr "Αλλαγή ορισμένων πεδίων (αποστολή rev)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:267
+msgid "Move to the bin"
+msgstr "Μετακίνηση στον κάδο απορριμμάτων"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:269
+msgid "Restore from the bin"
+msgstr "Επαναφορά από τον κάδο απορριμμάτων"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:274
+msgid "Equality; fill a prefix of the index fields in order."
+msgstr ""
+"Ισότητα· συμπληρώστε ένα πρόθεμα των πεδίων του ευρετηρίου, με τη σειρά."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:277
+msgid "Range on the first index field after the equality prefix."
+msgstr "Εύρος στο πρώτο πεδίο του ευρετηρίου μετά το πρόθεμα ισότητας."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:280
+#, php-format
+msgid "Filter by %s"
+msgstr "Φιλτράρισμα κατά %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:285
+#, php-format
+msgid "Get by %s"
+msgstr "Ανάκτηση κατά %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:290
+msgid "Full-text search"
+msgstr "Αναζήτηση πλήρους κειμένου"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:302
+#: /Users/bogdan/projects/datacms/morphic/src/Theme.php:54
+msgid "Not allowed"
+msgstr "Δεν επιτρέπεται"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:303
+msgid "Not found"
+msgstr "Δεν βρέθηκε"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:304
+msgid "Someone saved first; read again and retry"
+msgstr "Κάποιος αποθήκευσε πρώτος· διαβάστε ξανά και δοκιμάστε ξανά"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:305
+msgid "Invalid input"
+msgstr "Μη έγκυρα δεδομένα"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:306
+msgid "Temporarily unavailable or index building; retry"
+msgstr "Προσωρινά μη διαθέσιμο ή το ευρετήριο δημιουργείται· δοκιμάστε ξανά"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:50
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:60
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:187
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:291
+#: /Users/bogdan/projects/datacms/morphic/src/Schema.php:125
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:609
 msgid "the database could not complete the request; see the server error log"
-msgstr "η βάση δεδομένων δεν μπόρεσε να ολοκληρώσει το αίτημα· δείτε το αρχείο σφαλμάτων του διακομιστή"
+msgstr ""
+"η βάση δεδομένων δεν μπόρεσε να ολοκληρώσει το αίτημα· δείτε το αρχείο "
+"σφαλμάτων του διακομιστή"
 
-#: morphic/src/Registry.php
-msgid "the kind of a type never changes"
-msgstr "το είδος ενός τύπου δεν αλλάζει ποτέ"
-
-#: morphic/src/Registry.php
-msgid "the prefix of a type never changes"
-msgstr "το πρόθεμα ενός τύπου δεν αλλάζει ποτέ"
-
-#: morphic/src/Registry.php
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:120
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:237
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:156
+#, php-format
 msgid "type %s"
 msgstr "τύπος %s"
 
-#: morphic/src/Rest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:141
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:239
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:244
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:763
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:834
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:904
+#, php-format
+msgid "node %s"
+msgstr "κόμβος %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:163
+#, php-format
+msgid "%1$s %2$s.%3$s is %4$s"
+msgstr "%1$s %2$s.%3$s είναι %4$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:201
+msgid ""
+"the model changed since you opened it; reload and apply your changes again"
+msgstr ""
+"το μοντέλο άλλαξε από τότε που το ανοίξατε· φορτώστε το ξανά και εφαρμόστε "
+"ξανά τις αλλαγές σας"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:204
+msgid "the kind of a type never changes"
+msgstr "το είδος ενός τύπου δεν αλλάζει ποτέ"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:207
+msgid "the prefix of a type never changes"
+msgstr "το πρόθεμα ενός τύπου δεν αλλάζει ποτέ"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:250
+#, php-format
+msgid "%1$s is referenced by %2$s"
+msgstr "Το %1$s αναφέρεται από το %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:93
+msgid "the request could not be completed; see the server error log"
+msgstr ""
+"το αίτημα δεν μπόρεσε να ολοκληρωθεί· δείτε το αρχείο σφαλμάτων του "
+"διακομιστή"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:118
 msgid "administrators only"
 msgstr "μόνο για διαχειριστές"
 
-#: morphic/src/Rest.php
-msgid "history days is zero (keep forever) or more"
-msgstr "οι ημέρες ιστορικού είναι μηδέν (διατήρηση για πάντα) ή περισσότερες"
-
-#: morphic/src/Rest.php
-msgid "the request could not be completed; see the server error log"
-msgstr "το αίτημα δεν μπόρεσε να ολοκληρωθεί· δείτε το αρχείο σφαλμάτων του διακομιστή"
-
-#: morphic/src/Rest.php
-msgid "too many attempts; try again in a few minutes"
-msgstr "πάρα πολλές προσπάθειες· δοκιμάστε ξανά σε λίγα λεπτά"
-
-#: morphic/src/Rest.php
-msgid "value is too long"
-msgstr "η τιμή είναι πολύ μεγάλη"
-
-#: morphic/src/Rest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:161
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:71
+#, php-format
 msgid "you may not read %s"
 msgstr "δεν επιτρέπεται η ανάγνωση του %s"
 
-#: morphic/src/Singles.php
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:222
+msgid "must be field=value pairs"
+msgstr "πρέπει να είναι ζεύγη field=value"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:313
+msgid "value is too long"
+msgstr "η τιμή είναι πολύ μεγάλη"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:318
+msgid "too many attempts; try again in a few minutes"
+msgstr "πάρα πολλές προσπάθειες· δοκιμάστε ξανά σε λίγα λεπτά"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:393
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:397
+msgid "history days is zero (keep forever) or more"
+msgstr "οι ημέρες ιστορικού είναι μηδέν (διατήρηση για πάντα) ή περισσότερες"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:408
+msgid "choose a language from the list"
+msgstr "Επιλέξτε γλώσσα από τη λίστα"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:49
+#, php-format
 msgid "%s is not a settings page"
 msgstr "Το %s δεν είναι σελίδα ρυθμίσεων"
 
-#: morphic/src/Singles.php
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:84
+#, php-format
 msgid "you may not update %s"
 msgstr "δεν επιτρέπεται η ενημέρωση του %s"
 
-#: morphic/src/Store.php
-msgid "%1$s and %2$s share a value of %3$s"
-msgstr "Τα %1$s και %2$s έχουν κοινή τιμή %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no fulltext index on %2$s"
-msgstr "Το %1$s δεν έχει ευρετήριο πλήρους κειμένου στο %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no index %2$s"
-msgstr "Το %1$s δεν έχει ευρετήριο %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no relation %2$s"
-msgstr "Το %1$s δεν έχει σχέση %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no unique rule %2$s"
-msgstr "Το %1$s δεν έχει κανόνα μοναδικότητας %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s is at rev %2$s"
-msgstr "Το %1$s είναι στο rev %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s is at rev %2$s, not %3$s"
-msgstr "Το %1$s είναι στο rev %2$s, όχι %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s links to %2$s, not %3$s"
-msgstr "Το %1$s συνδέεται με το %2$s, όχι με το %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s with that %2$s"
-msgstr "%1$s με αυτό το %2$s"
-
-#: morphic/src/Store.php
-msgid "%s does not exist"
-msgstr "Το %s δεν υπάρχει"
-
-#: morphic/src/Store.php
-msgid "%s has no fulltext index"
-msgstr "Το %s δεν έχει ευρετήριο πλήρους κειμένου"
-
-#: morphic/src/Store.php
-msgid "%s has no parent types"
-msgstr "Το %s δεν έχει γονικούς τύπους"
-
-#: morphic/src/Store.php
-msgid "%s is a number"
-msgstr "Το %s είναι αριθμός"
-
-#: morphic/src/Store.php
-msgid "%s is a time"
-msgstr "Το %s είναι ώρα"
-
-#: morphic/src/Store.php
-msgid "%s is not a hashed secret"
-msgstr "Το %s δεν είναι κατακερματισμένο μυστικό"
-
-#: morphic/src/Store.php
-msgid "%s is not a node id of a known type"
-msgstr "Το %s δεν είναι αναγνωριστικό κόμβου γνωστού τύπου"
-
-#: morphic/src/Store.php
-msgid "%s links to one node"
-msgstr "Το %s συνδέεται με έναν κόμβο"
-
-#: morphic/src/Store.php
-msgid "a %1$s cannot be under a %2$s"
-msgstr "Ένα %1$s δεν μπορεί να βρίσκεται κάτω από ένα %2$s"
-
-#: morphic/src/Store.php
-msgid "a %s stays under its partition root; set partition self to move it"
-msgstr "Το %s παραμένει κάτω από τη ρίζα του διαμερίσματός του· ορίστε partition self για να το μετακινήσετε"
-
-#: morphic/src/Store.php
-msgid "a delete sends the rev it read"
-msgstr "Η διαγραφή στέλνει το rev που διαβάστηκε"
-
-#: morphic/src/Store.php
-msgid "a node cannot be its own parent"
-msgstr "Ένας κόμβος δεν μπορεί να είναι γονέας του εαυτού του"
-
-#: morphic/src/Store.php
-msgid "a range needs the next field of the index after the equality prefix"
-msgstr "Το εύρος χρειάζεται το επόμενο πεδίο του ευρετηρίου μετά το πρόθεμα ισότητας"
-
-#: morphic/src/Store.php
-msgid "an update sends the rev it read"
-msgstr "Η ενημέρωση στέλνει το rev που διαβάστηκε"
-
-#: morphic/src/Store.php
-msgid "another %1$s already has this %2$s"
-msgstr "Ένα άλλο %1$s έχει ήδη αυτό το %2$s"
-
-#: morphic/src/Store.php
-msgid "cursor is not one this server issued"
-msgstr "Ο δρομέας δεν είναι αυτός που εξέδωσε ο διακομιστής"
-
-#: morphic/src/Store.php
-msgid "delete a node before purging it"
-msgstr "διαγράψτε πρώτα τον κόμβο πριν από την οριστική διαγραφή του"
-
-#: morphic/src/Store.php
-msgid "deleted node %s"
-msgstr "διαγραμμένος κόμβος %s"
-
-#: morphic/src/Store.php
-msgid "edge %s"
-msgstr "ακμή %s"
-
-#: morphic/src/Store.php
-msgid "equality fields must be a prefix of %s"
-msgstr "Τα πεδία ισότητας πρέπει να είναι πρόθεμα του %s"
-
-#: morphic/src/Store.php
-msgid "getBy needs every field of %s"
-msgstr "Το getBy χρειάζεται όλα τα πεδία του %s"
-
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:163
+#, php-format
 msgid "limit is 1 to %d"
 msgstr "Το όριο είναι από 1 έως %d"
 
-#: morphic/src/Store.php
-msgid "parent %s does not exist"
-msgstr "Ο γονέας %s δεν υπάρχει"
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:180
+msgid "cursor is not one this server issued"
+msgstr "Ο δρομέας δεν είναι αυτός που εξέδωσε ο διακομιστής"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:330
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:226
+#, php-format
+msgid "%s is a number"
+msgstr "Το %s είναι αριθμός"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:338
+#, php-format
+msgid "%s is a time"
+msgstr "Το %s είναι ώρα"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:356
+#, php-format
+msgid "%1$s has no index %2$s"
+msgstr "Το %1$s δεν έχει ευρετήριο %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:371
+#, php-format
+msgid "equality fields must be a prefix of %s"
+msgstr "Τα πεδία ισότητας πρέπει να είναι πρόθεμα του %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:377
+msgid "a range needs the next field of the index after the equality prefix"
+msgstr ""
+"Το εύρος χρειάζεται το επόμενο πεδίο του ευρετηρίου μετά το πρόθεμα ισότητας"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:400
 msgid "range operators are gt, gte, lt, lte"
 msgstr "Οι τελεστές εύρους είναι gt, gte, lt, lte"
 
-#: morphic/src/Store.php
-msgid "request key %s was used concurrently"
-msgstr "Το κλειδί αιτήματος %s χρησιμοποιήθηκε ταυτόχρονα"
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:447
+#, php-format
+msgid "%1$s has no unique rule %2$s"
+msgstr "Το %1$s δεν έχει κανόνα μοναδικότητας %2$s"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:454
+#, php-format
+msgid "getBy needs every field of %s"
+msgstr "Το getBy χρειάζεται όλα τα πεδία του %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:463
+#, php-format
+msgid "%1$s with that %2$s"
+msgstr "%1$s με αυτό το %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:531
+#, php-format
+msgid "%1$s has no fulltext index on %2$s"
+msgstr "Το %1$s δεν έχει ευρετήριο πλήρους κειμένου στο %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:531
+#, php-format
+msgid "%s has no fulltext index"
+msgstr "Το %s δεν έχει ευρετήριο πλήρους κειμένου"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:575
 msgid "request keys are 1 to 128 characters"
 msgstr "Τα κλειδιά αιτήματος έχουν από 1 έως 128 χαρακτήρες"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:599
+#, php-format
+msgid "request key %s was used concurrently"
+msgstr "Το κλειδί αιτήματος %s χρησιμοποιήθηκε ταυτόχρονα"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:633
+#, php-format
+msgid "%s has no parent types"
+msgstr "Το %s δεν έχει γονικούς τύπους"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:638
+#, php-format
+msgid "parent %s does not exist"
+msgstr "Ο γονέας %s δεν υπάρχει"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:642
+#, php-format
+msgid "a %1$s cannot be under a %2$s"
+msgstr "Ένα %1$s δεν μπορεί να βρίσκεται κάτω από ένα %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:683
+msgid "an update sends the rev it read"
+msgstr "Η ενημέρωση στέλνει το rev που διαβάστηκε"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:687
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:770
+#, php-format
+msgid "%1$s is at rev %2$s, not %3$s"
+msgstr "Το %1$s είναι στο rev %2$s, όχι %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:703
+#, php-format
+msgid "a %s stays under its partition root; set partition self to move it"
+msgstr ""
+"Το %s παραμένει κάτω από τη ρίζα του διαμερίσματός του· ορίστε partition "
+"self για να το μετακινήσετε"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:706
+msgid "a node cannot be its own parent"
+msgstr "Ένας κόμβος δεν μπορεί να είναι γονέας του εαυτού του"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:766
+msgid "a delete sends the rev it read"
+msgstr "Η διαγραφή στέλνει το rev που διαβάστηκε"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:798
+#, php-format
+msgid "deleted node %s"
+msgstr "διαγραμμένος κόμβος %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:802
+#, php-format
+msgid "%1$s is at rev %2$s"
+msgstr "Το %1$s είναι στο rev %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:809
+#, php-format
 msgid "restore the parent %s first"
 msgstr "Επαναφέρετε πρώτα τον γονέα %s"
 
-#: morphic/src/Theme.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:837
+msgid "delete a node before purging it"
+msgstr "διαγράψτε πρώτα τον κόμβο πριν από την οριστική διαγραφή του"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:918
+#, php-format
+msgid "edge %s"
+msgstr "ακμή %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:929
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:990
+#, php-format
+msgid "%1$s has no relation %2$s"
+msgstr "Το %1$s δεν έχει σχέση %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:934
+#, php-format
+msgid "%s is not a node id of a known type"
+msgstr "Το %s δεν είναι αναγνωριστικό κόμβου γνωστού τύπου"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:938
+#, php-format
+msgid "%1$s links to %2$s, not %3$s"
+msgstr "Το %1$s συνδέεται με το %2$s, όχι με το %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:944
+#, php-format
+msgid "%s does not exist"
+msgstr "Το %s δεν υπάρχει"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:995
+#, php-format
+msgid "%s links to one node"
+msgstr "Το %s συνδέεται με έναν κόμβο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1046
+#, php-format
+msgid "another %1$s already has this %2$s"
+msgstr "Ένα άλλο %1$s έχει ήδη αυτό το %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1240
+#, php-format
+msgid "%s is not a hashed secret"
+msgstr "Το %s δεν είναι κατακερματισμένο μυστικό"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1308
+#, php-format
+msgid "%1$s and %2$s share a value of %3$s"
+msgstr "Τα %1$s και %2$s έχουν κοινή τιμή %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Theme.php:441
 msgid "Morphic field"
 msgstr "Πεδίο Morphic"
 
-#: morphic/src/Transfer.php
+#: /Users/bogdan/projects/datacms/morphic/src/Transfer.php:69
+msgid "this is not a Morphic export file"
+msgstr "το αρχείο δεν είναι αρχείο εξαγωγής του Morphic"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Transfer.php:83
+#, php-format
 msgid "import at most %d entries at once"
 msgstr "Εισάγετε το πολύ %d εγγραφές τη φορά"
 
-#: morphic/src/Validator.php
-msgid "%1$s does not match %2$s"
-msgstr "Το %1$s δεν ταιριάζει με το %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s has fewer than %2$s items"
-msgstr "Το %1$s έχει λιγότερα από %2$s στοιχεία"
-
-#: morphic/src/Validator.php
-msgid "%1$s has more than %2$s items"
-msgstr "Το %1$s έχει περισσότερα από %2$s στοιχεία"
-
-#: morphic/src/Validator.php
-msgid "%1$s is above %2$s"
-msgstr "Το %1$s είναι πάνω από το %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is below %2$s"
-msgstr "Το %1$s είναι κάτω από το %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is larger than %2$s bytes"
-msgstr "Το %1$s είναι μεγαλύτερο από %2$s bytes"
-
-#: morphic/src/Validator.php
-msgid "%1$s is longer than %2$s"
-msgstr "Το %1$s είναι μακρύτερο από %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is one of %2$s"
-msgstr "Το %1$s είναι ένα από τα %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is shorter than %2$s"
-msgstr "Το %1$s είναι συντομότερο από %2$s"
-
-#: morphic/src/Validator.php
-msgid "%s holds WordPress ids"
-msgstr "Το %s περιέχει αναγνωριστικά WordPress"
-
-#: morphic/src/Validator.php
-msgid "%s is a color like #5b5bf6"
-msgstr "Το %s είναι χρώμα, όπως το #5b5bf6"
-
-#: morphic/src/Validator.php
-msgid "%s is a list"
-msgstr "Το %s είναι λίστα"
-
-#: morphic/src/Validator.php
-msgid "%s is a list of components"
-msgstr "Το %s είναι λίστα στοιχείων"
-
-#: morphic/src/Validator.php
-msgid "%s is a media library attachment id"
-msgstr "Το %s είναι αναγνωριστικό συνημμένου της βιβλιοθήκης πολυμέσων"
-
-#: morphic/src/Validator.php
-msgid "%s is a node id"
-msgstr "Το %s είναι αναγνωριστικό κόμβου"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:64
+#, php-format
 msgid "%s is a sealed field; sealing needs Morphic Pro"
 msgstr "Το %s είναι κρυπτογραφημένο πεδίο· η κρυπτογράφηση απαιτεί Morphic Pro"
 
-#: morphic/src/Validator.php
-msgid "%s is a time in Unix milliseconds"
-msgstr "Το %s είναι χρόνος σε χιλιοστά του δευτερολέπτου Unix"
-
-#: morphic/src/Validator.php
-msgid "%s is a time in Unix milliseconds or ISO 8601"
-msgstr "Το %s είναι χρόνος σε χιλιοστά του δευτερολέπτου Unix ή σε μορφή ISO 8601"
-
-#: morphic/src/Validator.php
-msgid "%s is a web address starting with http:// or https://"
-msgstr "Το %s είναι διεύθυνση web που ξεκινά με http:// ή https://"
-
-#: morphic/src/Validator.php
-msgid "%s is a whole number"
-msgstr "Το %s είναι ακέραιος αριθμός"
-
-#: morphic/src/Validator.php
-msgid "%s is an object"
-msgstr "Το %s είναι αντικείμενο"
-
-#: morphic/src/Validator.php
-msgid "%s is not a media library attachment"
-msgstr "Το %s δεν είναι συνημμένο της βιβλιοθήκης πολυμέσων"
-
-#: morphic/src/Validator.php
-msgid "%s is not one of the site languages"
-msgstr "Το %s δεν είναι από τις γλώσσες του ιστότοπου"
-
-#: morphic/src/Validator.php
-msgid "%s is not translatable"
-msgstr "Το %s δεν είναι μεταφράσιμο"
-
-#: morphic/src/Validator.php
-msgid "%s is text"
-msgstr "Το %s είναι κείμενο"
-
-#: morphic/src/Validator.php
-msgid "%s is true or false"
-msgstr "Το %s είναι αληθές ή ψευδές"
-
-#: morphic/src/Validator.php
-msgid "%s links to more than 500 items"
-msgstr "Το %s συνδέεται με περισσότερα από 500 στοιχεία"
-
-#: morphic/src/Validator.php
-msgid "%s links to something that does not exist"
-msgstr "Το %s συνδέεται με κάτι που δεν υπάρχει"
-
-#: morphic/src/Validator.php
-msgid "%s nests too deep"
-msgstr "Το %s έχει υπερβολικά βαθιά εμφώλευση"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:99
+#, php-format
 msgid "data is %1$d bytes; the limit is %2$d"
 msgstr "τα δεδομένα είναι %1$d byte· το όριο είναι %2$d"
 
-#: morphic/src/Validator.php
-msgid "each item names one of %s in __component"
-msgstr "κάθε στοιχείο ορίζει ένα από τα %s στο __component"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:107
 msgid "translations are an object keyed by language code"
 msgstr "οι μεταφράσεις είναι αντικείμενο με κλειδιά τους κωδικούς γλωσσών"
 
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:115
+#, php-format
+msgid "%s is the default language. Enter its values in the main fields."
+msgstr "Το %s είναι η προεπιλεγμένη γλώσσα. Εισαγάγετε τις τιμές της στα κύρια πεδία."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:119
+#, php-format
 msgid "translations of %s are an object"
 msgstr "οι μεταφράσεις του %s είναι αντικείμενο"
 
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:125
+#, php-format
+msgid "%s is not translatable"
+msgstr "Το %s δεν είναι μεταφράσιμο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:188
+#, php-format
+msgid "%s is text"
+msgstr "Το %s είναι κείμενο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:197
+#, php-format
+msgid "%1$s is shorter than %2$s"
+msgstr "Το %1$s είναι συντομότερο από %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:201
+#, php-format
+msgid "%1$s is longer than %2$s"
+msgstr "Το %1$s είναι μακρύτερο από %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:205
+#, php-format
+msgid "%1$s does not match %2$s"
+msgstr "Το %1$s δεν ταιριάζει με το %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:210
+#, php-format
+msgid "%s is a web address starting with http:// or https://"
+msgstr "Το %s είναι διεύθυνση web που ξεκινά με http:// ή https://"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:216
+#, php-format
+msgid "%s is a color like #5b5bf6"
+msgstr "Το %s είναι χρώμα, όπως το #5b5bf6"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:230
+#, php-format
+msgid "%s is a whole number"
+msgstr "Το %s είναι ακέραιος αριθμός"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:234
+#, php-format
+msgid "%1$s is below %2$s"
+msgstr "Το %1$s είναι κάτω από το %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:238
+#, php-format
+msgid "%1$s is above %2$s"
+msgstr "Το %1$s είναι πάνω από το %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:244
+#, php-format
+msgid "%s is true or false"
+msgstr "Το %s είναι αληθές ή ψευδές"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:252
+#, php-format
+msgid "%s is a time in Unix milliseconds or ISO 8601"
+msgstr ""
+"Το %s είναι χρόνος σε χιλιοστά του δευτερολέπτου Unix ή σε μορφή ISO 8601"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:259
+#, php-format
+msgid "%s is a time in Unix milliseconds"
+msgstr "Το %s είναι χρόνος σε χιλιοστά του δευτερολέπτου Unix"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:269
+#, php-format
+msgid "%s links to more than 500 items"
+msgstr "Το %s συνδέεται με περισσότερα από 500 στοιχεία"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:277
+#, php-format
+msgid "%s holds WordPress ids"
+msgstr "Το %s περιέχει αναγνωριστικά WordPress"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:281
+#, php-format
+msgid "%s links to something that does not exist"
+msgstr "Το %s συνδέεται με κάτι που δεν υπάρχει"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:289
+#, php-format
+msgid "%1$s is one of %2$s"
+msgstr "Το %1$s είναι ένα από τα %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:295
+#, php-format
+msgid "%s is a node id"
+msgstr "Το %s είναι αναγνωριστικό κόμβου"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:301
+#, php-format
+msgid "%s is a media library attachment id"
+msgstr "Το %s είναι αναγνωριστικό συνημμένου της βιβλιοθήκης πολυμέσων"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:305
+#, php-format
+msgid "%s is not a media library attachment"
+msgstr "Το %s δεν είναι συνημμένο της βιβλιοθήκης πολυμέσων"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:312
+#, php-format
+msgid "%1$s is larger than %2$s bytes"
+msgstr "Το %1$s είναι μεγαλύτερο από %2$s bytes"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:323
+#, php-format
+msgid "%s is a list of components"
+msgstr "Το %s είναι λίστα στοιχείων"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:331
+#, php-format
+msgid "each item names one of %s in __component"
+msgstr "κάθε στοιχείο ορίζει ένα από τα %s στο __component"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:341
+#, php-format
+msgid "%s is a list"
+msgstr "Το %s είναι λίστα"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:352
+#, php-format
 msgid "unknown kind %s"
 msgstr "άγνωστος τύπος %s"
 
-#: morphic/src/Webhooks.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:370
+#, php-format
+msgid "%1$s has fewer than %2$s items"
+msgstr "Το %1$s έχει λιγότερα από %2$s στοιχεία"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:374
+#, php-format
+msgid "%1$s has more than %2$s items"
+msgstr "Το %1$s έχει περισσότερα από %2$s στοιχεία"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:382
+#, php-format
+msgid "%s is an object"
+msgstr "Το %s είναι αντικείμενο"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:386
+#, php-format
+msgid "%s nests too deep"
+msgstr "Το %s έχει υπερβολικά βαθιά εμφώλευση"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:32
+msgid "webhook urls are public http or https urls"
+msgstr ""
+"οι διευθύνσεις webhook πρέπει να είναι δημόσιες διευθύνσεις http ή https"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:110
+#, php-format
 msgid "%1$s answered %2$s for op %3$s"
 msgstr "Το %1$s απάντησε %2$s για τη λειτουργία %3$s"
 
-#: morphic/src/Webhooks.php
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:110
+#, php-format
 msgid "HTTP %d"
 msgstr "HTTP %d"
-
-#: morphic/src/Webhooks.php
-msgid "webhook urls are public http or https urls"
-msgstr "οι διευθύνσεις webhook πρέπει να είναι δημόσιες διευθύνσεις http ή https"
-
-#: plugin header
-msgid "Morphic – Adaptive Content Engine"
-msgstr "Morphic – Μηχανή προσαρμοστικού περιεχομένου"
-
-#: plugin header
-msgid "Custom fields, custom post types and relations in a visual builder. A fast ACF alternative with a REST API for headless sites."
-msgstr "Προσαρμοσμένα πεδία, προσαρμοσμένοι τύποι αναρτήσεων και σχέσεις σε οπτικό σχεδιαστή. Μια γρήγορη εναλλακτική του ACF με REST API για headless ιστότοπους."
 
 
 msgid "Interface language"
@@ -853,14 +1075,11 @@ msgstr "Γλώσσα"
 msgid "Site default"
 msgstr "Προεπιλογή ιστότοπου"
 
-msgid "English (United States)"
-msgstr "Αγγλικά (Ηνωμένες Πολιτείες)"
-
 msgid "Changes the language of the Morphic admin screens for your user only."
-msgstr "Αλλάζει τη γλώσσα των οθονών διαχείρισης της Morphic μόνο για το δικό σας λογαριασμό."
-
-msgid "choose a language from the list"
-msgstr "Επιλέξτε γλώσσα από τη λίστα"
+msgstr ""
+"Αλλάζει τη γλώσσα των οθονών διαχείρισης της Morphic μόνο για το δικό σας "
+"λογαριασμό."
 
 msgid "Save"
 msgstr "Αποθήκευση"
+

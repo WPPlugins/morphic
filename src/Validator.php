@@ -46,7 +46,9 @@ final class Validator
                     continue;
                 }
                 if ($value === null || $value === '') {
-                    if (!empty($field['required'])) {
+                    if ($old !== null && array_key_exists($name, $old)) {
+                        $out[$name] = $old[$name];
+                    } elseif (!empty($field['required'])) {
                         throw Failure::invalid($name, 'required');
                     }
                     continue;
@@ -110,7 +112,7 @@ final class Validator
         foreach ($i18n as $code => $values) {
             if (!in_array((string) $code, $allowed, true)) {
                 /* translators: %s: language code */
-                throw Failure::invalid('_i18n.' . $code, 'language', sprintf(__('%s is not one of the site languages', 'morphic'), $code));
+                throw Failure::invalid('_i18n.' . $code, 'language', sprintf(__('%s is the default language. Enter its values in the main fields.', 'morphic'), $code));
             }
             if (!is_array($values)) {
                 /* translators: %s: language code */

@@ -1,848 +1,1047 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: morphic\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 06:56+0100\n"
 "Language: cs_CZ\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2);\n"
 
-#: morphic/morphic.php
+#: /Users/bogdan/projects/datacms/morphic/morphic.php:22
+#, php-format
+msgid ""
+"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused."
+" Ask your host to switch to PHP 8.0 or newer."
+msgstr ""
+"Morphic vyžaduje PHP 8.0 nebo novější. Tento web běží na PHP %s, proto je "
+"Morphic pozastaven. Požádejte svého hostitele, aby přepnul na PHP 8.0 nebo "
+"novější."
+
+#: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
 msgstr "Každou minutu (Morphic)"
 
-#: morphic/morphic.php
-msgid "Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. Ask your host to switch to PHP 8.0 or newer."
-msgstr "Morphic vyžaduje PHP 8.0 nebo novější. Tento web běží na PHP %s, proto je Morphic pozastaven. Požádejte svého hostitele, aby přepnul na PHP 8.0 nebo novější."
-
-#: morphic/src/Access.php
+#: /Users/bogdan/projects/datacms/morphic/src/Access.php:72
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:36
+#, php-format
 msgid "you may not %1$s %2$s"
 msgstr "nesmíte %1$s %2$s"
 
-#: morphic/src/Admin.php
-msgid "Help"
-msgstr "Nápověda"
-
-#: morphic/src/Admin.php
+#: /Users/bogdan/projects/datacms/morphic/src/Admin.php:35
 msgid "Open"
 msgstr "Otevřít"
 
-#: morphic/src/Api.php
-msgid "search needs q"
-msgstr "vyhledávání vyžaduje q"
+#: /Users/bogdan/projects/datacms/morphic/src/Admin.php:36
+msgid "Help"
+msgstr "Nápověda"
 
-#: morphic/src/Api.php
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:31
+#, php-format
+msgid "%1$s is a %2$s model; it needs Morphic Pro"
+msgstr "%1$s je %2$s model; vyžaduje Morphic Pro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:193
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:225
+#, php-format
 msgid "you may not see deleted %s"
 msgstr "nesmíte vidět smazané %s"
 
-#: morphic/src/Attach.php
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:312
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:228
+msgid "must be a single value"
+msgstr "musí být jedna hodnota"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:320
+msgid "search needs q"
+msgstr "vyhledávání vyžaduje q"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:173
+#, php-format
 msgid "Morphic fields were not saved: %s"
 msgstr "Pole Morphic nebyla uložena: %s"
 
-#: morphic/src/Attach.php
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:262
+#, php-format
+msgid "%s needs a valid email address, for example name@example.com"
+msgstr "%s potřebuje platnou e-mailovou adresu, například name@example.com"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:338
 msgid "you may not see the fields attached to this item"
 msgstr "nesmíte vidět pole připojená k této položce"
 
-#: morphic/src/Failure.php
+#: /Users/bogdan/projects/datacms/morphic/src/Failure.php:41
+#, php-format
 msgid "%s not found"
 msgstr "%s nenalezeno"
 
-#: morphic/src/Frontend.php
-msgid "No"
-msgstr "Ne"
-
-#: morphic/src/Frontend.php
-msgid "No filter of %1$s matches this list. Turn on \"Filter by this field\" for: %2$s"
-msgstr "Žádný filtr %1$s neodpovídá tomuto seznamu. Zapněte „Filtrovat podle tohoto pole“ pro: %2$s"
-
-#: morphic/src/Frontend.php
-msgid "Nothing here yet."
-msgstr "Zatím tu nic není."
-
-#: morphic/src/Frontend.php
-msgid "Title"
-msgstr "Název"
-
-#: morphic/src/Frontend.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:54
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:58
 msgid "Untitled"
 msgstr "Bez názvu"
 
-#: morphic/src/Frontend.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:104
 msgid "Yes"
 msgstr "Ano"
 
-#: morphic/src/Keys.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:104
+msgid "No"
+msgstr "Ne"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:228
+msgid "Nothing here yet."
+msgstr "Zatím tu nic není."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:264
+#, php-format
+msgid ""
+"No filter of %1$s matches this list. Turn on \"Filter by this field\" for: "
+"%2$s"
+msgstr ""
+"Žádný filtr %1$s neodpovídá tomuto seznamu. Zapněte „Filtrovat podle tohoto "
+"pole“ pro: %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:433
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:238
+msgid "Title"
+msgstr "Název"
+
+#: /Users/bogdan/projects/datacms/morphic/src/I18n.php:74
+msgid "English (United States)"
+msgstr "Angličtina (USA)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Keys.php:34
 msgid "API key"
 msgstr "klíč API"
 
-#: morphic/src/Keys.php
+#: /Users/bogdan/projects/datacms/morphic/src/Keys.php:54
+#, php-format
 msgid "key %s"
 msgstr "klíč %s"
 
-#: morphic/src/Languages.php
-msgid "at most 100 languages"
-msgstr "nejvýše 100 jazyků"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
+msgid "Morphic: the stored languages are invalid, so the site locale is used."
+msgstr "Morphic: uložené jazyky jsou neplatné, proto se použije jazyk webu."
 
-#: morphic/src/Languages.php
-msgid "keep at least one language"
-msgstr "ponechte alespoň jeden jazyk"
-
-#: morphic/src/Languages.php
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
 msgstr "kódy jazyků vypadají jako en, fr nebo pt-br"
 
-#: morphic/src/Manifest.php
-msgid "%1$s is not a field of %2$s"
-msgstr "%1$s není polem %2$s"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:54
+msgid "keep at least one language"
+msgstr "ponechte alespoň jeden jazyk"
 
-#: morphic/src/Manifest.php
-msgid "%s is a system field"
-msgstr "%s je systémové pole"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:57
+msgid "at most 100 languages"
+msgstr "nejvýše 100 jazyků"
 
-#: morphic/src/Manifest.php
-msgid "%s is not an indexable field, relation or system field"
-msgstr "%s není indexovatelné pole, vztah ani systémové pole"
-
-#: morphic/src/Manifest.php
-msgid "%s is secret and cannot be indexed, sorted or grouped"
-msgstr "%s je tajné a nelze ho indexovat, řadit ani seskupovat"
-
-#: morphic/src/Manifest.php
-msgid "; sealed fields need Morphic Pro"
-msgstr "; zašifrovaná pole vyžadují Morphic Pro"
-
-#: morphic/src/Manifest.php
-msgid "a composite index has 2 to 4 fields"
-msgstr "složený index má 2 až 4 pole"
-
-#: morphic/src/Manifest.php
-msgid "a dynamic zone lists its components"
-msgstr "dynamická zóna vypisuje své komponenty"
-
-#: morphic/src/Manifest.php
-msgid "a field that links to several items cannot be a filter"
-msgstr "pole, které odkazuje na více položek, nemůže být filtr"
-
-#: morphic/src/Manifest.php
-msgid "a list holds text, number, bool, time, enum, id, media or object"
-msgstr "seznam obsahuje text, číslo, bool, čas, enum, id, média nebo objekt"
-
-#: morphic/src/Manifest.php
-msgid "a relation cannot share a name with a field"
-msgstr "vztah nemůže sdílet název s polem"
-
-#: morphic/src/Manifest.php
-msgid "a relation names its target types"
-msgstr "vztah uvádí cílové typy"
-
-#: morphic/src/Manifest.php
-msgid "access rules are lists"
-msgstr "pravidla přístupu jsou seznamy"
-
-#: morphic/src/Manifest.php
-msgid "an enum list lists its values"
-msgstr "výčtový seznam uvádí své hodnoty"
-
-#: morphic/src/Manifest.php
-msgid "an enum lists its values"
-msgstr "výčet uvádí své hodnoty"
-
-#: morphic/src/Manifest.php
-msgid "an indexed list sets max of at most %d"
-msgstr "indexovaný seznam nastavuje max nejvýše %d"
-
-#: morphic/src/Manifest.php
-msgid "an ordered index needs max of at most %1$d; use fulltext"
-msgstr "uspořádaný index potřebuje max nejvýše %1$d; použijte fulltext"
-
-#: morphic/src/Manifest.php
-msgid "an upgrade step is a list of operations"
-msgstr "krok aktualizace je seznam operací"
-
-#: morphic/src/Manifest.php
-msgid "at most %d composite indexes"
-msgstr "nejvýše %d složených indexů"
-
-#: morphic/src/Manifest.php
-msgid "at most %d fulltext fields"
-msgstr "nejvýše %d polí fulltextu"
-
-#: morphic/src/Manifest.php
-msgid "at most %d single-field indexes"
-msgstr "nejvýše %d jednopolových indexů"
-
-#: morphic/src/Manifest.php
-msgid "attached models need a filterable, unique number field called wpId"
-msgstr "připojené modely potřebují filtrovatelné, jedinečné číselné pole nazvané wpId"
-
-#: morphic/src/Manifest.php
-msgid "cardinality is one or many"
-msgstr "kardinalita je jeden nebo více"
-
-#: morphic/src/Manifest.php
-msgid "choose posts, pages, users, a taxonomy or a post type"
-msgstr "vyberte příspěvky, stránky, uživatele, taxonomii nebo typ příspěvku"
-
-#: morphic/src/Manifest.php
-msgid "choose what this field links to: posts, pages, users or terms"
-msgstr "vyberte, na co toto pole odkazuje: příspěvky, stránky, uživatele nebo termy"
-
-#: morphic/src/Manifest.php
-msgid "component %s does not exist"
-msgstr "komponenta %s neexistuje"
-
-#: morphic/src/Manifest.php
-msgid "field kind is one of %s"
-msgstr "typ pole je jeden z %s"
-
-#: morphic/src/Manifest.php
-msgid "field names are lowerCamel"
-msgstr "názvy polí jsou lowerCamel"
-
-#: morphic/src/Manifest.php
-msgid "fields nest at most 8 levels"
-msgstr "pole se mohou vnořovat nejvýše do 8 úrovní"
-
-#: morphic/src/Manifest.php
-msgid "index name %s is used twice"
-msgstr "název indexu %s je použit dvakrát"
-
-#: morphic/src/Manifest.php
-msgid "kind is one of %s"
-msgstr "druh je jeden z %s"
-
-#: morphic/src/Manifest.php
-msgid "maxBytes is 1 to %d"
-msgstr "maxBytes je 1 až %d"
-
-#: morphic/src/Manifest.php
-msgid "normalise steps are trim, lower, upper, slug"
-msgstr "kroky normalizace jsou trim, lower, upper, slug"
-
-#: morphic/src/Manifest.php
-msgid "only text fields can be secret"
-msgstr "tajné mohou být jen textová pole"
-
-#: morphic/src/Manifest.php
-msgid "only text, number, bool, time, enum, id and media are indexable"
-msgstr "indexovatelné jsou jen text, číslo, bool, čas, enum, id a médium"
-
-#: morphic/src/Manifest.php
-msgid "only top-level fields can be secret"
-msgstr "tajné mohou být jen pole nejvyšší úrovně"
-
-#: morphic/src/Manifest.php
-msgid "only top-level, non-secret content fields can be translated"
-msgstr "překládat lze jen obsahová pole nejvyšší úrovně, která nejsou tajná"
-
-#: morphic/src/Manifest.php
-msgid "parent type %s does not exist"
-msgstr "nadřazený typ %s neexistuje"
-
-#: morphic/src/Manifest.php
-msgid "partition is self or parent"
-msgstr "partition je self nebo parent"
-
-#: morphic/src/Manifest.php
-msgid "pattern is not a valid regular expression"
-msgstr "vzor není platný regulární výraz"
-
-#: morphic/src/Manifest.php
-msgid "prefix %1$s belongs to %2$s"
-msgstr "prefix %1$s patří %2$s"
-
-#: morphic/src/Manifest.php
-msgid "prefix is exactly three lowercase letters"
-msgstr "prefix má přesně tři malá písmena"
-
-#: morphic/src/Manifest.php
-msgid "publishing needs an options field that has the value published"
-msgstr "publikování potřebuje pole options s hodnotou published"
-
-#: morphic/src/Manifest.php
-msgid "relation %s must have cardinality one to be used here"
-msgstr "vztah %s musí mít kardinalitu jedna, aby se zde mohl použít"
-
-#: morphic/src/Manifest.php
-msgid "relation names are lowercase snake"
-msgstr "názvy vztahů jsou malá písmena ve snake_case"
-
-#: morphic/src/Manifest.php
-msgid "secret fields are not indexable"
-msgstr "tajná pole nelze indexovat"
-
-#: morphic/src/Manifest.php
-msgid "secret fields cannot be unique"
-msgstr "tajná pole nemohou být jedinečná"
-
-#: morphic/src/Manifest.php
-msgid "secret is one of %1$s%2$s"
-msgstr "secret je jedna z hodnot %1$s%2$s"
-
-#: morphic/src/Manifest.php
-msgid "target type %s does not exist"
-msgstr "cílový typ %s neexistuje"
-
-#: morphic/src/Manifest.php
-msgid "turn on \"Filter by this field\" for %s"
-msgstr "zapněte „Filtrovat podle tohoto pole“ pro %s"
-
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:163
 msgid "type names are lowercase snake, up to 64 characters"
 msgstr "názvy typů jsou malá písmena ve snake_case, až 64 znaků"
 
-#: morphic/src/Manifest.php
-msgid "upgrade operations are %s"
-msgstr "operace aktualizace jsou %s"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:167
+#, php-format
+msgid "kind is one of %s"
+msgstr "druh je jeden z %s"
 
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:175
+msgid "prefix is exactly three lowercase letters"
+msgstr "prefix má přesně tři malá písmena"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:180
+#, php-format
+msgid "prefix %1$s belongs to %2$s"
+msgstr "prefix %1$s patří %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:184
+#, php-format
+msgid "maxBytes is 1 to %d"
+msgstr "maxBytes je 1 až %d"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:187
+msgid "partition is self or parent"
+msgstr "partition je self nebo parent"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:192
+#, php-format
+msgid "parent type %s does not exist"
+msgstr "nadřazený typ %s neexistuje"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:200
+msgid "secret fields are not supported inside components"
+msgstr "pole typu Tajné nejsou v komponentách podporována"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:207
+msgid "relation names are lowercase snake"
+msgstr "názvy vztahů jsou malá písmena ve snake_case"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:210
+msgid "a relation cannot share a name with a field"
+msgstr "vztah nemůže sdílet název s polem"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:214
+msgid "a relation names its target types"
+msgstr "vztah uvádí cílové typy"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:219
+#, php-format
+msgid "target type %s does not exist"
+msgstr "cílový typ %s neexistuje"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:223
+msgid "cardinality is one or many"
+msgstr "kardinalita je jeden nebo více"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:228
+#, php-format
+msgid "index name %s is used twice"
+msgstr "název indexu %s je použit dvakrát"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:236
+msgid "a composite index has 2 to 4 fields"
+msgstr "složený index má 2 až 4 pole"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:249
+msgid "only text, number, bool, time, enum, id and media are indexable"
+msgstr "indexovatelné jsou jen text, číslo, bool, čas, enum, id a médium"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:253
+#, php-format
+msgid "an ordered index needs max of at most %1$d; use fulltext"
+msgstr "uspořádaný index potřebuje max nejvýše %1$d; použijte fulltext"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:256
+msgid "secret fields are not indexable"
+msgstr "tajná pole nelze indexovat"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:262
+#, php-format
+msgid "at most %d single-field indexes"
+msgstr "nejvýše %d jednopolových indexů"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:266
+#, php-format
+msgid "at most %d composite indexes"
+msgstr "nejvýše %d složených indexů"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:270
+#, php-format
+msgid "at most %d fulltext fields"
+msgstr "nejvýše %d polí fulltextu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:276
+#, php-format
+msgid "%1$s is not a field of %2$s"
+msgstr "%1$s není polem %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:280
+msgid "secret fields cannot be unique"
+msgstr "tajná pole nemohou být jedinečná"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:288
+msgid "publishing needs an options field that has the value published"
+msgstr "publikování potřebuje pole options s hodnotou published"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:292
+#, php-format
+msgid "turn on \"Filter by this field\" for %s"
+msgstr "zapněte „Filtrovat podle tohoto pole“ pro %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:298
+msgid "choose posts, pages, users, a taxonomy or a post type"
+msgstr "vyberte příspěvky, stránky, uživatele, taxonomii nebo typ příspěvku"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:308
+msgid "attached models need a filterable, unique number field called wpId"
+msgstr ""
+"připojené modely potřebují filtrovatelné, jedinečné číselné pole nazvané "
+"wpId"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:314
+#, php-format
 msgid "write cost %1$d keys exceeds %2$d"
 msgstr "cena zápisu %1$d klíčů překračuje %2$d"
 
-#: morphic/src/Migrate.php
-msgid "20 with %1$s = %2$s"
-msgstr "20 s %1$s = %2$s"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:318
+msgid "access rules are lists"
+msgstr "pravidla přístupu jsou seznamy"
 
-#: morphic/src/Migrate.php
-msgid "Author"
-msgstr "Autor"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:323
+msgid "an upgrade step is a list of operations"
+msgstr "krok aktualizace je seznam operací"
 
-#: morphic/src/Migrate.php
-msgid "Content"
-msgstr "Obsah"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:328
+#, php-format
+msgid "upgrade operations are %s"
+msgstr "operace aktualizace jsou %s"
 
-#: morphic/src/Migrate.php
-msgid "Excerpt"
-msgstr "Výňatek"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:338
+#, php-format
+msgid "%s is not an indexable field, relation or system field"
+msgstr "%s není indexovatelné pole, vztah ani systémové pole"
 
-#: morphic/src/Migrate.php
-msgid "Featured image"
-msgstr "Obrázek příspěvku"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:342
+#, php-format
+msgid "relation %s must have cardinality one to be used here"
+msgstr "vztah %s musí mít kardinalitu jedna, aby se zde mohl použít"
 
-#: morphic/src/Migrate.php
-msgid "Original post"
-msgstr "Původní příspěvek"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:346
+#, php-format
+msgid "%s is secret and cannot be indexed, sorted or grouped"
+msgstr "%s je tajné a nelze ho indexovat, řadit ani seskupovat"
 
-#: morphic/src/Migrate.php
-msgid "Published"
-msgstr "Publikováno"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:353
+msgid "fields nest at most 8 levels"
+msgstr "pole se mohou vnořovat nejvýše do 8 úrovní"
 
-#: morphic/src/Migrate.php
-msgid "Slug"
-msgstr "Slug"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:358
+msgid "field names are lowerCamel"
+msgstr "názvy polí jsou lowerCamel"
 
-#: morphic/src/Migrate.php
-msgid "Status"
-msgstr "Stav"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:362
+#, php-format
+msgid "%s is a system field"
+msgstr "%s je systémové pole"
 
-#: morphic/src/Migrate.php
-msgid "a model called %s already exists"
-msgstr "model nazvaný %s již existuje"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:366
+#, php-format
+msgid "field kind is one of %s"
+msgstr "typ pole je jeden z %s"
 
-#: morphic/src/Migrate.php
-msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
-msgstr "model musí začínat písmenem a používat jen a-z, 0-9 a _ (nejvíce 64)"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:370
+msgid "an enum lists its values"
+msgstr "výčet uvádí své hodnoty"
 
-#: morphic/src/Migrate.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:378
+msgid "choose what this field links to: posts, pages, users or terms"
+msgstr ""
+"vyberte, na co toto pole odkazuje: příspěvky, stránky, uživatele nebo termy"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:381
+msgid "a field that links to several items cannot be a filter"
+msgstr "pole, které odkazuje na více položek, nemůže být filtr"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:389
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:399
+#, php-format
+msgid "component %s does not exist"
+msgstr "komponenta %s neexistuje"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:394
+msgid "a dynamic zone lists its components"
+msgstr "dynamická zóna vypisuje své komponenty"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:406
+msgid "a list holds text, number, bool, time, enum, id, media or object"
+msgstr "seznam obsahuje text, číslo, bool, čas, enum, id, média nebo objekt"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:412
+msgid "an enum list lists its values"
+msgstr "výčtový seznam uvádí své hodnoty"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:416
+#, php-format
+msgid "an indexed list sets max of at most %d"
+msgstr "indexovaný seznam nastavuje max nejvýše %d"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:421
+#, php-format
+msgid "secret is one of %1$s%2$s"
+msgstr "secret je jedna z hodnot %1$s%2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:421
+msgid "; sealed fields need Morphic Pro"
+msgstr "; zašifrovaná pole vyžadují Morphic Pro"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:424
+msgid "only text fields can be secret"
+msgstr "tajné mohou být jen textová pole"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:427
+msgid "only top-level fields can be secret"
+msgstr "tajné mohou být jen pole nejvyšší úrovně"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:435
+msgid "only top-level, non-secret content fields can be translated"
+msgstr "překládat lze jen obsahová pole nejvyšší úrovně, která nejsou tajná"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:438
+msgid "pattern is not a valid regular expression"
+msgstr "vzor není platný regulární výraz"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:442
+msgid "normalise steps are trim, lower, upper, slug"
+msgstr "kroky normalizace jsou trim, lower, upper, slug"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:231
+#, php-format
 msgid "no free prefix for %s"
 msgstr "pro %s není volný prefix"
 
-#: morphic/src/Migrate.php
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:239
+msgid "Slug"
+msgstr "Slug"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:240
+msgid "Status"
+msgstr "Stav"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:241
+msgid "Published"
+msgstr "Publikováno"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:242
+msgid "Content"
+msgstr "Obsah"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:243
+msgid "Excerpt"
+msgstr "Výňatek"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:244
+msgid "Featured image"
+msgstr "Obrázek příspěvku"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:245
+msgid "Author"
+msgstr "Autor"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:246
+msgid "Original post"
+msgstr "Původní příspěvek"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:296
+#, php-format
 msgid "post type %s cannot be imported"
 msgstr "typ příspěvku %s nelze importovat"
 
-#: morphic/src/Morphic.php
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:299
+msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
+msgstr "model musí začínat písmenem a používat jen a-z, 0-9 a _ (nejvíce 64)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:303
+#, php-format
+msgid "a model called %s already exists"
+msgstr "model nazvaný %s již existuje"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:529
+#, php-format
+msgid "20 with %1$s = %2$s"
+msgstr "20 s %1$s = %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Morphic.php:84
+#, php-format
 msgid "no index of %s answers this query; add a filter for these fields"
 msgstr "žádný index %s neodpovídá tomuto dotazu; přidejte filtr pro tato pole"
 
-#: morphic/src/OpenApi.php
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:61
+#, php-format
 msgid "%s content API"
 msgstr "API obsahu pro %s"
 
-#: morphic/src/OpenApi.php
-msgid "Change some fields (send rev)"
-msgstr "Změnit některá pole (odeslat rev)"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:63
+msgid ""
+"Generated by Morphic from the content models of this site. Writes are "
+"compare-and-swap on rev; send the rev you read."
+msgstr ""
+"Vygenerováno pluginem Morphic z obsahových modelů tohoto webu. Zápisy "
+"probíhají metodou compare-and-swap podle rev; odešlete rev, který jste "
+"načetli."
 
-#: morphic/src/OpenApi.php
-msgid "Comma separated relation and media field names."
-msgstr "Oddělené čárkami názvy vztahových a mediálních polí."
-
-#: morphic/src/OpenApi.php
-msgid "Create"
-msgstr "Vytvořit"
-
-#: morphic/src/OpenApi.php
-msgid "Created"
-msgstr "Vytvořeno"
-
-#: morphic/src/OpenApi.php
-msgid "Equality; fill a prefix of the index fields in order."
-msgstr "Shoda; vyplňte začátek polí indexu v daném pořadí."
-
-#: morphic/src/OpenApi.php
-msgid "Filter by %s"
-msgstr "Filtrovat podle %s"
-
-#: morphic/src/OpenApi.php
-msgid "Full-text search"
-msgstr "Fulltextové hledání"
-
-#: morphic/src/OpenApi.php
-msgid "Generated by Morphic from the content models of this site. Writes are compare-and-swap on rev; send the rev you read."
-msgstr "Vygenerováno pluginem Morphic z obsahových modelů tohoto webu. Zápisy probíhají metodou compare-and-swap podle rev; odešlete rev, který jste načetli."
-
-#: morphic/src/OpenApi.php
-msgid "Get by %s"
-msgstr "Načíst podle %s"
-
-#: morphic/src/OpenApi.php
-msgid "Get one"
-msgstr "Načíst jednu položku"
-
-#: morphic/src/OpenApi.php
-msgid "Id, or the entry with ?expand=%s"
-msgstr "ID, nebo položka s ?expand=%s"
-
-#: morphic/src/OpenApi.php
-msgid "Idempotency key; a repeat returns the first result."
-msgstr "Klíč idempotence; opakovaný požadavek vrátí první výsledek."
-
-#: morphic/src/OpenApi.php
-msgid "Invalid input"
-msgstr "Neplatný vstup"
-
-#: morphic/src/OpenApi.php
-msgid "List %s"
-msgstr "Seznam %s"
-
-#: morphic/src/OpenApi.php
-msgid "Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
-msgstr "ID přílohy z knihovny médií. Pro url, velikosti a alternativní text přidejte ?expand=<field>."
-
-#: morphic/src/OpenApi.php
-msgid "Move to the bin"
-msgstr "Přesunout do koše"
-
-#: morphic/src/OpenApi.php
-msgid "Not allowed"
-msgstr "Nepovoleno"
-
-#: morphic/src/OpenApi.php
-msgid "Not found"
-msgstr "Nenalezeno"
-
-#: morphic/src/OpenApi.php
-msgid "OK"
-msgstr "OK"
-
-#: morphic/src/OpenApi.php
-msgid "Range on the first index field after the equality prefix."
-msgstr "Rozsah u prvního pole indexu za shodným začátkem."
-
-#: morphic/src/OpenApi.php
-msgid "Replace data (send rev)"
-msgstr "Nahradit data (odeslat rev)"
-
-#: morphic/src/OpenApi.php
-msgid "Required on update: the rev you read."
-msgstr "Při aktualizaci povinné: rev, který jste načetli."
-
-#: morphic/src/OpenApi.php
-msgid "Restore from the bin"
-msgstr "Obnovit z koše"
-
-#: morphic/src/OpenApi.php
-msgid "Secret: reads return <redacted>."
-msgstr "Tajné: čtení vrátí <redacted>."
-
-#: morphic/src/OpenApi.php
-msgid "Someone saved first; read again and retry"
-msgstr "Mezitím někdo uložil změnu; načtěte znovu a zkuste to znovu"
-
-#: morphic/src/OpenApi.php
-msgid "Temporarily unavailable or index building; retry"
-msgstr "Dočasně nedostupné nebo se buduje index; zkuste to znovu"
-
-#: morphic/src/OpenApi.php
-msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
-msgstr "Unixový čas v milisekundách (při zápisu lze použít řetězce ISO 8601)."
-
-#: morphic/src/OpenApi.php
-msgid "WordPress %s id"
-msgstr "ID %s ve WordPressu"
-
-#: morphic/src/OpenApi.php
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:69
 msgid "WordPress username and an application password."
 msgstr "Uživatelské jméno WordPressu a heslo aplikace."
 
-#: morphic/src/Registry.php
-msgid "%1$s %2$s.%3$s is %4$s"
-msgstr "%1$s %2$s.%3$s je %4$s"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:132
+msgid "Secret: reads return <redacted>."
+msgstr "Tajné: čtení vrátí <redacted>."
 
-#: morphic/src/Registry.php
-msgid "%1$s is referenced by %2$s"
-msgstr "Na %1$s odkazuje %2$s"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:148
+msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
+msgstr "Unixový čas v milisekundách (při zápisu lze použít řetězce ISO 8601)."
 
-#: morphic/src/Registry.php
-msgid "node %s"
-msgstr "uzel %s"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:157
+msgid ""
+"Media library attachment id. Add ?expand=<field> for url, sizes and alt "
+"text."
+msgstr ""
+"ID přílohy z knihovny médií. Pro url, velikosti a alternativní text přidejte"
+" ?expand=<field>."
 
-#: morphic/src/Registry.php
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:164
+#, php-format
+msgid "WordPress %s id"
+msgstr "ID %s ve WordPressu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:211
+#, php-format
+msgid "Id, or the entry with ?expand=%s"
+msgstr "ID, nebo položka s ?expand=%s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:238
+msgid "Required on update: the rev you read."
+msgstr "Při aktualizaci povinné: rev, který jste načetli."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:239
+msgid "Idempotency key; a repeat returns the first result."
+msgstr "Klíč idempotence; opakovaný požadavek vrátí první výsledek."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:244
+msgid "OK"
+msgstr "OK"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:249
+msgid "Comma separated relation and media field names."
+msgstr "Oddělené čárkami názvy vztahových a mediálních polí."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:255
+#, php-format
+msgid "List %s"
+msgstr "Seznam %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:259
+msgid "Create"
+msgstr "Vytvořit"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:260
+msgid "Created"
+msgstr "Vytvořeno"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:264
+msgid "Get one"
+msgstr "Načíst jednu položku"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:265
+msgid "Replace data (send rev)"
+msgstr "Nahradit data (odeslat rev)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:266
+msgid "Change some fields (send rev)"
+msgstr "Změnit některá pole (odeslat rev)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:267
+msgid "Move to the bin"
+msgstr "Přesunout do koše"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:269
+msgid "Restore from the bin"
+msgstr "Obnovit z koše"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:274
+msgid "Equality; fill a prefix of the index fields in order."
+msgstr "Shoda; vyplňte začátek polí indexu v daném pořadí."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:277
+msgid "Range on the first index field after the equality prefix."
+msgstr "Rozsah u prvního pole indexu za shodným začátkem."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:280
+#, php-format
+msgid "Filter by %s"
+msgstr "Filtrovat podle %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:285
+#, php-format
+msgid "Get by %s"
+msgstr "Načíst podle %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:290
+msgid "Full-text search"
+msgstr "Fulltextové hledání"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:302
+#: /Users/bogdan/projects/datacms/morphic/src/Theme.php:54
+msgid "Not allowed"
+msgstr "Nepovoleno"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:303
+msgid "Not found"
+msgstr "Nenalezeno"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:304
+msgid "Someone saved first; read again and retry"
+msgstr "Mezitím někdo uložil změnu; načtěte znovu a zkuste to znovu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:305
+msgid "Invalid input"
+msgstr "Neplatný vstup"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:306
+msgid "Temporarily unavailable or index building; retry"
+msgstr "Dočasně nedostupné nebo se buduje index; zkuste to znovu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:50
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:60
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:187
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:291
+#: /Users/bogdan/projects/datacms/morphic/src/Schema.php:125
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:609
 msgid "the database could not complete the request; see the server error log"
-msgstr "databáze nemohla požadavek dokončit; podrobnosti najdete v protokolu chyb serveru"
+msgstr ""
+"databáze nemohla požadavek dokončit; podrobnosti najdete v protokolu chyb "
+"serveru"
 
-#: morphic/src/Registry.php
-msgid "the kind of a type never changes"
-msgstr "druh typu se nikdy nemění"
-
-#: morphic/src/Registry.php
-msgid "the prefix of a type never changes"
-msgstr "předpona typu se nikdy nemění"
-
-#: morphic/src/Registry.php
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:120
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:237
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:156
+#, php-format
 msgid "type %s"
 msgstr "typ %s"
 
-#: morphic/src/Rest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:141
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:239
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:244
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:763
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:834
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:904
+#, php-format
+msgid "node %s"
+msgstr "uzel %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:163
+#, php-format
+msgid "%1$s %2$s.%3$s is %4$s"
+msgstr "%1$s %2$s.%3$s je %4$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:201
+msgid ""
+"the model changed since you opened it; reload and apply your changes again"
+msgstr ""
+"model se změnil od chvíle, kdy jste ho otevřeli; načtěte jej znovu a "
+"použijte své změny znovu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:204
+msgid "the kind of a type never changes"
+msgstr "druh typu se nikdy nemění"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:207
+msgid "the prefix of a type never changes"
+msgstr "předpona typu se nikdy nemění"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:250
+#, php-format
+msgid "%1$s is referenced by %2$s"
+msgstr "Na %1$s odkazuje %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:93
+msgid "the request could not be completed; see the server error log"
+msgstr ""
+"požadavek nelze dokončit; podrobnosti najdete v protokolu chyb serveru"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:118
 msgid "administrators only"
 msgstr "pouze pro správce"
 
-#: morphic/src/Rest.php
-msgid "history days is zero (keep forever) or more"
-msgstr "počet dní historie je nula (uchovat navždy) nebo více"
-
-#: morphic/src/Rest.php
-msgid "the request could not be completed; see the server error log"
-msgstr "požadavek nelze dokončit; podrobnosti najdete v protokolu chyb serveru"
-
-#: morphic/src/Rest.php
-msgid "too many attempts; try again in a few minutes"
-msgstr "příliš mnoho pokusů; zkuste to za několik minut"
-
-#: morphic/src/Rest.php
-msgid "value is too long"
-msgstr "hodnota je příliš dlouhá"
-
-#: morphic/src/Rest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:161
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:71
+#, php-format
 msgid "you may not read %s"
 msgstr "nemáte oprávnění číst %s"
 
-#: morphic/src/Singles.php
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:222
+msgid "must be field=value pairs"
+msgstr "musí být dvojice pole=hodnota"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:313
+msgid "value is too long"
+msgstr "hodnota je příliš dlouhá"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:318
+msgid "too many attempts; try again in a few minutes"
+msgstr "příliš mnoho pokusů; zkuste to za několik minut"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:393
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:397
+msgid "history days is zero (keep forever) or more"
+msgstr "počet dní historie je nula (uchovat navždy) nebo více"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:408
+msgid "choose a language from the list"
+msgstr "vyberte jazyk ze seznamu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:49
+#, php-format
 msgid "%s is not a settings page"
 msgstr "%s není stránka nastavení"
 
-#: morphic/src/Singles.php
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:84
+#, php-format
 msgid "you may not update %s"
 msgstr "nemáte oprávnění aktualizovat %s"
 
-#: morphic/src/Store.php
-msgid "%1$s and %2$s share a value of %3$s"
-msgstr "%1$s a %2$s sdílejí hodnotu %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no fulltext index on %2$s"
-msgstr "%1$s nemá fulltextový index na %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no index %2$s"
-msgstr "%1$s nemá index %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no relation %2$s"
-msgstr "%1$s nemá vztah %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no unique rule %2$s"
-msgstr "%1$s nemá pravidlo jedinečnosti %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s is at rev %2$s"
-msgstr "%1$s je na rev %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s is at rev %2$s, not %3$s"
-msgstr "%1$s je na rev %2$s, ne %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s links to %2$s, not %3$s"
-msgstr "%1$s odkazuje na %2$s, ne na %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s with that %2$s"
-msgstr "%1$s s tímto %2$s"
-
-#: morphic/src/Store.php
-msgid "%s does not exist"
-msgstr "%s neexistuje"
-
-#: morphic/src/Store.php
-msgid "%s has no fulltext index"
-msgstr "%s nemá fulltextový index"
-
-#: morphic/src/Store.php
-msgid "%s has no parent types"
-msgstr "%s nemá nadřazené typy"
-
-#: morphic/src/Store.php
-msgid "%s is a number"
-msgstr "%s je číslo"
-
-#: morphic/src/Store.php
-msgid "%s is a time"
-msgstr "%s je čas"
-
-#: morphic/src/Store.php
-msgid "%s is not a hashed secret"
-msgstr "%s není hašované tajemství"
-
-#: morphic/src/Store.php
-msgid "%s is not a node id of a known type"
-msgstr "%s není ID uzlu známého typu"
-
-#: morphic/src/Store.php
-msgid "%s links to one node"
-msgstr "%s odkazuje na jeden uzel"
-
-#: morphic/src/Store.php
-msgid "a %1$s cannot be under a %2$s"
-msgstr "%1$s nemůže být pod %2$s"
-
-#: morphic/src/Store.php
-msgid "a %s stays under its partition root; set partition self to move it"
-msgstr "%s zůstává pod kořenem své oblasti; pro přesun nastavte partition self"
-
-#: morphic/src/Store.php
-msgid "a delete sends the rev it read"
-msgstr "při smazání se odesílá rev, který byl načten"
-
-#: morphic/src/Store.php
-msgid "a node cannot be its own parent"
-msgstr "uzel nemůže být sám sobě nadřazený"
-
-#: morphic/src/Store.php
-msgid "a range needs the next field of the index after the equality prefix"
-msgstr "rozsah vyžaduje další pole indexu za shodným začátkem"
-
-#: morphic/src/Store.php
-msgid "an update sends the rev it read"
-msgstr "při aktualizaci se odesílá rev, který byl načten"
-
-#: morphic/src/Store.php
-msgid "another %1$s already has this %2$s"
-msgstr "jiný %1$s už má tento %2$s"
-
-#: morphic/src/Store.php
-msgid "cursor is not one this server issued"
-msgstr "kurzor nevydal tento server"
-
-#: morphic/src/Store.php
-msgid "delete a node before purging it"
-msgstr "před trvalým odstraněním smažte uzel"
-
-#: morphic/src/Store.php
-msgid "deleted node %s"
-msgstr "smazaný uzel %s"
-
-#: morphic/src/Store.php
-msgid "edge %s"
-msgstr "hrana %s"
-
-#: morphic/src/Store.php
-msgid "equality fields must be a prefix of %s"
-msgstr "pole shody musí být začátkem %s"
-
-#: morphic/src/Store.php
-msgid "getBy needs every field of %s"
-msgstr "getBy vyžaduje všechna pole %s"
-
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:163
+#, php-format
 msgid "limit is 1 to %d"
 msgstr "limit je 1 až %d"
 
-#: morphic/src/Store.php
-msgid "parent %s does not exist"
-msgstr "nadřazený %s neexistuje"
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:180
+msgid "cursor is not one this server issued"
+msgstr "kurzor nevydal tento server"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:330
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:226
+#, php-format
+msgid "%s is a number"
+msgstr "%s je číslo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:338
+#, php-format
+msgid "%s is a time"
+msgstr "%s je čas"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:356
+#, php-format
+msgid "%1$s has no index %2$s"
+msgstr "%1$s nemá index %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:371
+#, php-format
+msgid "equality fields must be a prefix of %s"
+msgstr "pole shody musí být začátkem %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:377
+msgid "a range needs the next field of the index after the equality prefix"
+msgstr "rozsah vyžaduje další pole indexu za shodným začátkem"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:400
 msgid "range operators are gt, gte, lt, lte"
 msgstr "operátory rozsahu jsou gt, gte, lt, lte"
 
-#: morphic/src/Store.php
-msgid "request key %s was used concurrently"
-msgstr "klíč požadavku %s byl použit souběžně"
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:447
+#, php-format
+msgid "%1$s has no unique rule %2$s"
+msgstr "%1$s nemá pravidlo jedinečnosti %2$s"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:454
+#, php-format
+msgid "getBy needs every field of %s"
+msgstr "getBy vyžaduje všechna pole %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:463
+#, php-format
+msgid "%1$s with that %2$s"
+msgstr "%1$s s tímto %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:531
+#, php-format
+msgid "%1$s has no fulltext index on %2$s"
+msgstr "%1$s nemá fulltextový index na %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:531
+#, php-format
+msgid "%s has no fulltext index"
+msgstr "%s nemá fulltextový index"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:575
 msgid "request keys are 1 to 128 characters"
 msgstr "klíče požadavku mají 1 až 128 znaků"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:599
+#, php-format
+msgid "request key %s was used concurrently"
+msgstr "klíč požadavku %s byl použit souběžně"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:633
+#, php-format
+msgid "%s has no parent types"
+msgstr "%s nemá nadřazené typy"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:638
+#, php-format
+msgid "parent %s does not exist"
+msgstr "nadřazený %s neexistuje"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:642
+#, php-format
+msgid "a %1$s cannot be under a %2$s"
+msgstr "%1$s nemůže být pod %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:683
+msgid "an update sends the rev it read"
+msgstr "při aktualizaci se odesílá rev, který byl načten"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:687
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:770
+#, php-format
+msgid "%1$s is at rev %2$s, not %3$s"
+msgstr "%1$s je na rev %2$s, ne %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:703
+#, php-format
+msgid "a %s stays under its partition root; set partition self to move it"
+msgstr ""
+"%s zůstává pod kořenem své oblasti; pro přesun nastavte partition self"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:706
+msgid "a node cannot be its own parent"
+msgstr "uzel nemůže být sám sobě nadřazený"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:766
+msgid "a delete sends the rev it read"
+msgstr "při smazání se odesílá rev, který byl načten"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:798
+#, php-format
+msgid "deleted node %s"
+msgstr "smazaný uzel %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:802
+#, php-format
+msgid "%1$s is at rev %2$s"
+msgstr "%1$s je na rev %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:809
+#, php-format
 msgid "restore the parent %s first"
 msgstr "nejprve obnovte nadřazený %s"
 
-#: morphic/src/Theme.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:837
+msgid "delete a node before purging it"
+msgstr "před trvalým odstraněním smažte uzel"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:918
+#, php-format
+msgid "edge %s"
+msgstr "hrana %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:929
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:990
+#, php-format
+msgid "%1$s has no relation %2$s"
+msgstr "%1$s nemá vztah %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:934
+#, php-format
+msgid "%s is not a node id of a known type"
+msgstr "%s není ID uzlu známého typu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:938
+#, php-format
+msgid "%1$s links to %2$s, not %3$s"
+msgstr "%1$s odkazuje na %2$s, ne na %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:944
+#, php-format
+msgid "%s does not exist"
+msgstr "%s neexistuje"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:995
+#, php-format
+msgid "%s links to one node"
+msgstr "%s odkazuje na jeden uzel"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1046
+#, php-format
+msgid "another %1$s already has this %2$s"
+msgstr "jiný %1$s už má tento %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1240
+#, php-format
+msgid "%s is not a hashed secret"
+msgstr "%s není hašované tajemství"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1308
+#, php-format
+msgid "%1$s and %2$s share a value of %3$s"
+msgstr "%1$s a %2$s sdílejí hodnotu %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Theme.php:441
 msgid "Morphic field"
 msgstr "pole Morphic"
 
-#: morphic/src/Transfer.php
+#: /Users/bogdan/projects/datacms/morphic/src/Transfer.php:69
+msgid "this is not a Morphic export file"
+msgstr "toto není exportní soubor Morphic"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Transfer.php:83
+#, php-format
 msgid "import at most %d entries at once"
 msgstr "najednou lze importovat nejvýše %d položek"
 
-#: morphic/src/Validator.php
-msgid "%1$s does not match %2$s"
-msgstr "%1$s neodpovídá %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s has fewer than %2$s items"
-msgstr "%1$s má méně než %2$s položek"
-
-#: morphic/src/Validator.php
-msgid "%1$s has more than %2$s items"
-msgstr "%1$s má více než %2$s položek"
-
-#: morphic/src/Validator.php
-msgid "%1$s is above %2$s"
-msgstr "%1$s je nad %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is below %2$s"
-msgstr "%1$s je pod %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is larger than %2$s bytes"
-msgstr "%1$s je větší než %2$s bajtů"
-
-#: morphic/src/Validator.php
-msgid "%1$s is longer than %2$s"
-msgstr "%1$s je delší než %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is one of %2$s"
-msgstr "%1$s je jedna z hodnot: %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is shorter than %2$s"
-msgstr "%1$s je kratší než %2$s"
-
-#: morphic/src/Validator.php
-msgid "%s holds WordPress ids"
-msgstr "%s obsahuje ID ze WordPressu"
-
-#: morphic/src/Validator.php
-msgid "%s is a color like #5b5bf6"
-msgstr "%s je barva jako #5b5bf6"
-
-#: morphic/src/Validator.php
-msgid "%s is a list"
-msgstr "%s je seznam"
-
-#: morphic/src/Validator.php
-msgid "%s is a list of components"
-msgstr "%s je seznam komponent"
-
-#: morphic/src/Validator.php
-msgid "%s is a media library attachment id"
-msgstr "%s je ID přílohy z knihovny médií"
-
-#: morphic/src/Validator.php
-msgid "%s is a node id"
-msgstr "%s je ID uzlu"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:64
+#, php-format
 msgid "%s is a sealed field; sealing needs Morphic Pro"
 msgstr "%s je zašifrované pole; zašifrování vyžaduje Morphic Pro"
 
-#: morphic/src/Validator.php
-msgid "%s is a time in Unix milliseconds"
-msgstr "%s je čas v milisekundách Unixu"
-
-#: morphic/src/Validator.php
-msgid "%s is a time in Unix milliseconds or ISO 8601"
-msgstr "%s je čas v milisekundách Unixu nebo ve formátu ISO 8601"
-
-#: morphic/src/Validator.php
-msgid "%s is a web address starting with http:// or https://"
-msgstr "%s je webová adresa začínající na http:// nebo https://"
-
-#: morphic/src/Validator.php
-msgid "%s is a whole number"
-msgstr "%s je celé číslo"
-
-#: morphic/src/Validator.php
-msgid "%s is an object"
-msgstr "%s je objekt"
-
-#: morphic/src/Validator.php
-msgid "%s is not a media library attachment"
-msgstr "%s není příloha z knihovny médií"
-
-#: morphic/src/Validator.php
-msgid "%s is not one of the site languages"
-msgstr "%s není jedním z jazyků webu"
-
-#: morphic/src/Validator.php
-msgid "%s is not translatable"
-msgstr "%s nelze přeložit"
-
-#: morphic/src/Validator.php
-msgid "%s is text"
-msgstr "%s je text"
-
-#: morphic/src/Validator.php
-msgid "%s is true or false"
-msgstr "%s je true nebo false"
-
-#: morphic/src/Validator.php
-msgid "%s links to more than 500 items"
-msgstr "%s odkazuje na více než 500 položek"
-
-#: morphic/src/Validator.php
-msgid "%s links to something that does not exist"
-msgstr "%s odkazuje na něco, co neexistuje"
-
-#: morphic/src/Validator.php
-msgid "%s nests too deep"
-msgstr "%s je vnořeno příliš hluboko"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:99
+#, php-format
 msgid "data is %1$d bytes; the limit is %2$d"
 msgstr "data mají %1$d bajtů; limit je %2$d"
 
-#: morphic/src/Validator.php
-msgid "each item names one of %s in __component"
-msgstr "každá položka určuje jednu z hodnot %s v __component"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:107
 msgid "translations are an object keyed by language code"
 msgstr "překlady jsou objekt klíčovaný kódem jazyka"
 
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:115
+#, php-format
+msgid "%s is the default language. Enter its values in the main fields."
+msgstr "%s je výchozí jazyk. Zadejte jeho hodnoty do hlavních polí."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:119
+#, php-format
 msgid "translations of %s are an object"
 msgstr "překlady %s jsou objekt"
 
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:125
+#, php-format
+msgid "%s is not translatable"
+msgstr "%s nelze přeložit"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:188
+#, php-format
+msgid "%s is text"
+msgstr "%s je text"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:197
+#, php-format
+msgid "%1$s is shorter than %2$s"
+msgstr "%1$s je kratší než %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:201
+#, php-format
+msgid "%1$s is longer than %2$s"
+msgstr "%1$s je delší než %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:205
+#, php-format
+msgid "%1$s does not match %2$s"
+msgstr "%1$s neodpovídá %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:210
+#, php-format
+msgid "%s is a web address starting with http:// or https://"
+msgstr "%s je webová adresa začínající na http:// nebo https://"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:216
+#, php-format
+msgid "%s is a color like #5b5bf6"
+msgstr "%s je barva jako #5b5bf6"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:230
+#, php-format
+msgid "%s is a whole number"
+msgstr "%s je celé číslo"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:234
+#, php-format
+msgid "%1$s is below %2$s"
+msgstr "%1$s je pod %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:238
+#, php-format
+msgid "%1$s is above %2$s"
+msgstr "%1$s je nad %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:244
+#, php-format
+msgid "%s is true or false"
+msgstr "%s je true nebo false"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:252
+#, php-format
+msgid "%s is a time in Unix milliseconds or ISO 8601"
+msgstr "%s je čas v milisekundách Unixu nebo ve formátu ISO 8601"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:259
+#, php-format
+msgid "%s is a time in Unix milliseconds"
+msgstr "%s je čas v milisekundách Unixu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:269
+#, php-format
+msgid "%s links to more than 500 items"
+msgstr "%s odkazuje na více než 500 položek"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:277
+#, php-format
+msgid "%s holds WordPress ids"
+msgstr "%s obsahuje ID ze WordPressu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:281
+#, php-format
+msgid "%s links to something that does not exist"
+msgstr "%s odkazuje na něco, co neexistuje"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:289
+#, php-format
+msgid "%1$s is one of %2$s"
+msgstr "%1$s je jedna z hodnot: %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:295
+#, php-format
+msgid "%s is a node id"
+msgstr "%s je ID uzlu"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:301
+#, php-format
+msgid "%s is a media library attachment id"
+msgstr "%s je ID přílohy z knihovny médií"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:305
+#, php-format
+msgid "%s is not a media library attachment"
+msgstr "%s není příloha z knihovny médií"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:312
+#, php-format
+msgid "%1$s is larger than %2$s bytes"
+msgstr "%1$s je větší než %2$s bajtů"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:323
+#, php-format
+msgid "%s is a list of components"
+msgstr "%s je seznam komponent"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:331
+#, php-format
+msgid "each item names one of %s in __component"
+msgstr "každá položka určuje jednu z hodnot %s v __component"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:341
+#, php-format
+msgid "%s is a list"
+msgstr "%s je seznam"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:352
+#, php-format
 msgid "unknown kind %s"
 msgstr "neznámý druh %s"
 
-#: morphic/src/Webhooks.php
-msgid "%1$s answered %2$s for op %3$s"
-msgstr "%1$s odpověděl %2$s na operaci %3$s"
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:370
+#, php-format
+msgid "%1$s has fewer than %2$s items"
+msgstr "%1$s má méně než %2$s položek"
 
-#: morphic/src/Webhooks.php
-msgid "HTTP %d"
-msgstr "HTTP %d"
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:374
+#, php-format
+msgid "%1$s has more than %2$s items"
+msgstr "%1$s má více než %2$s položek"
 
-#: morphic/src/Webhooks.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:382
+#, php-format
+msgid "%s is an object"
+msgstr "%s je objekt"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:386
+#, php-format
+msgid "%s nests too deep"
+msgstr "%s je vnořeno příliš hluboko"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:32
 msgid "webhook urls are public http or https urls"
 msgstr "adresy webhooků musí být veřejné adresy http nebo https"
 
-#: plugin header
-msgid "Morphic – Adaptive Content Engine"
-msgstr "Morphic – adaptivní engine pro obsah"
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:110
+#, php-format
+msgid "%1$s answered %2$s for op %3$s"
+msgstr "%1$s odpověděl %2$s na operaci %3$s"
 
-#: plugin header
-msgid "Custom fields, custom post types and relations in a visual builder. A fast ACF alternative with a REST API for headless sites."
-msgstr "Vlastní pole, vlastní typy příspěvků a vztahy ve vizuálním editoru. Rychlá alternativa k ACF s REST API pro headless weby."
-
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:110
+#, php-format
+msgid "HTTP %d"
+msgstr "HTTP %d"
 
 msgid "Interface language"
 msgstr "Jazyk rozhraní"
@@ -853,14 +1052,8 @@ msgstr "Jazyk"
 msgid "Site default"
 msgstr "Výchozí pro web"
 
-msgid "English (United States)"
-msgstr "Angličtina (USA)"
-
 msgid "Changes the language of the Morphic admin screens for your user only."
 msgstr "Změní jazyk administrace Morphic jen pro váš účet."
 
 msgid "Save"
 msgstr "Uložit"
-
-msgid "choose a language from the list"
-msgstr "vyberte jazyk ze seznamu"

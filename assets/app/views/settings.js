@@ -74,7 +74,7 @@ async function keys(ctx) {
       field(__('Models'), h('div', { class: 'mx-row wrap' }, models('node').map((m) => h('label', { class: 'mx-check mx-badge', style: { height: '26px', padding: '0 8px' } },
         h('input', { type: 'checkbox', onchange: (e) => { const i = chosen.indexOf(m.type); if (e.target.checked && i < 0) chosen.push(m.type); if (!e.target.checked && i >= 0) chosen.splice(i, 1); } }), label(m)))), { hint: __('None ticked means every model.') }),
       h('div', { class: 'mx-row', style: { justifyContent: 'space-between' } }, h('div', {}, h('div', { style: { fontWeight: 550 } }, __('Can also create, edit and delete')), h('div', { class: 'mx-hint' }, __('Otherwise the key can only read.'))),
-        switchControl(false, (v) => { write = v; }))),
+        switchControl(false, (v) => { write = v; }, __('Can also create, edit and delete')))),
       actions: (hd) => [button(__('Cancel'), { onClick: () => hd.close() }), button(__('Create key'), { primary: true, onClick: async () => {
         try {
           const made = await api('POST', 'keys', { name: name.value, write, models: chosen });
@@ -108,7 +108,7 @@ async function webhooks(ctx) {
   const kinds = [['put', __('Created or edited')], ['delete', __('Moved to bin')], ['restore', __('Restored')], ['purge', __('Erased')], ['edge_put', __('Linked')], ['edge_delete', __('Unlinked')]];
   const draw = () => fill(list, ...(items.length ? items.map((hook, i) => h('div', { class: 'mx-card' }, h('div', { class: 'mx-card-body mx-stack' },
     h('div', { class: 'mx-row' }, h('div', { style: { flex: 1 } }, field(__('Address'), input(hook.url, { type: 'url', placeholder: 'https://example.com/hooks/morphic', oninput: (e) => { hook.url = e.target.value; } }))),
-      h('div', { style: { paddingTop: '22px' } }, switchControl(hook.enabled !== false, (v) => { hook.enabled = v; })),
+      h('div', { style: { paddingTop: '22px' } }, switchControl(hook.enabled !== false, (v) => { hook.enabled = v; }, __('Enabled'))),
       h('div', { style: { paddingTop: '22px' } }, button('', { ghost: true, icon: 'trash', title: __('Remove'), onClick: () => { items.splice(i, 1); draw(); } }))),
     h('div', { class: 'mx-grid cols-2' },
       field(__('Signing secret'), h('div', { class: 'mx-row' }, input(hook.secret, { code: true, placeholder: __('optional'), oninput: (e) => { hook.secret = e.target.value; } }),

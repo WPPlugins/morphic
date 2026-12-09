@@ -70,7 +70,7 @@ function drawSidebar() {
       h('span', { class: 'mx-plan' + (proOn ? ' is-pro' : '') }, proOn ? __('Pro') : __('Lite'))),
     h('div', { class: 'mx-side-search', role: 'button', tabindex: 0, onclick: palette, onkeydown: (e) => { if (e.key === 'Enter') palette(); } }, icon('search', 15), __('Search or jump to…'), h('kbd', {}, shortcut('K'))),
     h('nav', { class: 'mx-nav' },
-      navItem({ href: '#/', iconName: 'home', text: 'Home', active: top === '' }),
+      navItem({ href: '#/', iconName: 'home', text: __('Home'), active: top === '' }),
       section(__('Content'), (collections.length ? collections.map((m) => navItem({ href: '#/c/' + m.type, emoji: emojiOf(m), text: label(m), count: state.counts[m.type], active: top === 'c' && parts[1] === m.type }))
         : [h('div', { class: 'mx-hint', style: { padding: '2px 8px' } }, __('No models yet'))]).concat(
         ext.contentNav.map((n) => navItem({ href: n.href, emoji: n.emoji, iconName: n.icon, text: n.label, active: location.hash.split('?')[0] === n.href }))), newModel),

@@ -209,13 +209,13 @@ final class Attach
         $out = [];
         foreach ($fields as $name => $field) {
             if (array_key_exists($name, $data) && empty($field['secret'])) {
-                $out[$name] = self::sanitize($field, $data[$name]);
+                $out[$name] = self::sanitize($field, $data[$name], $name);
             }
         }
         return $out;
     }
 
-    private static function sanitize(array $field, $value)
+    private static function sanitize(array $field, $value, string $name)
     {
         if ($value === null) {
             return null;
@@ -223,7 +223,7 @@ final class Attach
         $kind = (string) ($field['kind'] ?? '');
         if ($kind === 'list') {
             $element = ['kind' => $field['of'] ?? ''] + array_intersect_key($field, array_flip(['fields', 'format']));
-            return is_array($value) ? array_map(static fn ($item) => self::sanitize($element, $item), array_values($value)) : $value;
+            return is_array($value) ? array_map(static fn ($item) => self::sanitize($element, $item, $name), array_values($value)) : $value;
         }
         if ($kind === 'object') {
             return is_array($value) ? self::clean(is_array($field['fields'] ?? null) ? $field['fields'] : [], $value) : $value;
@@ -256,7 +256,12 @@ final class Attach
             return esc_url_raw($value);
         }
         if ($kind === 'text' && $format === 'email') {
-            return sanitize_email($value);
+            $email = sanitize_email($value);
+            if ($email === '' && $value !== '') {
+                /* translators: %s: field name */
+                throw Failure::invalid($name, 'email', sprintf(__('%s needs a valid email address, for example name@example.com', 'morphic'), $name));
+            }
+            return $email;
         }
         return sanitize_textarea_field($value);
     }

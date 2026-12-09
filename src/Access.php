@@ -31,6 +31,10 @@ final class Access
 
     public static function can(Manifest $manifest, string $action): bool
     {
+        $key = Keys::current();
+        if ($key !== null && !Keys::allows($manifest, $action) && (in_array($action, ['create', 'update', 'delete'], true) || self::admin())) {
+            return false;
+        }
         if (self::admin()) {
             return true;
         }

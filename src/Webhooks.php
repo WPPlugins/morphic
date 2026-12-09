@@ -76,6 +76,10 @@ final class Webhooks
     {
         $hooks = array_values(array_filter(self::all(), fn ($h) => $h['enabled']));
         if (!$hooks) {
+            $cursor = $store->meta(self::CURSOR);
+            if (($cursor['error'] ?? null) !== null) {
+                $store->setMeta(self::CURSOR, ['seq' => (int) $cursor['seq'], 'error' => null]);
+            }
             return;
         }
         $cursor = $store->meta(self::CURSOR) ?? ['seq' => self::head($store), 'error' => null];

@@ -99,7 +99,7 @@ export default async function apiView({ type }, ctx) {
         fastBase ? urlRow(__('Fast endpoint'), fastBase + '/items/' + t, __('Public models only. Skips the WordPress bootstrap.')) : null,
         urlRow(__('OpenAPI'), state.urls.openapi, __('A machine-readable description for client generators.')))),
       h('div', {}, h('div', { class: 'mx-section-title', style: { marginBottom: '6px' } }, __('1. Decide who can read')),
-        prose(sprintf(__('Public content needs no login: give <strong>%1$s</strong> to <strong>%2$s</strong> in a model\'s Access tab. Everything else uses an application password.'), __('Read'), __('Everyone')), { class: 'mx-muted', style: { marginBottom: '10px' } }),
+        prose(sprintf(__('Public content needs no login: give <strong>%1$s</strong> to <strong>%2$s</strong> in a model\'s Access tab. Everything else uses an application password.'), __('See entries'), __('Everyone')), { class: 'mx-muted', style: { marginBottom: '10px' } }),
         h('div', { class: 'mx-row' }, ctx.button(__('Create an application password'), { icon: 'key', onClick: () => { window.open(state.user.profile, '_blank'); } }), example ? ctx.button(sprintf(__('Access for %s'), label(example)), { ghost: true, onClick: () => navigate('#/models/' + example.type + '?tab=access') }) : null)),
       h('div', {}, h('div', { class: 'mx-section-title', style: { marginBottom: '10px' } }, __('2. Fetch content')),
         codeBlock([

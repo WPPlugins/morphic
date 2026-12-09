@@ -7,7 +7,7 @@ export const KINDS = [
   { id: 'bool', name: __('Boolean'), icon: 'toggle', color: '#10b981', text: __('Yes or no: featured, published, in stock.'), def: { kind: 'bool', default: false } },
   { id: 'time', name: __('Date & time'), icon: 'calendar', color: '#f59e0b', text: __('Publish dates, events, deadlines.'), def: { kind: 'time' } },
   { id: 'enum', name: __('Options'), icon: 'enum', color: '#ec4899', text: __('One value from a fixed list: status, size, category.'), def: { kind: 'enum', values: ['draft', 'published'] } },
-  { id: 'email', name: __('Email'), icon: 'mail', color: '#6366f1', text: __('Email address, stored lower-case and checked.'), def: { kind: 'text', max: 254, normalise: ['trim', 'lower'], pattern: '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$', format: 'email' } },
+  { id: 'email', name: __('Email'), icon: 'mail', color: '#6366f1', text: __('Email address, stored in lower case.'), def: { kind: 'text', max: 254, normalise: ['trim', 'lower'], pattern: '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$', format: 'email' } },
   { id: 'slug', name: __('Slug'), icon: 'slug', color: '#14b8a6', text: __('URL-friendly identifier, unique per model.'), def: { kind: 'text', max: 200, normalise: ['slug'], format: 'slug' }, unique: true },
   { id: 'url', name: __('Web address'), icon: 'link', color: '#0284c7', text: __('A link to a page or file, checked to be a valid address.'), def: { kind: 'text', max: 2048, format: 'url' } },
   { id: 'color', name: __('Color'), icon: 'sun', color: '#e11d48', text: __('A color picked from a palette, like #5b5bf6.'), def: { kind: 'text', max: 7, format: 'color' } },
@@ -101,7 +101,7 @@ export function editor(def, value, name, opts = {}) {
     }
     case 'bool': {
       let on = value === undefined || value === null ? !!def.default : !!value;
-      const el = switchControl(on, (v) => { on = v; });
+      const el = switchControl(on, (v) => { on = v; }, def.label || name);
       return { el, get: () => on };
     }
     case 'time': {

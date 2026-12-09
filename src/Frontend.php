@@ -263,7 +263,7 @@ final class Frontend
                             /* translators: 1: model name, 2: comma-separated list of field names */
                             __('No filter of %1$s matches this list. Turn on "Filter by this field" for: %2$s', 'morphic'),
                             $model,
-                            implode(', ', array_keys($where))
+                            implode(', ', $where === [] ? [$order] : array_keys($where))
                         )) . '</p>'
                         : '';
                 }

@@ -156,13 +156,13 @@ final class Manifest
         return (array) apply_filters('morphic/secret_kinds', ['hash']);
     }
 
-    public function check(Registry $registry): void
+    public function check(Registry $registry, ?Manifest $previous = null): void
     {
         $type = $this->type;
         if (!preg_match('/^[a-z][a-z0-9_]{0,63}$/', $type)) {
             throw Failure::invalid('type', 'name', __('type names are lowercase snake, up to 64 characters', 'morphic'));
         }
-        if (!in_array($this->kind, self::kinds(), true)) {
+        if (!in_array($this->kind, self::kinds(), true) && ($previous === null || $previous->kind !== $this->kind)) {
             /* translators: %s: list of allowed kinds */
             throw Failure::invalid('kind', 'enum', sprintf(__('kind is one of %s', 'morphic'), implode(', ', self::kinds())));
         }

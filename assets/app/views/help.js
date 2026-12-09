@@ -1,4 +1,4 @@
-import { fill, h, icon, codeBlock, navigate, badge, __, _n, sprintf } from '../core.js';
+import { cfg, fill, h, icon, codeBlock, navigate, badge, __, _n, sprintf } from '../core.js';
 import { GUIDES, CATEGORIES, guide } from '../guides.js';
 
 function inline(text) {
@@ -37,6 +37,14 @@ const POPULAR = ['first-model', 'website', 'api-basics', 'import-wordpress', 'fi
 function readTime(g) {
   const words = JSON.stringify(g.body()).split(/\s+/).length;
   return sprintf(__('%d min read'), Math.max(1, Math.round(words / 200)));
+}
+
+const HELP_LANGUAGES = ['bg', 'cs', 'da', 'de', 'el', 'es', 'et', 'fi', 'fr', 'ga', 'hr', 'hu', 'it', 'lt', 'lv', 'mt', 'nl', 'pl', 'pt', 'ro', 'sk', 'sl', 'sv'];
+
+function fullGuideLink(g) {
+  const code = String(cfg.locale || cfg.siteLocale || '').split(/[_-]/)[0].toLowerCase();
+  const prefix = HELP_LANGUAGES.includes(code) ? '/' + code : '';
+  return h('a', { class: 'mx-btn is-ghost', href: 'https://morphicwp.com' + prefix + '/help/' + g.doc + '/', target: '_blank', rel: 'noopener', 'aria-label': sprintf(__('Read the full guide: %s'), g.title) }, __('Read the full guide'), icon('arrowRight', 14));
 }
 
 function guideRow(g) {
@@ -113,6 +121,7 @@ function article(id, ctx) {
       h('h1', { class: 'mx-help-title' }, g.title),
       h('p', { class: 'mx-help-lede' }, g.summary),
       body,
+      fullGuideLink(g),
       h('div', { class: 'mx-help-pns' }, pn(prev, __('Previous'), 'prev'), pn(next, __('Next'), 'next'))),
     h('aside', { class: 'mx-help-side' },
       headings.length > 1 ? h('div', { class: 'mx-help-side-block' }, h('div', { class: 'mx-help-side-title' }, __('In this guide')),

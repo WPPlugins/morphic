@@ -1,847 +1,1063 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: morphic\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 06:56+0100\n"
 "Language: hu_HU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: morphic/morphic.php
+#: /Users/bogdan/projects/datacms/morphic/morphic.php:22
+#, php-format
+msgid ""
+"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused."
+" Ask your host to switch to PHP 8.0 or newer."
+msgstr ""
+"A Morphichoz PHP 8.0 vagy újabb verzió szükséges. Ez a webhely PHP %s "
+"verziót futtat, ezért a Morphic szünetel. Kérje meg tárhelyszolgáltatóját, "
+"hogy váltson PHP 8.0 vagy újabb verzióra."
+
+#: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
 msgstr "Percenként (Morphic)"
 
-#: morphic/morphic.php
-msgid "Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. Ask your host to switch to PHP 8.0 or newer."
-msgstr "A Morphichoz PHP 8.0 vagy újabb verzió szükséges. Ez a webhely PHP %s verziót futtat, ezért a Morphic szünetel. Kérje meg tárhelyszolgáltatóját, hogy váltson PHP 8.0 vagy újabb verzióra."
-
-#: morphic/src/Access.php
+#: /Users/bogdan/projects/datacms/morphic/src/Access.php:72
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:36
+#, php-format
 msgid "you may not %1$s %2$s"
 msgstr "Ön nem %1$s %2$s műveletet végezhet"
 
-#: morphic/src/Admin.php
-msgid "Help"
-msgstr "Súgó"
-
-#: morphic/src/Admin.php
+#: /Users/bogdan/projects/datacms/morphic/src/Admin.php:35
 msgid "Open"
 msgstr "Megnyitás"
 
-#: morphic/src/Api.php
-msgid "search needs q"
-msgstr "a keresés q paramétert igényel"
+#: /Users/bogdan/projects/datacms/morphic/src/Admin.php:36
+msgid "Help"
+msgstr "Súgó"
 
-#: morphic/src/Api.php
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:31
+#, php-format
+msgid "%1$s is a %2$s model; it needs Morphic Pro"
+msgstr "%1$s egy %2$s modell; ehhez Morphic Pro szükséges"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:193
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:225
+#, php-format
 msgid "you may not see deleted %s"
 msgstr "Ön nem láthatja a törölt %s elemeket"
 
-#: morphic/src/Attach.php
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:312
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:228
+msgid "must be a single value"
+msgstr "egyetlen értéknek kell lennie"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Api.php:320
+msgid "search needs q"
+msgstr "a keresés q paramétert igényel"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:173
+#, php-format
 msgid "Morphic fields were not saved: %s"
 msgstr "A Morphic mezői nem lettek mentve: %s"
 
-#: morphic/src/Attach.php
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:262
+#, php-format
+msgid "%s needs a valid email address, for example name@example.com"
+msgstr "A(z) %s érvényes e-mail-címet igényel, például name@example.com."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Attach.php:338
 msgid "you may not see the fields attached to this item"
 msgstr "Ön nem láthatja az elemhez csatolt mezőket"
 
-#: morphic/src/Failure.php
+#: /Users/bogdan/projects/datacms/morphic/src/Failure.php:41
+#, php-format
 msgid "%s not found"
 msgstr "%s nem található"
 
-#: morphic/src/Frontend.php
-msgid "No"
-msgstr "Nem"
-
-#: morphic/src/Frontend.php
-msgid "No filter of %1$s matches this list. Turn on \"Filter by this field\" for: %2$s"
-msgstr "A(z) %1$s egyik szűrője sem felel meg ehhez a listához. Kapcsolja be a „Szűrés ezen mező alapján” lehetőséget a következőknél: %2$s"
-
-#: morphic/src/Frontend.php
-msgid "Nothing here yet."
-msgstr "Még nincs semmi."
-
-#: morphic/src/Frontend.php
-msgid "Title"
-msgstr "Cím"
-
-#: morphic/src/Frontend.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:54
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:58
 msgid "Untitled"
 msgstr "Névtelen"
 
-#: morphic/src/Frontend.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:104
 msgid "Yes"
 msgstr "Igen"
 
-#: morphic/src/Keys.php
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:104
+msgid "No"
+msgstr "Nem"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:228
+msgid "Nothing here yet."
+msgstr "Még nincs semmi."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:264
+#, php-format
+msgid ""
+"No filter of %1$s matches this list. Turn on \"Filter by this field\" for: "
+"%2$s"
+msgstr ""
+"A(z) %1$s egyik szűrője sem felel meg ehhez a listához. Kapcsolja be a "
+"„Szűrés ezen mező alapján” lehetőséget a következőknél: %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:433
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:238
+msgid "Title"
+msgstr "Cím"
+
+#: /Users/bogdan/projects/datacms/morphic/src/I18n.php:74
+msgid "English (United States)"
+msgstr "angol (Egyesült Államok)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Keys.php:34
 msgid "API key"
 msgstr "API-kulcs"
 
-#: morphic/src/Keys.php
+#: /Users/bogdan/projects/datacms/morphic/src/Keys.php:54
+#, php-format
 msgid "key %s"
 msgstr "%s kulcs"
 
-#: morphic/src/Languages.php
-msgid "at most 100 languages"
-msgstr "legfeljebb 100 nyelv"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
+msgid "Morphic: the stored languages are invalid, so the site locale is used."
+msgstr ""
+"Morphic: a tárolt nyelvek érvénytelenek, ezért a rendszer a webhely nyelvét "
+"használja."
 
-#: morphic/src/Languages.php
-msgid "keep at least one language"
-msgstr "legalább egy nyelvet meg kell tartani"
-
-#: morphic/src/Languages.php
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
 msgstr "a nyelvkódok például en, fr vagy pt-br formátumúak"
 
-#: morphic/src/Manifest.php
-msgid "%1$s is not a field of %2$s"
-msgstr "%1$s nem mező a(z) %2$s modellben"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:54
+msgid "keep at least one language"
+msgstr "legalább egy nyelvet meg kell tartani"
 
-#: morphic/src/Manifest.php
-msgid "%s is a system field"
-msgstr "A(z) %s rendszermező"
+#: /Users/bogdan/projects/datacms/morphic/src/Languages.php:57
+msgid "at most 100 languages"
+msgstr "legfeljebb 100 nyelv"
 
-#: morphic/src/Manifest.php
-msgid "%s is not an indexable field, relation or system field"
-msgstr "A(z) %s nem indexelhető mező, kapcsolat vagy rendszermező"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:163
+msgid "type names are lowercase snake, up to 64 characters"
+msgstr ""
+"a típusnevek kisbetűs snake_case formátumúak, legfeljebb 64 karakterből "
+"állhatnak"
 
-#: morphic/src/Manifest.php
-msgid "%s is secret and cannot be indexed, sorted or grouped"
-msgstr "A(z) %s titkos, ezért nem indexelhető, nem rendezhető és nem csoportosítható"
-
-#: morphic/src/Manifest.php
-msgid "; sealed fields need Morphic Pro"
-msgstr "; a lezárt mezőkhöz Morphic Pro szükséges"
-
-#: morphic/src/Manifest.php
-msgid "a composite index has 2 to 4 fields"
-msgstr "az összetett indexhez 2–4 mező tartozik"
-
-#: morphic/src/Manifest.php
-msgid "a dynamic zone lists its components"
-msgstr "a dinamikus zóna felsorolja a komponenseit"
-
-#: morphic/src/Manifest.php
-msgid "a field that links to several items cannot be a filter"
-msgstr "több elemre hivatkozó mező nem lehet szűrő"
-
-#: morphic/src/Manifest.php
-msgid "a list holds text, number, bool, time, enum, id, media or object"
-msgstr "a lista szöveget, számot, logikai, idő, enum, azonosító, média vagy objektum típust tartalmazhat"
-
-#: morphic/src/Manifest.php
-msgid "a relation cannot share a name with a field"
-msgstr "a kapcsolat nem viselhet ugyanazt a nevet, mint egy mező"
-
-#: morphic/src/Manifest.php
-msgid "a relation names its target types"
-msgstr "a kapcsolat megnevezi a céltípusait"
-
-#: morphic/src/Manifest.php
-msgid "access rules are lists"
-msgstr "a hozzáférési szabályok listák"
-
-#: morphic/src/Manifest.php
-msgid "an enum list lists its values"
-msgstr "az enum-lista felsorolja az értékeit"
-
-#: morphic/src/Manifest.php
-msgid "an enum lists its values"
-msgstr "az enum felsorolja az értékeit"
-
-#: morphic/src/Manifest.php
-msgid "an indexed list sets max of at most %d"
-msgstr "az indexelt lista max értéke legfeljebb %d lehet"
-
-#: morphic/src/Manifest.php
-msgid "an ordered index needs max of at most %1$d; use fulltext"
-msgstr "a rendezett indexhez a max értéke legfeljebb %1$d lehet; használja a teljes szöveges indexet"
-
-#: morphic/src/Manifest.php
-msgid "an upgrade step is a list of operations"
-msgstr "a frissítési lépés műveletek listája"
-
-#: morphic/src/Manifest.php
-msgid "at most %d composite indexes"
-msgstr "legfeljebb %d összetett index"
-
-#: morphic/src/Manifest.php
-msgid "at most %d fulltext fields"
-msgstr "legfeljebb %d teljes szöveges mező"
-
-#: morphic/src/Manifest.php
-msgid "at most %d single-field indexes"
-msgstr "legfeljebb %d egymezős index"
-
-#: morphic/src/Manifest.php
-msgid "attached models need a filterable, unique number field called wpId"
-msgstr "a csatolt modellekhez szűrhető, egyedi számmezőre van szükség wpId néven"
-
-#: morphic/src/Manifest.php
-msgid "cardinality is one or many"
-msgstr "a számosság egy vagy több lehet"
-
-#: morphic/src/Manifest.php
-msgid "choose posts, pages, users, a taxonomy or a post type"
-msgstr "válasszon bejegyzéseket, oldalakat, felhasználókat, taxonómiát vagy bejegyzéstípust"
-
-#: morphic/src/Manifest.php
-msgid "choose what this field links to: posts, pages, users or terms"
-msgstr "válassza ki, mire mutasson ez a mező: bejegyzésekre, oldalakra, felhasználókra vagy kifejezésekre"
-
-#: morphic/src/Manifest.php
-msgid "component %s does not exist"
-msgstr "a(z) %s komponens nem létezik"
-
-#: morphic/src/Manifest.php
-msgid "field kind is one of %s"
-msgstr "a mezőtípus ezek egyike: %s"
-
-#: morphic/src/Manifest.php
-msgid "field names are lowerCamel"
-msgstr "a mezőnevek lowerCamel formátumúak"
-
-#: morphic/src/Manifest.php
-msgid "fields nest at most 8 levels"
-msgstr "a mezők legfeljebb 8 szintet ágyazhatnak egymásba"
-
-#: morphic/src/Manifest.php
-msgid "index name %s is used twice"
-msgstr "a(z) %s indexnév kétszer szerepel"
-
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:167
+#, php-format
 msgid "kind is one of %s"
 msgstr "a típus ezek egyike: %s"
 
-#: morphic/src/Manifest.php
-msgid "maxBytes is 1 to %d"
-msgstr "a maxBytes értéke 1 és %d között lehet"
-
-#: morphic/src/Manifest.php
-msgid "normalise steps are trim, lower, upper, slug"
-msgstr "a normalizálási lépések: trim, lower, upper, slug"
-
-#: morphic/src/Manifest.php
-msgid "only text fields can be secret"
-msgstr "csak szöveges mező lehet titkos"
-
-#: morphic/src/Manifest.php
-msgid "only text, number, bool, time, enum, id and media are indexable"
-msgstr "csak a szöveg, szám, logikai, idő, enum, azonosító és média típusú mezők indexelhetők"
-
-#: morphic/src/Manifest.php
-msgid "only top-level fields can be secret"
-msgstr "csak a legfelső szintű mező lehet titkos"
-
-#: morphic/src/Manifest.php
-msgid "only top-level, non-secret content fields can be translated"
-msgstr "csak a legfelső szintű, nem titkos tartalommezők fordíthatók"
-
-#: morphic/src/Manifest.php
-msgid "parent type %s does not exist"
-msgstr "a(z) %s szülőtípus nem létezik"
-
-#: morphic/src/Manifest.php
-msgid "partition is self or parent"
-msgstr "a partíció lehet saját vagy szülő"
-
-#: morphic/src/Manifest.php
-msgid "pattern is not a valid regular expression"
-msgstr "a minta nem érvényes reguláris kifejezés"
-
-#: morphic/src/Manifest.php
-msgid "prefix %1$s belongs to %2$s"
-msgstr "a(z) %1$s előtag a(z) %2$s modellhez tartozik"
-
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:175
 msgid "prefix is exactly three lowercase letters"
 msgstr "az előtag pontosan három kisbetű"
 
-#: morphic/src/Manifest.php
-msgid "publishing needs an options field that has the value published"
-msgstr "a közzétételhez olyan opciómező szükséges, amelynek értéke: közzétéve"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:180
+#, php-format
+msgid "prefix %1$s belongs to %2$s"
+msgstr "a(z) %1$s előtag a(z) %2$s modellhez tartozik"
 
-#: morphic/src/Manifest.php
-msgid "relation %s must have cardinality one to be used here"
-msgstr "a(z) %s kapcsolat számossága itt csak egy lehet"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:184
+#, php-format
+msgid "maxBytes is 1 to %d"
+msgstr "a maxBytes értéke 1 és %d között lehet"
 
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:187
+msgid "partition is self or parent"
+msgstr "a partíció lehet saját vagy szülő"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:192
+#, php-format
+msgid "parent type %s does not exist"
+msgstr "a(z) %s szülőtípus nem létezik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:200
+msgid "secret fields are not supported inside components"
+msgstr "a titkos mezők nem támogatottak az összetevőkön belül"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:207
 msgid "relation names are lowercase snake"
 msgstr "a kapcsolatnevek kisbetűs snake_case formátumúak"
 
-#: morphic/src/Manifest.php
-msgid "secret fields are not indexable"
-msgstr "a titkos mezők nem indexelhetők"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:210
+msgid "a relation cannot share a name with a field"
+msgstr "a kapcsolat nem viselhet ugyanazt a nevet, mint egy mező"
 
-#: morphic/src/Manifest.php
-msgid "secret fields cannot be unique"
-msgstr "a titkos mezők nem lehetnek egyediek"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:214
+msgid "a relation names its target types"
+msgstr "a kapcsolat megnevezi a céltípusait"
 
-#: morphic/src/Manifest.php
-msgid "secret is one of %1$s%2$s"
-msgstr "a titkos érték ezek egyike: %1$s%2$s"
-
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:219
+#, php-format
 msgid "target type %s does not exist"
 msgstr "a(z) %s céltípus nem létezik"
 
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:223
+msgid "cardinality is one or many"
+msgstr "a számosság egy vagy több lehet"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:228
+#, php-format
+msgid "index name %s is used twice"
+msgstr "a(z) %s indexnév kétszer szerepel"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:236
+msgid "a composite index has 2 to 4 fields"
+msgstr "az összetett indexhez 2–4 mező tartozik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:249
+msgid "only text, number, bool, time, enum, id and media are indexable"
+msgstr ""
+"csak a szöveg, szám, logikai, idő, enum, azonosító és média típusú mezők "
+"indexelhetők"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:253
+#, php-format
+msgid "an ordered index needs max of at most %1$d; use fulltext"
+msgstr ""
+"a rendezett indexhez a max értéke legfeljebb %1$d lehet; használja a teljes "
+"szöveges indexet"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:256
+msgid "secret fields are not indexable"
+msgstr "a titkos mezők nem indexelhetők"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:262
+#, php-format
+msgid "at most %d single-field indexes"
+msgstr "legfeljebb %d egymezős index"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:266
+#, php-format
+msgid "at most %d composite indexes"
+msgstr "legfeljebb %d összetett index"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:270
+#, php-format
+msgid "at most %d fulltext fields"
+msgstr "legfeljebb %d teljes szöveges mező"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:276
+#, php-format
+msgid "%1$s is not a field of %2$s"
+msgstr "%1$s nem mező a(z) %2$s modellben"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:280
+msgid "secret fields cannot be unique"
+msgstr "a titkos mezők nem lehetnek egyediek"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:288
+msgid "publishing needs an options field that has the value published"
+msgstr "a közzétételhez olyan opciómező szükséges, amelynek értéke: közzétéve"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:292
+#, php-format
 msgid "turn on \"Filter by this field\" for %s"
 msgstr "kapcsolja be a „Szűrés ezen mező alapján” lehetőséget ehhez: %s"
 
-#: morphic/src/Manifest.php
-msgid "type names are lowercase snake, up to 64 characters"
-msgstr "a típusnevek kisbetűs snake_case formátumúak, legfeljebb 64 karakterből állhatnak"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:298
+msgid "choose posts, pages, users, a taxonomy or a post type"
+msgstr ""
+"válasszon bejegyzéseket, oldalakat, felhasználókat, taxonómiát vagy "
+"bejegyzéstípust"
 
-#: morphic/src/Manifest.php
-msgid "upgrade operations are %s"
-msgstr "a frissítési műveletek: %s"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:308
+msgid "attached models need a filterable, unique number field called wpId"
+msgstr ""
+"a csatolt modellekhez szűrhető, egyedi számmezőre van szükség wpId néven"
 
-#: morphic/src/Manifest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:314
+#, php-format
 msgid "write cost %1$d keys exceeds %2$d"
 msgstr "az írási költség %1$d kulcs, ami meghaladja a %2$d értéket"
 
-#: morphic/src/Migrate.php
-msgid "20 with %1$s = %2$s"
-msgstr "20 ilyen: %1$s = %2$s"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:318
+msgid "access rules are lists"
+msgstr "a hozzáférési szabályok listák"
 
-#: morphic/src/Migrate.php
-msgid "Author"
-msgstr "Szerző"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:323
+msgid "an upgrade step is a list of operations"
+msgstr "a frissítési lépés műveletek listája"
 
-#: morphic/src/Migrate.php
-msgid "Content"
-msgstr "Tartalom"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:328
+#, php-format
+msgid "upgrade operations are %s"
+msgstr "a frissítési műveletek: %s"
 
-#: morphic/src/Migrate.php
-msgid "Excerpt"
-msgstr "Kivonat"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:338
+#, php-format
+msgid "%s is not an indexable field, relation or system field"
+msgstr "A(z) %s nem indexelhető mező, kapcsolat vagy rendszermező"
 
-#: morphic/src/Migrate.php
-msgid "Featured image"
-msgstr "Kiemelt kép"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:342
+#, php-format
+msgid "relation %s must have cardinality one to be used here"
+msgstr "a(z) %s kapcsolat számossága itt csak egy lehet"
 
-#: morphic/src/Migrate.php
-msgid "Original post"
-msgstr "Eredeti bejegyzés"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:346
+#, php-format
+msgid "%s is secret and cannot be indexed, sorted or grouped"
+msgstr ""
+"A(z) %s titkos, ezért nem indexelhető, nem rendezhető és nem csoportosítható"
 
-#: morphic/src/Migrate.php
-msgid "Published"
-msgstr "Közzétéve"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:353
+msgid "fields nest at most 8 levels"
+msgstr "a mezők legfeljebb 8 szintet ágyazhatnak egymásba"
 
-#: morphic/src/Migrate.php
-msgid "Slug"
-msgstr "Slug"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:358
+msgid "field names are lowerCamel"
+msgstr "a mezőnevek lowerCamel formátumúak"
 
-#: morphic/src/Migrate.php
-msgid "Status"
-msgstr "Állapot"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:362
+#, php-format
+msgid "%s is a system field"
+msgstr "A(z) %s rendszermező"
 
-#: morphic/src/Migrate.php
-msgid "a model called %s already exists"
-msgstr "a(z) %s nevű modell már létezik"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:366
+#, php-format
+msgid "field kind is one of %s"
+msgstr "a mezőtípus ezek egyike: %s"
 
-#: morphic/src/Migrate.php
-msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
-msgstr "a modell betűvel kezdődjön, és csak a-z, 0-9 és _ karaktereket tartalmazzon (legfeljebb 64)"
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:370
+msgid "an enum lists its values"
+msgstr "az enum felsorolja az értékeit"
 
-#: morphic/src/Migrate.php
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:378
+msgid "choose what this field links to: posts, pages, users or terms"
+msgstr ""
+"válassza ki, mire mutasson ez a mező: bejegyzésekre, oldalakra, "
+"felhasználókra vagy kifejezésekre"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:381
+msgid "a field that links to several items cannot be a filter"
+msgstr "több elemre hivatkozó mező nem lehet szűrő"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:389
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:399
+#, php-format
+msgid "component %s does not exist"
+msgstr "a(z) %s komponens nem létezik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:394
+msgid "a dynamic zone lists its components"
+msgstr "a dinamikus zóna felsorolja a komponenseit"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:406
+msgid "a list holds text, number, bool, time, enum, id, media or object"
+msgstr ""
+"a lista szöveget, számot, logikai, idő, enum, azonosító, média vagy objektum"
+" típust tartalmazhat"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:412
+msgid "an enum list lists its values"
+msgstr "az enum-lista felsorolja az értékeit"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:416
+#, php-format
+msgid "an indexed list sets max of at most %d"
+msgstr "az indexelt lista max értéke legfeljebb %d lehet"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:421
+#, php-format
+msgid "secret is one of %1$s%2$s"
+msgstr "a titkos érték ezek egyike: %1$s%2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:421
+msgid "; sealed fields need Morphic Pro"
+msgstr "; a lezárt mezőkhöz Morphic Pro szükséges"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:424
+msgid "only text fields can be secret"
+msgstr "csak szöveges mező lehet titkos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:427
+msgid "only top-level fields can be secret"
+msgstr "csak a legfelső szintű mező lehet titkos"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:435
+msgid "only top-level, non-secret content fields can be translated"
+msgstr "csak a legfelső szintű, nem titkos tartalommezők fordíthatók"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:438
+msgid "pattern is not a valid regular expression"
+msgstr "a minta nem érvényes reguláris kifejezés"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:442
+msgid "normalise steps are trim, lower, upper, slug"
+msgstr "a normalizálási lépések: trim, lower, upper, slug"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:231
+#, php-format
 msgid "no free prefix for %s"
 msgstr "nincs szabad előtag ehhez: %s"
 
-#: morphic/src/Migrate.php
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:239
+msgid "Slug"
+msgstr "Slug"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:240
+msgid "Status"
+msgstr "Állapot"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:241
+msgid "Published"
+msgstr "Közzétéve"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:242
+msgid "Content"
+msgstr "Tartalom"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:243
+msgid "Excerpt"
+msgstr "Kivonat"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:244
+msgid "Featured image"
+msgstr "Kiemelt kép"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:245
+msgid "Author"
+msgstr "Szerző"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:246
+msgid "Original post"
+msgstr "Eredeti bejegyzés"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:296
+#, php-format
 msgid "post type %s cannot be imported"
 msgstr "a(z) %s bejegyzéstípus nem importálható"
 
-#: morphic/src/Morphic.php
-msgid "no index of %s answers this query; add a filter for these fields"
-msgstr "a(z) %s egyik indexe sem felel meg ennek a lekérdezésnek; adjon hozzá szűrőt ezekhez a mezőkhöz"
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:299
+msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
+msgstr ""
+"a modell betűvel kezdődjön, és csak a-z, 0-9 és _ karaktereket tartalmazzon "
+"(legfeljebb 64)"
 
-#: morphic/src/OpenApi.php
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:303
+#, php-format
+msgid "a model called %s already exists"
+msgstr "a(z) %s nevű modell már létezik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:529
+#, php-format
+msgid "20 with %1$s = %2$s"
+msgstr "20 ilyen: %1$s = %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Morphic.php:84
+#, php-format
+msgid "no index of %s answers this query; add a filter for these fields"
+msgstr ""
+"a(z) %s egyik indexe sem felel meg ennek a lekérdezésnek; adjon hozzá szűrőt"
+" ezekhez a mezőkhöz"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:61
+#, php-format
 msgid "%s content API"
 msgstr "%s tartalom API"
 
-#: morphic/src/OpenApi.php
-msgid "Change some fields (send rev)"
-msgstr "Néhány mező módosítása (rev küldése)"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:63
+msgid ""
+"Generated by Morphic from the content models of this site. Writes are "
+"compare-and-swap on rev; send the rev you read."
+msgstr ""
+"A Morphic generálta a webhely tartalmi modelljei alapján. Az írás a rev "
+"alapján működik (compare-and-swap): küldje el az olvasott rev értéket."
 
-#: morphic/src/OpenApi.php
-msgid "Comma separated relation and media field names."
-msgstr "Vesszővel elválasztott kapcsolat- és médiamezőnevek."
-
-#: morphic/src/OpenApi.php
-msgid "Create"
-msgstr "Létrehozás"
-
-#: morphic/src/OpenApi.php
-msgid "Created"
-msgstr "Létrehozva"
-
-#: morphic/src/OpenApi.php
-msgid "Equality; fill a prefix of the index fields in order."
-msgstr "Egyenlőség; adja meg az index mezőinek elejét sorrendben."
-
-#: morphic/src/OpenApi.php
-msgid "Filter by %s"
-msgstr "Szűrés: %s"
-
-#: morphic/src/OpenApi.php
-msgid "Full-text search"
-msgstr "Teljes szöveges keresés"
-
-#: morphic/src/OpenApi.php
-msgid "Generated by Morphic from the content models of this site. Writes are compare-and-swap on rev; send the rev you read."
-msgstr "A Morphic generálta a webhely tartalmi modelljei alapján. Az írás a rev alapján működik (compare-and-swap): küldje el az olvasott rev értéket."
-
-#: morphic/src/OpenApi.php
-msgid "Get by %s"
-msgstr "Lekérés: %s alapján"
-
-#: morphic/src/OpenApi.php
-msgid "Get one"
-msgstr "Egy elem lekérése"
-
-#: morphic/src/OpenApi.php
-msgid "Id, or the entry with ?expand=%s"
-msgstr "Azonosító, vagy a bejegyzés a ?expand=%s paraméterrel"
-
-#: morphic/src/OpenApi.php
-msgid "Idempotency key; a repeat returns the first result."
-msgstr "Idempotencia-kulcs; az ismételt kérés az első eredményt adja vissza."
-
-#: morphic/src/OpenApi.php
-msgid "Invalid input"
-msgstr "Érvénytelen bemenet"
-
-#: morphic/src/OpenApi.php
-msgid "List %s"
-msgstr "%s listázása"
-
-#: morphic/src/OpenApi.php
-msgid "Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
-msgstr "Médiatár-melléklet azonosítója. Az URL-hez, méretekhez és alt szöveghez adja meg a ?expand=<field> paramétert."
-
-#: morphic/src/OpenApi.php
-msgid "Move to the bin"
-msgstr "Áthelyezés a kukába"
-
-#: morphic/src/OpenApi.php
-msgid "Not allowed"
-msgstr "Nincs engedély"
-
-#: morphic/src/OpenApi.php
-msgid "Not found"
-msgstr "Nem található"
-
-#: morphic/src/OpenApi.php
-msgid "OK"
-msgstr "OK"
-
-#: morphic/src/OpenApi.php
-msgid "Range on the first index field after the equality prefix."
-msgstr "Tartomány az egyenlőség-előtag utáni első index mezőn."
-
-#: morphic/src/OpenApi.php
-msgid "Replace data (send rev)"
-msgstr "Adatok cseréje (rev küldése)"
-
-#: morphic/src/OpenApi.php
-msgid "Required on update: the rev you read."
-msgstr "Frissítésnél kötelező: az olvasott rev."
-
-#: morphic/src/OpenApi.php
-msgid "Restore from the bin"
-msgstr "Visszaállítás a kukából"
-
-#: morphic/src/OpenApi.php
-msgid "Secret: reads return <redacted>."
-msgstr "Titkos: olvasáskor <redacted> érkezik vissza."
-
-#: morphic/src/OpenApi.php
-msgid "Someone saved first; read again and retry"
-msgstr "Valaki közben mentett; olvassa újra, majd próbálja újra"
-
-#: morphic/src/OpenApi.php
-msgid "Temporarily unavailable or index building; retry"
-msgstr "Átmenetileg nem elérhető, vagy az index épül; próbálja meg újra"
-
-#: morphic/src/OpenApi.php
-msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
-msgstr "Unix-idő milliszekundumban (íráskor ISO 8601 szövegek is elfogadottak)."
-
-#: morphic/src/OpenApi.php
-msgid "WordPress %s id"
-msgstr "WordPress %s azonosító"
-
-#: morphic/src/OpenApi.php
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:69
 msgid "WordPress username and an application password."
 msgstr "WordPress felhasználónév és alkalmazásjelszó."
 
-#: morphic/src/Registry.php
-msgid "%1$s %2$s.%3$s is %4$s"
-msgstr "%1$s %2$s.%3$s értéke %4$s"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:132
+msgid "Secret: reads return <redacted>."
+msgstr "Titkos: olvasáskor <redacted> érkezik vissza."
 
-#: morphic/src/Registry.php
-msgid "%1$s is referenced by %2$s"
-msgstr "%1$s-ra %2$s hivatkozik"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:148
+msgid "Unix time in milliseconds (ISO 8601 strings are accepted on write)."
+msgstr ""
+"Unix-idő milliszekundumban (íráskor ISO 8601 szövegek is elfogadottak)."
 
-#: morphic/src/Registry.php
-msgid "node %s"
-msgstr "csomópont: %s"
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:157
+msgid ""
+"Media library attachment id. Add ?expand=<field> for url, sizes and alt "
+"text."
+msgstr ""
+"Médiatár-melléklet azonosítója. Az URL-hez, méretekhez és alt szöveghez adja"
+" meg a ?expand=<field> paramétert."
 
-#: morphic/src/Registry.php
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:164
+#, php-format
+msgid "WordPress %s id"
+msgstr "WordPress %s azonosító"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:211
+#, php-format
+msgid "Id, or the entry with ?expand=%s"
+msgstr "Azonosító, vagy a bejegyzés a ?expand=%s paraméterrel"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:238
+msgid "Required on update: the rev you read."
+msgstr "Frissítésnél kötelező: az olvasott rev."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:239
+msgid "Idempotency key; a repeat returns the first result."
+msgstr "Idempotencia-kulcs; az ismételt kérés az első eredményt adja vissza."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:244
+msgid "OK"
+msgstr "OK"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:249
+msgid "Comma separated relation and media field names."
+msgstr "Vesszővel elválasztott kapcsolat- és médiamezőnevek."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:255
+#, php-format
+msgid "List %s"
+msgstr "%s listázása"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:259
+msgid "Create"
+msgstr "Létrehozás"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:260
+msgid "Created"
+msgstr "Létrehozva"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:264
+msgid "Get one"
+msgstr "Egy elem lekérése"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:265
+msgid "Replace data (send rev)"
+msgstr "Adatok cseréje (rev küldése)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:266
+msgid "Change some fields (send rev)"
+msgstr "Néhány mező módosítása (rev küldése)"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:267
+msgid "Move to the bin"
+msgstr "Áthelyezés a kukába"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:269
+msgid "Restore from the bin"
+msgstr "Visszaállítás a kukából"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:274
+msgid "Equality; fill a prefix of the index fields in order."
+msgstr "Egyenlőség; adja meg az index mezőinek elejét sorrendben."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:277
+msgid "Range on the first index field after the equality prefix."
+msgstr "Tartomány az egyenlőség-előtag utáni első index mezőn."
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:280
+#, php-format
+msgid "Filter by %s"
+msgstr "Szűrés: %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:285
+#, php-format
+msgid "Get by %s"
+msgstr "Lekérés: %s alapján"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:290
+msgid "Full-text search"
+msgstr "Teljes szöveges keresés"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:302
+#: /Users/bogdan/projects/datacms/morphic/src/Theme.php:54
+msgid "Not allowed"
+msgstr "Nincs engedély"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:303
+msgid "Not found"
+msgstr "Nem található"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:304
+msgid "Someone saved first; read again and retry"
+msgstr "Valaki közben mentett; olvassa újra, majd próbálja újra"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:305
+msgid "Invalid input"
+msgstr "Érvénytelen bemenet"
+
+#: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:306
+msgid "Temporarily unavailable or index building; retry"
+msgstr "Átmenetileg nem elérhető, vagy az index épül; próbálja meg újra"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:50
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:60
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:187
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:291
+#: /Users/bogdan/projects/datacms/morphic/src/Schema.php:125
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:609
 msgid "the database could not complete the request; see the server error log"
-msgstr "az adatbázis nem tudta befejezni a kérést; lásd a szerver hibanaplóját"
+msgstr ""
+"az adatbázis nem tudta befejezni a kérést; lásd a szerver hibanaplóját"
 
-#: morphic/src/Registry.php
-msgid "the kind of a type never changes"
-msgstr "a típus fajtája sosem változik"
-
-#: morphic/src/Registry.php
-msgid "the prefix of a type never changes"
-msgstr "a típus előtagja sosem változik"
-
-#: morphic/src/Registry.php
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:120
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:237
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:156
+#, php-format
 msgid "type %s"
 msgstr "típus: %s"
 
-#: morphic/src/Rest.php
-msgid "administrators only"
-msgstr "csak adminisztrátorok"
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:141
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:239
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:244
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:763
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:834
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:904
+#, php-format
+msgid "node %s"
+msgstr "csomópont: %s"
 
-#: morphic/src/Rest.php
-msgid "history days is zero (keep forever) or more"
-msgstr "az előzmények napjainak száma nulla (örökre megőrzés) vagy több"
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:163
+#, php-format
+msgid "%1$s %2$s.%3$s is %4$s"
+msgstr "%1$s %2$s.%3$s értéke %4$s"
 
-#: morphic/src/Rest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:201
+msgid ""
+"the model changed since you opened it; reload and apply your changes again"
+msgstr ""
+"a modell megváltozott, mióta megnyitotta; töltse be újra, és alkalmazza újra"
+" a módosításait"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:204
+msgid "the kind of a type never changes"
+msgstr "a típus fajtája sosem változik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:207
+msgid "the prefix of a type never changes"
+msgstr "a típus előtagja sosem változik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Registry.php:250
+#, php-format
+msgid "%1$s is referenced by %2$s"
+msgstr "%1$s-ra %2$s hivatkozik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:93
 msgid "the request could not be completed; see the server error log"
 msgstr "a kérést nem lehetett befejezni; lásd a szerver hibanaplóját"
 
-#: morphic/src/Rest.php
-msgid "too many attempts; try again in a few minutes"
-msgstr "túl sok próbálkozás; próbálja meg újra néhány perc múlva"
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:118
+msgid "administrators only"
+msgstr "csak adminisztrátorok"
 
-#: morphic/src/Rest.php
-msgid "value is too long"
-msgstr "az érték túl hosszú"
-
-#: morphic/src/Rest.php
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:161
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:71
+#, php-format
 msgid "you may not read %s"
 msgstr "nincs jogosultsága olvasni: %s"
 
-#: morphic/src/Singles.php
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:222
+msgid "must be field=value pairs"
+msgstr "mező=érték párokat kell megadni"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:313
+msgid "value is too long"
+msgstr "az érték túl hosszú"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:318
+msgid "too many attempts; try again in a few minutes"
+msgstr "túl sok próbálkozás; próbálja meg újra néhány perc múlva"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:393
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:397
+msgid "history days is zero (keep forever) or more"
+msgstr "az előzmények napjainak száma nulla (örökre megőrzés) vagy több"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Rest.php:408
+msgid "choose a language from the list"
+msgstr "Válasszon nyelvet a listából"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:49
+#, php-format
 msgid "%s is not a settings page"
 msgstr "%s nem beállítási oldal"
 
-#: morphic/src/Singles.php
+#: /Users/bogdan/projects/datacms/morphic/src/Singles.php:84
+#, php-format
 msgid "you may not update %s"
 msgstr "nincs jogosultsága frissíteni: %s"
 
-#: morphic/src/Store.php
-msgid "%1$s and %2$s share a value of %3$s"
-msgstr "%1$s és %2$s közös értéke: %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no fulltext index on %2$s"
-msgstr "%1$s-nak nincs teljes szöveges indexe ezen: %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s has no index %2$s"
-msgstr "%1$s-nak nincs %2$s indexe"
-
-#: morphic/src/Store.php
-msgid "%1$s has no relation %2$s"
-msgstr "%1$s-nak nincs %2$s kapcsolata"
-
-#: morphic/src/Store.php
-msgid "%1$s has no unique rule %2$s"
-msgstr "%1$s-nak nincs %2$s egyediségi szabálya"
-
-#: morphic/src/Store.php
-msgid "%1$s is at rev %2$s"
-msgstr "%1$s rev-je: %2$s"
-
-#: morphic/src/Store.php
-msgid "%1$s is at rev %2$s, not %3$s"
-msgstr "%1$s rev-je %2$s, nem %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s links to %2$s, not %3$s"
-msgstr "%1$s ide mutat: %2$s, nem ide: %3$s"
-
-#: morphic/src/Store.php
-msgid "%1$s with that %2$s"
-msgstr "%1$s ezzel a %2$s értékkel"
-
-#: morphic/src/Store.php
-msgid "%s does not exist"
-msgstr "%s nem létezik"
-
-#: morphic/src/Store.php
-msgid "%s has no fulltext index"
-msgstr "%s-nak nincs teljes szöveges indexe"
-
-#: morphic/src/Store.php
-msgid "%s has no parent types"
-msgstr "%s-nak nincsenek szülőtípusai"
-
-#: morphic/src/Store.php
-msgid "%s is a number"
-msgstr "%s szám"
-
-#: morphic/src/Store.php
-msgid "%s is a time"
-msgstr "%s időpont"
-
-#: morphic/src/Store.php
-msgid "%s is not a hashed secret"
-msgstr "%s nem hasheléshez kötött titok"
-
-#: morphic/src/Store.php
-msgid "%s is not a node id of a known type"
-msgstr "%s nem ismert típus csomópont-azonosítója"
-
-#: morphic/src/Store.php
-msgid "%s links to one node"
-msgstr "%s egyetlen csomópontra mutat"
-
-#: morphic/src/Store.php
-msgid "a %1$s cannot be under a %2$s"
-msgstr "%1$s nem lehet %2$s alatt"
-
-#: morphic/src/Store.php
-msgid "a %s stays under its partition root; set partition self to move it"
-msgstr "a %s a partíciója gyökere alatt marad; a mozgatáshoz állítsa a partíció értékét self-re"
-
-#: morphic/src/Store.php
-msgid "a delete sends the rev it read"
-msgstr "a törlés az olvasott rev-et küldi"
-
-#: morphic/src/Store.php
-msgid "a node cannot be its own parent"
-msgstr "egy csomópont nem lehet saját szülője"
-
-#: morphic/src/Store.php
-msgid "a range needs the next field of the index after the equality prefix"
-msgstr "a tartományhoz az egyenlőség-előtag utáni következő indexmező kell"
-
-#: morphic/src/Store.php
-msgid "an update sends the rev it read"
-msgstr "a frissítés az olvasott rev-et küldi"
-
-#: morphic/src/Store.php
-msgid "another %1$s already has this %2$s"
-msgstr "másik %1$s már rendelkezik ezzel a %2$s értékkel"
-
-#: morphic/src/Store.php
-msgid "cursor is not one this server issued"
-msgstr "a kurzort nem ez a szerver adta ki"
-
-#: morphic/src/Store.php
-msgid "delete a node before purging it"
-msgstr "törölje a csomópontot a végleges eltávolítás előtt"
-
-#: morphic/src/Store.php
-msgid "deleted node %s"
-msgstr "törölt csomópont: %s"
-
-#: morphic/src/Store.php
-msgid "edge %s"
-msgstr "él: %s"
-
-#: morphic/src/Store.php
-msgid "equality fields must be a prefix of %s"
-msgstr "az egyenlőségi mezőknek a %s előtagjának kell lenniük"
-
-#: morphic/src/Store.php
-msgid "getBy needs every field of %s"
-msgstr "a getBy-hez a %s minden mezője szükséges"
-
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:163
+#, php-format
 msgid "limit is 1 to %d"
 msgstr "a korlát 1 és %d között lehet"
 
-#: morphic/src/Store.php
-msgid "parent %s does not exist"
-msgstr "a szülő %s nem létezik"
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:180
+msgid "cursor is not one this server issued"
+msgstr "a kurzort nem ez a szerver adta ki"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:330
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:226
+#, php-format
+msgid "%s is a number"
+msgstr "%s szám"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:338
+#, php-format
+msgid "%s is a time"
+msgstr "%s időpont"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:356
+#, php-format
+msgid "%1$s has no index %2$s"
+msgstr "%1$s-nak nincs %2$s indexe"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:371
+#, php-format
+msgid "equality fields must be a prefix of %s"
+msgstr "az egyenlőségi mezőknek a %s előtagjának kell lenniük"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:377
+msgid "a range needs the next field of the index after the equality prefix"
+msgstr "a tartományhoz az egyenlőség-előtag utáni következő indexmező kell"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:400
 msgid "range operators are gt, gte, lt, lte"
 msgstr "a tartományoperátorok: gt, gte, lt, lte"
 
-#: morphic/src/Store.php
-msgid "request key %s was used concurrently"
-msgstr "a kérés kulcsa (%s) párhuzamosan lett használva"
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:447
+#, php-format
+msgid "%1$s has no unique rule %2$s"
+msgstr "%1$s-nak nincs %2$s egyediségi szabálya"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:454
+#, php-format
+msgid "getBy needs every field of %s"
+msgstr "a getBy-hez a %s minden mezője szükséges"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:463
+#, php-format
+msgid "%1$s with that %2$s"
+msgstr "%1$s ezzel a %2$s értékkel"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:531
+#, php-format
+msgid "%1$s has no fulltext index on %2$s"
+msgstr "%1$s-nak nincs teljes szöveges indexe ezen: %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:531
+#, php-format
+msgid "%s has no fulltext index"
+msgstr "%s-nak nincs teljes szöveges indexe"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:575
 msgid "request keys are 1 to 128 characters"
 msgstr "a kéréskulcsok 1–128 karakter hosszúak"
 
-#: morphic/src/Store.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:599
+#, php-format
+msgid "request key %s was used concurrently"
+msgstr "a kérés kulcsa (%s) párhuzamosan lett használva"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:633
+#, php-format
+msgid "%s has no parent types"
+msgstr "%s-nak nincsenek szülőtípusai"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:638
+#, php-format
+msgid "parent %s does not exist"
+msgstr "a szülő %s nem létezik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:642
+#, php-format
+msgid "a %1$s cannot be under a %2$s"
+msgstr "%1$s nem lehet %2$s alatt"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:683
+msgid "an update sends the rev it read"
+msgstr "a frissítés az olvasott rev-et küldi"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:687
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:770
+#, php-format
+msgid "%1$s is at rev %2$s, not %3$s"
+msgstr "%1$s rev-je %2$s, nem %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:703
+#, php-format
+msgid "a %s stays under its partition root; set partition self to move it"
+msgstr ""
+"a %s a partíciója gyökere alatt marad; a mozgatáshoz állítsa a partíció "
+"értékét self-re"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:706
+msgid "a node cannot be its own parent"
+msgstr "egy csomópont nem lehet saját szülője"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:766
+msgid "a delete sends the rev it read"
+msgstr "a törlés az olvasott rev-et küldi"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:798
+#, php-format
+msgid "deleted node %s"
+msgstr "törölt csomópont: %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:802
+#, php-format
+msgid "%1$s is at rev %2$s"
+msgstr "%1$s rev-je: %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:809
+#, php-format
 msgid "restore the parent %s first"
 msgstr "először állítsa vissza a szülőt: %s"
 
-#: morphic/src/Theme.php
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:837
+msgid "delete a node before purging it"
+msgstr "törölje a csomópontot a végleges eltávolítás előtt"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:918
+#, php-format
+msgid "edge %s"
+msgstr "él: %s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:929
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:990
+#, php-format
+msgid "%1$s has no relation %2$s"
+msgstr "%1$s-nak nincs %2$s kapcsolata"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:934
+#, php-format
+msgid "%s is not a node id of a known type"
+msgstr "%s nem ismert típus csomópont-azonosítója"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:938
+#, php-format
+msgid "%1$s links to %2$s, not %3$s"
+msgstr "%1$s ide mutat: %2$s, nem ide: %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:944
+#, php-format
+msgid "%s does not exist"
+msgstr "%s nem létezik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:995
+#, php-format
+msgid "%s links to one node"
+msgstr "%s egyetlen csomópontra mutat"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1046
+#, php-format
+msgid "another %1$s already has this %2$s"
+msgstr "másik %1$s már rendelkezik ezzel a %2$s értékkel"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1240
+#, php-format
+msgid "%s is not a hashed secret"
+msgstr "%s nem hasheléshez kötött titok"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Store.php:1308
+#, php-format
+msgid "%1$s and %2$s share a value of %3$s"
+msgstr "%1$s és %2$s közös értéke: %3$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Theme.php:441
 msgid "Morphic field"
 msgstr "Morphic mező"
 
-#: morphic/src/Transfer.php
+#: /Users/bogdan/projects/datacms/morphic/src/Transfer.php:69
+msgid "this is not a Morphic export file"
+msgstr "ez nem Morphic exportfájl"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Transfer.php:83
+#, php-format
 msgid "import at most %d entries at once"
 msgstr "egyszerre legfeljebb %d bejegyzés importálható"
 
-#: morphic/src/Validator.php
-msgid "%1$s does not match %2$s"
-msgstr "%1$s nem egyezik ezzel: %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s has fewer than %2$s items"
-msgstr "%1$s kevesebb mint %2$s elemet tartalmaz"
-
-#: morphic/src/Validator.php
-msgid "%1$s has more than %2$s items"
-msgstr "%1$s több mint %2$s elemet tartalmaz"
-
-#: morphic/src/Validator.php
-msgid "%1$s is above %2$s"
-msgstr "%1$s nagyobb, mint %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is below %2$s"
-msgstr "%1$s kisebb, mint %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is larger than %2$s bytes"
-msgstr "%1$s nagyobb, mint %2$s bájt"
-
-#: morphic/src/Validator.php
-msgid "%1$s is longer than %2$s"
-msgstr "%1$s hosszabb, mint %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is one of %2$s"
-msgstr "%1$s ezek egyike: %2$s"
-
-#: morphic/src/Validator.php
-msgid "%1$s is shorter than %2$s"
-msgstr "%1$s rövidebb, mint %2$s"
-
-#: morphic/src/Validator.php
-msgid "%s holds WordPress ids"
-msgstr "%s WordPress azonosítókat tartalmaz"
-
-#: morphic/src/Validator.php
-msgid "%s is a color like #5b5bf6"
-msgstr "%s egy szín, például #5b5bf6"
-
-#: morphic/src/Validator.php
-msgid "%s is a list"
-msgstr "%s egy lista"
-
-#: morphic/src/Validator.php
-msgid "%s is a list of components"
-msgstr "%s komponensek listája"
-
-#: morphic/src/Validator.php
-msgid "%s is a media library attachment id"
-msgstr "%s egy médiakönyvtári melléklet azonosítója"
-
-#: morphic/src/Validator.php
-msgid "%s is a node id"
-msgstr "%s egy csomópont-azonosító"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:64
+#, php-format
 msgid "%s is a sealed field; sealing needs Morphic Pro"
 msgstr "%s lezárt mező; a lezáráshoz Morphic Pro szükséges"
 
-#: morphic/src/Validator.php
-msgid "%s is a time in Unix milliseconds"
-msgstr "%s Unix-idő ezredmásodpercben"
-
-#: morphic/src/Validator.php
-msgid "%s is a time in Unix milliseconds or ISO 8601"
-msgstr "%s Unix-idő ezredmásodpercben vagy ISO 8601 formátumban"
-
-#: morphic/src/Validator.php
-msgid "%s is a web address starting with http:// or https://"
-msgstr "%s egy webcím, amely http:// vagy https:// előtaggal kezdődik"
-
-#: morphic/src/Validator.php
-msgid "%s is a whole number"
-msgstr "%s egész szám"
-
-#: morphic/src/Validator.php
-msgid "%s is an object"
-msgstr "%s objektum"
-
-#: morphic/src/Validator.php
-msgid "%s is not a media library attachment"
-msgstr "%s nem médiakönyvtári melléklet"
-
-#: morphic/src/Validator.php
-msgid "%s is not one of the site languages"
-msgstr "%s nem az egyik webhely nyelve"
-
-#: morphic/src/Validator.php
-msgid "%s is not translatable"
-msgstr "%s nem fordítható"
-
-#: morphic/src/Validator.php
-msgid "%s is text"
-msgstr "%s szöveg"
-
-#: morphic/src/Validator.php
-msgid "%s is true or false"
-msgstr "%s igaz vagy hamis"
-
-#: morphic/src/Validator.php
-msgid "%s links to more than 500 items"
-msgstr "%s több mint 500 elemre hivatkozik"
-
-#: morphic/src/Validator.php
-msgid "%s links to something that does not exist"
-msgstr "%s olyasmire hivatkozik, ami nem létezik"
-
-#: morphic/src/Validator.php
-msgid "%s nests too deep"
-msgstr "%s túl mélyen van beágyazva"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:99
+#, php-format
 msgid "data is %1$d bytes; the limit is %2$d"
 msgstr "az adat %1$d bájt; a korlát %2$d"
 
-#: morphic/src/Validator.php
-msgid "each item names one of %s in __component"
-msgstr "minden elem a __component mezőben %s egyikét nevezi meg"
-
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:107
 msgid "translations are an object keyed by language code"
 msgstr "a fordítások nyelvkóddal kulcsolt objektumok"
 
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:115
+#, php-format
+msgid "%s is the default language. Enter its values in the main fields."
+msgstr "A(z) %s az alapértelmezett nyelv. Adja meg az értékeit a fő mezőkben."
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:119
+#, php-format
 msgid "translations of %s are an object"
 msgstr "%s fordításai objektumok"
 
-#: morphic/src/Validator.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:125
+#, php-format
+msgid "%s is not translatable"
+msgstr "%s nem fordítható"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:188
+#, php-format
+msgid "%s is text"
+msgstr "%s szöveg"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:197
+#, php-format
+msgid "%1$s is shorter than %2$s"
+msgstr "%1$s rövidebb, mint %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:201
+#, php-format
+msgid "%1$s is longer than %2$s"
+msgstr "%1$s hosszabb, mint %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:205
+#, php-format
+msgid "%1$s does not match %2$s"
+msgstr "%1$s nem egyezik ezzel: %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:210
+#, php-format
+msgid "%s is a web address starting with http:// or https://"
+msgstr "%s egy webcím, amely http:// vagy https:// előtaggal kezdődik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:216
+#, php-format
+msgid "%s is a color like #5b5bf6"
+msgstr "%s egy szín, például #5b5bf6"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:230
+#, php-format
+msgid "%s is a whole number"
+msgstr "%s egész szám"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:234
+#, php-format
+msgid "%1$s is below %2$s"
+msgstr "%1$s kisebb, mint %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:238
+#, php-format
+msgid "%1$s is above %2$s"
+msgstr "%1$s nagyobb, mint %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:244
+#, php-format
+msgid "%s is true or false"
+msgstr "%s igaz vagy hamis"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:252
+#, php-format
+msgid "%s is a time in Unix milliseconds or ISO 8601"
+msgstr "%s Unix-idő ezredmásodpercben vagy ISO 8601 formátumban"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:259
+#, php-format
+msgid "%s is a time in Unix milliseconds"
+msgstr "%s Unix-idő ezredmásodpercben"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:269
+#, php-format
+msgid "%s links to more than 500 items"
+msgstr "%s több mint 500 elemre hivatkozik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:277
+#, php-format
+msgid "%s holds WordPress ids"
+msgstr "%s WordPress azonosítókat tartalmaz"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:281
+#, php-format
+msgid "%s links to something that does not exist"
+msgstr "%s olyasmire hivatkozik, ami nem létezik"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:289
+#, php-format
+msgid "%1$s is one of %2$s"
+msgstr "%1$s ezek egyike: %2$s"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:295
+#, php-format
+msgid "%s is a node id"
+msgstr "%s egy csomópont-azonosító"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:301
+#, php-format
+msgid "%s is a media library attachment id"
+msgstr "%s egy médiakönyvtári melléklet azonosítója"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:305
+#, php-format
+msgid "%s is not a media library attachment"
+msgstr "%s nem médiakönyvtári melléklet"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:312
+#, php-format
+msgid "%1$s is larger than %2$s bytes"
+msgstr "%1$s nagyobb, mint %2$s bájt"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:323
+#, php-format
+msgid "%s is a list of components"
+msgstr "%s komponensek listája"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:331
+#, php-format
+msgid "each item names one of %s in __component"
+msgstr "minden elem a __component mezőben %s egyikét nevezi meg"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:341
+#, php-format
+msgid "%s is a list"
+msgstr "%s egy lista"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:352
+#, php-format
 msgid "unknown kind %s"
 msgstr "ismeretlen típus: %s"
 
-#: morphic/src/Webhooks.php
-msgid "%1$s answered %2$s for op %3$s"
-msgstr "%1$s a(z) %2$s választ adta a(z) %3$s műveletre"
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:370
+#, php-format
+msgid "%1$s has fewer than %2$s items"
+msgstr "%1$s kevesebb mint %2$s elemet tartalmaz"
 
-#: morphic/src/Webhooks.php
-msgid "HTTP %d"
-msgstr "HTTP %d"
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:374
+#, php-format
+msgid "%1$s has more than %2$s items"
+msgstr "%1$s több mint %2$s elemet tartalmaz"
 
-#: morphic/src/Webhooks.php
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:382
+#, php-format
+msgid "%s is an object"
+msgstr "%s objektum"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Validator.php:386
+#, php-format
+msgid "%s nests too deep"
+msgstr "%s túl mélyen van beágyazva"
+
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:32
 msgid "webhook urls are public http or https urls"
 msgstr "a webhook-címeknek nyilvános http vagy https címnek kell lenniük"
 
-#: plugin header
-msgid "Morphic – Adaptive Content Engine"
-msgstr "Morphic – Adaptív tartalommotor"
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:110
+#, php-format
+msgid "%1$s answered %2$s for op %3$s"
+msgstr "%1$s a(z) %2$s választ adta a(z) %3$s műveletre"
 
-#: plugin header
-msgid "Custom fields, custom post types and relations in a visual builder. A fast ACF alternative with a REST API for headless sites."
-msgstr "Egyedi mezők, egyedi bejegyzéstípusok és kapcsolatok vizuális szerkesztőben. Gyors ACF-alternatíva REST API-val headless webhelyekhez."
+#: /Users/bogdan/projects/datacms/morphic/src/Webhooks.php:110
+#, php-format
+msgid "HTTP %d"
+msgstr "HTTP %d"
 
 msgid "Interface language"
 msgstr "Felület nyelve"
@@ -852,14 +1068,10 @@ msgstr "Nyelv"
 msgid "Site default"
 msgstr "Webhely alapértelmezése"
 
-msgid "English (United States)"
-msgstr "angol (Egyesült Államok)"
-
 msgid "Changes the language of the Morphic admin screens for your user only."
-msgstr "Csak az Ön felhasználója számára módosítja a Morphic adminisztrációs felületének nyelvét."
+msgstr ""
+"Csak az Ön felhasználója számára módosítja a Morphic adminisztrációs "
+"felületének nyelvét."
 
 msgid "Save"
 msgstr "Mentés"
-
-msgid "choose a language from the list"
-msgstr "Válasszon nyelvet a listából"

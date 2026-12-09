@@ -103,6 +103,16 @@ final class Registry
         return $kind === null || ($raw['kind'] ?? 'node') === $kind;
     }
 
+    public function kindOf(string $type): ?string
+    {
+        $this->load();
+        $raw = $this->latest[$type] ?? null;
+        if ($raw === null || !empty($raw['retired'])) {
+            return null;
+        }
+        return (string) ($raw['kind'] ?? 'node');
+    }
+
     public function get(string $type, string $kind = 'node'): Manifest
     {
         if (!$this->has($type, $kind)) {
@@ -209,9 +219,9 @@ final class Registry
             unset($raw['upgrade']);
         }
         $manifest = new Manifest($raw);
-        $manifest->check($this);
-        $this->insert($type, $v, $raw);
         $old = $previous !== null && empty($previous['retired']) ? new Manifest($previous) : null;
+        $manifest->check($this, $old);
+        $this->insert($type, $v, $raw);
         Builder::plan($old, $manifest);
         $this->flush();
         do_action('morphic/model_saved', $manifest);
