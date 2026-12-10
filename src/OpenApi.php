@@ -244,7 +244,7 @@ final class OpenApi
         $ok = fn ($schema, $text = null) => ['200' => ['description' => $text ?? __('OK', 'morphic')] + $json($schema)] + self::errors();
         $paging = [
             ['name' => 'cursor', 'in' => 'query', 'schema' => ['type' => 'string']],
-            ['name' => 'limit', 'in' => 'query', 'schema' => ['type' => 'integer', 'minimum' => 1, 'maximum' => Store::PAGE_MAX, 'default' => Store::PAGE_DEFAULT]],
+            ['name' => 'limit', 'in' => 'query', 'description' => __('Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and the maximum.', 'morphic'), 'schema' => ['type' => 'integer', 'minimum' => 1, 'maximum' => Store::PAGE_MAX, 'default' => Paging::SIZE]],
             ['name' => 'reverse', 'in' => 'query', 'schema' => ['type' => 'boolean']],
             ['name' => 'expand', 'in' => 'query', 'schema' => ['type' => 'string'], 'description' => __('Comma separated relation and media field names.', 'morphic')],
         ];
@@ -266,6 +266,19 @@ final class OpenApi
             'patch' => ['tags' => $tag, 'summary' => __('Change some fields (send rev)', 'morphic'), 'requestBody' => ['required' => true] + $json(self::ref($write)), 'responses' => $ok(self::ref($node))],
             'delete' => ['tags' => $tag, 'summary' => __('Move to the bin', 'morphic'), 'parameters' => [['name' => 'rev', 'in' => 'query', 'required' => true, 'schema' => ['type' => 'integer']]], 'responses' => $ok(self::ref($node))],
         ];
+        $paths['/items/' . $type . '/bulk'] = ['post' => ['tags' => $tag, 'summary' => __('Delete, restore or purge many entries', 'morphic'),
+            'description' => __('Choose the entries with one of: ids (up to 100), "all": true, parent, where (field values or ranges answered by an index, as in queries) or q (search). Until next is null, call again with cursor set to next. where and q only delete. Purge needs an administrator.', 'morphic'),
+            'requestBody' => ['required' => true] + $json(['type' => 'object', 'required' => ['action'], 'properties' => [
+                'action' => ['type' => 'string', 'enum' => ['delete', 'restore', 'purge']],
+                'ids' => ['type' => 'array', 'maxItems' => 100, 'items' => ['type' => 'string']],
+                'all' => ['type' => 'boolean'],
+                'parent' => ['type' => ['string', 'null']],
+                'where' => ['type' => 'object'],
+                'q' => ['type' => 'string'],
+                'field' => ['type' => 'string'],
+                'cursor' => ['type' => 'string'],
+            ]]),
+            'responses' => $ok(['type' => 'object', 'properties' => ['done' => ['type' => 'integer'], 'failed' => ['type' => 'array', 'items' => ['type' => 'object']], 'next' => ['type' => ['string', 'null']]]])]];
         $paths['/items/' . $type . '/{id}/restore'] = ['parameters' => [$idParam], 'post' => ['tags' => $tag, 'summary' => __('Restore from the bin', 'morphic'),
             'requestBody' => $json(['type' => 'object', 'properties' => ['rev' => ['type' => 'integer']]]), 'responses' => $ok(self::ref($node))]];
         foreach ($manifest->indexes as $name => $index) {

@@ -8,8 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=n == 1 ? 0 : ((n == 0 || (n % 100 >= 2 && n "
-"% 100 <= 10)) ? 1 : ((n % 100 >= 11 && n % 100 <= 19) ? 2 : 3));\n"
+"Plural-Forms: nplurals=4; plural=n == 1 ? 0 : ((n == 0 || (n % 100 >= 2 && n % 100 <= 10)) ? 1 : ((n % 100 >= 11 && n % 100 <= 19) ? 2 : 3));\n"
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:22
 #, php-format
@@ -124,7 +123,8 @@ msgstr "ċavetta %s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
 msgid "Morphic: the stored languages are invalid, so the site locale is used."
-msgstr "Morphic: il-lingwi maħżuna mhumiex validi, għalhekk tintuża l-lokal tas-sit."
+msgstr ""
+"Morphic: il-lingwi maħżuna mhumiex validi, għalhekk tintuża l-lokal tas-sit."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
@@ -257,8 +257,8 @@ msgstr "agħżel posts, pages, users, tassonomija jew tip ta' post"
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:308
 msgid "attached models need a filterable, unique number field called wpId"
 msgstr ""
-"mudelli marbuta jeħtieġu qasam numeru li jista' jiġi ffiltrat u uniku "
-"msejjaħ wpId"
+"mudelli marbuta jeħtieġu qasam numeru li jista' jiġi ffiltrat u uniku msejjaħ"
+" wpId"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:314
 #, php-format
@@ -610,8 +610,8 @@ msgstr "%1$s %2$s.%3$s huwa %4$s"
 msgid ""
 "the model changed since you opened it; reload and apply your changes again"
 msgstr ""
-"il-mudell inbidel minn meta ftaħtu; erġa' agħmel tagħbija u applika l-"
-"bidliet tiegħek"
+"il-mudell inbidel minn meta ftaħtu; erġa' agħmel tagħbija u applika l-bidliet"
+" tiegħek"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Registry.php:204
 msgid "the kind of a type never changes"
@@ -1045,7 +1045,6 @@ msgstr "%1$s wieġeb %2$s għall-operazzjoni %3$s"
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-
 msgid "Interface language"
 msgstr "Lingwa tal-interface"
 
@@ -1063,3 +1062,94 @@ msgstr ""
 msgid "Save"
 msgstr "Iffranka"
 
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Aċċellera d-dejta ta' WordPress: oqsma personalizzati, mudelli tal-kontenut, "
+"dejta tal-plugins u backends tal-app f'tabelli indiċizzati, għal prestazzjoni"
+" li tiskala."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "indiċi kompost jeħtieġ valur eq għal kull qasam"
+
+msgid "a relation is sent under the relations key"
+msgstr "relation jintbagħat taħt iċ-ċavetta relations"
+
+msgid "a request key was used concurrently"
+msgstr "iċ-ċavetta tat-talba intużat fl-istess ħin"
+
+msgid "data must be an object"
+msgstr "data trid tkun oġġett"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq trid tkun valur jew lista ta' valuri"
+
+msgid "index kind is ordered or fulltext"
+msgstr "it-tip ta' indiċi huwa ordered jew fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "biss oqsma text u richtext jaċċettaw indiċi fulltext"
+
+msgid "rev must be a whole number"
+msgstr "rev trid tkun numru sħiħ"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr "il-mudell inbidel fl-istess ħin; erġa' tagħbi u erġa' pprova"
+
+msgid "this key is not a declared field"
+msgstr "din iċ-ċavetta mhijiex qasam iddikjarat"
+
+msgid "unknown language"
+msgstr "lingwa mhix magħrufa"
+
+msgid "within is scope or parent"
+msgstr "within hija scope jew parent"
+
+msgid "Next"
+msgstr "Li jmiss"
+
+msgid "Page %d"
+msgstr "Paġna %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Daqs tal-paġna. Iffissat fuq 20 f'Morphic; Morphic Pro jħalli s-sit "
+"jistabbilixxi d-daqs u l-massimu."
+
+msgid "Pages"
+msgstr "Paġni"
+
+msgid "Previous"
+msgstr "Ta' qabel"
+
+msgid "action must be delete, restore or purge"
+msgstr "action irid ikun delete, restore jew purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "ibgħat eżattament wieħed minn ids, all, parent, where jew q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr "where u q jagħżlu dħulijiet barra l-iskart; uża-hom biss għal delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids irid ikun lista ta' 1 sa 100 ID ta' dħul"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Ħassar, irkupra jew purge ħafna dħulijiet"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Agħżel id-dħulijiet b'wieħed minn: ids (sa 100), \"all\": true, parent, where"
+" (valuri ta' oqsma jew firxiet li jirrispondi l-indiċi, bħal fil-queries) jew"
+" q (tfittxija). Sakemm next ikun null, erġa' sejjaħ bil-cursor imqiegħed fuq "
+"next. where u q jaħdmu biss għal delete. Purge jeħtieġ amministratur."

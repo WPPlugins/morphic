@@ -15,6 +15,7 @@ final class Api
     private $can;
     private bool $media;
     private ?string $lang = null;
+    private array $grants = [];
 
     public function __construct(callable $can, bool $media)
     {
@@ -28,6 +29,7 @@ final class Api
     {
         $kind = $this->registry->kindOf($type);
         if ($kind !== null && !in_array($kind, Manifest::kinds(), true)) {
+            /* translators: 1: model name, 2: model kind */
             throw new Failure('pro_required', sprintf(__('%1$s is a %2$s model; it needs Morphic Pro', 'morphic'), $type, $kind));
         }
         $manifest = $this->registry->get($type);
@@ -38,21 +40,37 @@ final class Api
         return $manifest;
     }
 
+    private function allows(Manifest $manifest, string $action): bool
+    {
+        $key = $manifest->type . ':' . $action;
+        $this->grants[$key] ??= ($this->can)($manifest, $action);
+        return $this->grants[$key];
+    }
+
     private function full(Manifest $manifest): bool
     {
-        return ($this->can)($manifest, 'full');
+        return $this->allows($manifest, 'full');
     }
 
     private function hidden(Manifest $manifest, array $node): bool
     {
         $field = $manifest->publishField();
-        return $field !== null && ($node['data'][$field] ?? null) !== 'published' && !($this->can)($manifest, 'update');
+        return $field !== null && ($node['data'][$field] ?? null) !== 'published' && !$this->allows($manifest, 'update');
     }
 
     public function language(?string $lang): self
     {
         $this->lang = $lang !== null && $lang !== '' && $lang !== 'all' ? strtolower($lang) : $lang;
         return $this;
+    }
+
+    private function requestedLanguage($lang): string
+    {
+        $code = strtolower((string) $lang);
+        if ($code !== '' && $code !== 'all' && !in_array($code, Languages::codes(), true)) {
+            throw Failure::invalid('lang', 'invalid', __('unknown language', 'morphic'));
+        }
+        return (string) $lang;
     }
 
     private function translate(array $node): array
@@ -109,7 +127,7 @@ final class Api
         foreach ($wanted ? $this->store->getMany(array_keys($wanted)) : [] as $id => $other) {
             if ($this->registry->has($other['type'])) {
                 $otherManifest = $this->registry->get($other['type']);
-                if (($this->can)($otherManifest, 'read') && !$this->hidden($otherManifest, $other)) {
+                if ($this->allows($otherManifest, 'read') && !$this->hidden($otherManifest, $other)) {
                     $visible[$id] = true;
                     if ($wanted[$id]) {
                         $related[$id] = $this->translate(Access::shape($otherManifest, $other, $this->full($otherManifest)));
@@ -185,7 +203,7 @@ final class Api
     {
         $manifest = $this->manifest($type, 'read');
         if (array_key_exists('lang', $q)) {
-            $this->language((string) $q['lang']);
+            $this->language($this->requestedLanguage($q['lang']));
         }
         $bin = !empty($q['bin']);
         if ($bin && !($this->can)($manifest, 'delete')) {
@@ -211,7 +229,7 @@ final class Api
             return ['items' => $this->shapeMany($single, [], false), 'next' => null];
         }
         if (array_key_exists('lang', $q)) {
-            $this->language((string) $q['lang']);
+            $this->language($this->requestedLanguage($q['lang']));
         }
         $field = $manifest->publishField();
         if ($field !== null && !($this->can)($manifest, 'update') && !array_key_exists('parent', $q) && empty($q['bin'])) {
@@ -236,11 +254,26 @@ final class Api
         return ['items' => $this->shapeMany($page['items'], $expand, !empty($q['relations']) || $expand), 'next' => $page['next']];
     }
 
+    private function equality(Manifest $manifest, string $index, $eq): array
+    {
+        if (is_array($eq)) {
+            return $eq;
+        }
+        if (!is_scalar($eq)) {
+            throw Failure::invalid('eq', 'invalid', __('eq must be a value or a list of values', 'morphic'));
+        }
+        $fields = $manifest->indexes[$index]['fields'] ?? [];
+        if (count($fields) !== 1) {
+            throw Failure::invalid('eq', 'invalid', __('a composite index needs an eq value for each field', 'morphic'));
+        }
+        return [$fields[0][0] => $eq];
+    }
+
     public function find(string $type, string $index, array $q): array
     {
         $manifest = $this->manifest($type, 'read');
         if (array_key_exists('lang', $q)) {
-            $this->language((string) $q['lang']);
+            $this->language($this->requestedLanguage($q['lang']));
         }
         $range = [];
         foreach (['gt', 'gte', 'lt', 'lte'] as $op) {
@@ -248,7 +281,7 @@ final class Api
                 $range[$op] = $q[$op];
             }
         }
-        $page = $this->store->find($type, $index, is_array($q['eq'] ?? null) ? $q['eq'] : [], $range, $q['cursor'] ?? null, $q['limit'] ?? null, !empty($q['reverse']));
+        $page = $this->store->find($type, $index, $this->equality($manifest, $index, $q['eq'] ?? []), $range, $q['cursor'] ?? null, $q['limit'] ?? null, !empty($q['reverse']));
         $ordered = $page['items'];
         $ordered = array_values(array_filter($ordered, fn ($n) => !$this->hidden($manifest, $n)));
         $expand = self::words($q['expand'] ?? '');
@@ -259,7 +292,7 @@ final class Api
     {
         $manifest = $this->manifest($type, 'read');
         if (array_key_exists('lang', $q)) {
-            $this->language((string) $q['lang']);
+            $this->language($this->requestedLanguage($q['lang']));
         }
         $values = $q;
         unset($values['within'], $values['expand']);
@@ -304,6 +337,73 @@ final class Api
         return $page;
     }
 
+    public function bulk(string $type, array $q, float $deadline, ?string $actor): array
+    {
+        $action = $q['action'] ?? null;
+        if (!in_array($action, ['delete', 'restore', 'purge'], true)) {
+            throw Failure::invalid('action', 'invalid', __('action must be delete, restore or purge', 'morphic'));
+        }
+        $manifest = $this->manifest($type, 'delete');
+        $modes = array_values(array_intersect(['ids', 'all', 'parent', 'where', 'q'], array_keys($q)));
+        if (count($modes) !== 1 || ($modes[0] === 'all' && $q['all'] !== true)) {
+            throw Failure::invalid('ids', 'required', __('send exactly one of ids, all, parent, where or q', 'morphic'));
+        }
+        $mode = $modes[0];
+        $bin = $action !== 'delete';
+        if ($bin && in_array($mode, ['where', 'q'], true)) {
+            throw Failure::invalid($mode, 'invalid', __('where and q select entries outside the bin; use them only to delete', 'morphic'));
+        }
+        if ($mode === 'ids') {
+            $ids = $q['ids'];
+            if (!is_array($ids) || !$ids || count($ids) > 100 || array_values($ids) !== $ids || array_filter($ids, 'is_string') !== $ids) {
+                throw Failure::invalid('ids', 'invalid', __('ids must be a list of 1 to 100 entry ids', 'morphic'));
+            }
+            $visible = [];
+            foreach ($this->store->getMany($ids, true) as $node) {
+                if ($node['type'] === $type && !$this->hidden($manifest, $node)) {
+                    $visible[$node['id']] = true;
+                }
+            }
+            $failed = [];
+            foreach (array_diff($ids, array_keys($visible)) as $id) {
+                $failed[] = ['id' => $id] + Failure::notFound($type . ' ' . $id)->body();
+            }
+            $result = $this->store->bulk($type, $action, array_keys($visible), $actor);
+            return ['done' => $result['done'], 'failed' => array_merge($failed, $result['failed']), 'next' => null];
+        }
+        $plan = null;
+        if ($mode === 'where') {
+            $plan = is_array($q['where']) && $q['where'] ? Query::plan($manifest, $q['where']) : null;
+            if ($plan === null) {
+                /* translators: %s: content type name */
+                throw Failure::invalid('where', 'no_access_path', sprintf(__('no index of %s answers this query; add a filter for these fields', 'morphic'), $type));
+            }
+        }
+        $text = $mode === 'q' && is_scalar($q['q']) ? trim((string) $q['q']) : '';
+        if ($mode === 'q' && $text === '') {
+            throw Failure::invalid('q', 'required', __('search needs q', 'morphic'));
+        }
+        $field = isset($q['field']) && is_string($q['field']) && $q['field'] !== '' ? $q['field'] : null;
+        $parent = $mode === 'parent' && $q['parent'] !== null && $q['parent'] !== '' ? (string) $q['parent'] : null;
+        $cursor = $mode !== 'q' && isset($q['cursor']) && $q['cursor'] !== '' ? (string) $q['cursor'] : null;
+        $done = 0;
+        $failed = [];
+        do {
+            $page = match ($mode) {
+                'all' => $this->store->byType($type, $cursor, 100, $bin),
+                'parent' => $this->store->children($parent, $type, $cursor, 100, $bin),
+                'where' => $this->store->find($type, $plan['index'], $plan['eq'], $plan['range'], $cursor, 100, false),
+                'q' => ['items' => array_column($this->store->search($type, $field, $text, 100), 'node'), 'next' => null],
+            };
+            $ids = array_column(array_filter($page['items'], fn ($n) => !$this->hidden($manifest, $n)), 'id');
+            $result = $this->store->bulk($type, $action, $ids, $actor);
+            $done += $result['done'];
+            $failed = array_slice(array_merge($failed, $result['failed']), 0, 100);
+            $cursor = $mode === 'q' ? ($result['done'] > 0 ? 'more' : null) : $page['next'];
+        } while ($cursor !== null && microtime(true) < $deadline);
+        return ['done' => $done, 'failed' => $failed, 'next' => $cursor];
+    }
+
     public function search(string $type, array $q): array
     {
         $manifest = $this->manifest($type, 'read');
@@ -313,7 +413,7 @@ final class Api
             }
         }
         if (array_key_exists('lang', $q)) {
-            $this->language((string) $q['lang']);
+            $this->language($this->requestedLanguage($q['lang']));
         }
         $query = trim((string) ($q['q'] ?? ''));
         if ($query === '') {
@@ -323,8 +423,9 @@ final class Api
         $ordered = array_column($hits, 'node');
         $ordered = array_values(array_filter($ordered, fn ($n) => !$this->hidden($manifest, $n)));
         $shaped = $this->shapeMany($ordered, self::words($q['expand'] ?? ''), false);
+        $scores = array_column($hits, 'score', 'id');
         foreach ($shaped as $i => $node) {
-            $shaped[$i]['score'] = $hits[array_search($node['id'], array_column($hits, 'id'), true)]['score'];
+            $shaped[$i]['score'] = $scores[$node['id']];
         }
         return ['items' => $shaped, 'next' => null];
     }

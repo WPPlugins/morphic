@@ -16,9 +16,9 @@ msgid ""
 "Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. "
 "Ask your host to switch to PHP 8.0 or newer."
 msgstr ""
-"Η Morphic απαιτεί PHP 8.0 ή νεότερη έκδοση. Αυτός ο ιστότοπος εκτελεί PHP "
-"%s, γι' αυτό η Morphic είναι σε παύση. Ζητήστε από τον πάροχο φιλοξενίας σας "
-"να μεταβεί σε PHP 8.0 ή νεότερη έκδοση."
+"Η Morphic απαιτεί PHP 8.0 ή νεότερη έκδοση. Αυτός ο ιστότοπος εκτελεί PHP %s,"
+" γι' αυτό η Morphic είναι σε παύση. Ζητήστε από τον πάροχο φιλοξενίας σας να "
+"μεταβεί σε PHP 8.0 ή νεότερη έκδοση."
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
@@ -66,7 +66,8 @@ msgstr "Τα πεδία της Morphic δεν αποθηκεύτηκαν: %s"
 #: /Users/bogdan/projects/datacms/morphic/src/Attach.php:262
 #, php-format
 msgid "%s needs a valid email address, for example name@example.com"
-msgstr "Το %s χρειάζεται έγκυρη διεύθυνση email, για παράδειγμα name@example.com"
+msgstr ""
+"Το %s χρειάζεται έγκυρη διεύθυνση email, για παράδειγμα name@example.com"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Attach.php:338
 msgid "you may not see the fields attached to this item"
@@ -124,7 +125,9 @@ msgstr "κλειδί %s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
 msgid "Morphic: the stored languages are invalid, so the site locale is used."
-msgstr "Morphic: οι αποθηκευμένες γλώσσες δεν είναι έγκυρες, οπότε χρησιμοποιείται η γλώσσα του ιστοτόπου."
+msgstr ""
+"Morphic: οι αποθηκευμένες γλώσσες δεν είναι έγκυρες, οπότε χρησιμοποιείται η "
+"γλώσσα του ιστοτόπου."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
@@ -261,8 +264,8 @@ msgstr "επιλέξτε άρθρα, σελίδες, χρήστες, μια τα
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:308
 msgid "attached models need a filterable, unique number field called wpId"
 msgstr ""
-"τα συνδεδεμένα μοντέλα χρειάζονται ένα φιλτράρισμα, μοναδικό πεδίο αριθμού "
-"με όνομα wpId"
+"τα συνδεδεμένα μοντέλα χρειάζονται ένα φιλτράρισμα, μοναδικό πεδίο αριθμού με"
+" όνομα wpId"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:314
 #, php-format
@@ -431,8 +434,8 @@ msgstr "ο τύπος άρθρου %s δεν μπορεί να εισαχθεί"
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:299
 msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
 msgstr ""
-"το μοντέλο πρέπει να ξεκινά με γράμμα και να χρησιμοποιεί μόνο a-z, 0-9 και "
-"_ (έως 64)"
+"το μοντέλο πρέπει να ξεκινά με γράμμα και να χρησιμοποιεί μόνο a-z, 0-9 και _"
+" (έως 64)"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:303
 #, php-format
@@ -462,8 +465,8 @@ msgid ""
 "compare-and-swap on rev; send the rev you read."
 msgstr ""
 "Δημιουργείται από το Morphic με βάση τα μοντέλα περιεχομένου αυτού του "
-"ιστότοπου. Οι εγγραφές γίνονται με compare-and-swap βάσει του rev· στείλτε "
-"το rev που διαβάσατε."
+"ιστότοπου. Οι εγγραφές γίνονται με compare-and-swap βάσει του rev· στείλτε το"
+" rev που διαβάσατε."
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:69
 msgid "WordPress username and an application password."
@@ -483,8 +486,8 @@ msgstr ""
 msgid ""
 "Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
 msgstr ""
-"Αναγνωριστικό συνημμένου της βιβλιοθήκης πολυμέσων. Προσθέστε ?"
-"expand=<field> για url, μεγέθη και κείμενο alt."
+"Αναγνωριστικό συνημμένου της βιβλιοθήκης πολυμέσων. Προσθέστε ?expand=<field>"
+" για url, μεγέθη και κείμενο alt."
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:164
 #, php-format
@@ -791,8 +794,8 @@ msgstr "Το %1$s είναι στο rev %2$s, όχι %3$s"
 #, php-format
 msgid "a %s stays under its partition root; set partition self to move it"
 msgstr ""
-"Το %s παραμένει κάτω από τη ρίζα του διαμερίσματός του· ορίστε partition "
-"self για να το μετακινήσετε"
+"Το %s παραμένει κάτω από τη ρίζα του διαμερίσματός του· ορίστε partition self"
+" για να το μετακινήσετε"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Store.php:706
 msgid "a node cannot be its own parent"
@@ -897,7 +900,8 @@ msgstr "οι μεταφράσεις είναι αντικείμενο με κλ�
 #: /Users/bogdan/projects/datacms/morphic/src/Validator.php:115
 #, php-format
 msgid "%s is the default language. Enter its values in the main fields."
-msgstr "Το %s είναι η προεπιλεγμένη γλώσσα. Εισαγάγετε τις τιμές της στα κύρια πεδία."
+msgstr ""
+"Το %s είναι η προεπιλεγμένη γλώσσα. Εισαγάγετε τις τιμές της στα κύρια πεδία."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Validator.php:119
 #, php-format
@@ -1065,7 +1069,6 @@ msgstr "Το %1$s απάντησε %2$s για τη λειτουργία %3$s"
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-
 msgid "Interface language"
 msgstr "Γλώσσα διεπαφής"
 
@@ -1083,3 +1086,96 @@ msgstr ""
 msgid "Save"
 msgstr "Αποθήκευση"
 
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Επιταχύνετε τα δεδομένα του WordPress: προσαρμοσμένα πεδία, μοντέλα "
+"περιεχομένου, δεδομένα πρόσθετων και backends εφαρμογών σε ευρετηριασμένους "
+"πίνακες, για απόδοση που κλιμακώνεται."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "ένα σύνθετο ευρετήριο χρειάζεται μια τιμή eq για κάθε πεδίο"
+
+msgid "a relation is sent under the relations key"
+msgstr "μια σχέση αποστέλλεται με το κλειδί relations"
+
+msgid "a request key was used concurrently"
+msgstr "ένα κλειδί αιτήματος χρησιμοποιήθηκε ταυτόχρονα"
+
+msgid "data must be an object"
+msgstr "το data πρέπει να είναι αντικείμενο"
+
+msgid "eq must be a value or a list of values"
+msgstr "το eq πρέπει να είναι τιμή ή λίστα τιμών"
+
+msgid "index kind is ordered or fulltext"
+msgstr "ο τύπος ευρετηρίου είναι ordered ή fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "μόνο τα πεδία text και richtext δέχονται ευρετήριο fulltext"
+
+msgid "rev must be a whole number"
+msgstr "το rev πρέπει να είναι ακέραιος"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr "το μοντέλο άλλαξε ταυτόχρονα· φορτώστε ξανά και δοκιμάστε πάλι"
+
+msgid "this key is not a declared field"
+msgstr "αυτό το κλειδί δεν είναι δηλωμένο πεδίο"
+
+msgid "unknown language"
+msgstr "άγνωστη γλώσσα"
+
+msgid "within is scope or parent"
+msgstr "το within είναι scope ή parent"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+msgid "Page %d"
+msgstr "Σελίδα %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Μέγεθος σελίδας. Σταθερό στο 20 στο Morphic· το Morphic Pro επιτρέπει στον "
+"ιστότοπο να ορίσει το μέγεθος και το μέγιστο."
+
+msgid "Pages"
+msgstr "Σελίδες"
+
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+msgid "action must be delete, restore or purge"
+msgstr "το action πρέπει να είναι delete, restore ή purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "στείλτε ακριβώς ένα από τα: ids, all, parent, where ή q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr ""
+"τα where και q επιλέγουν εγγραφές εκτός του κάδου· χρησιμοποιήστε τα μόνο για"
+" delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "το ids πρέπει να είναι λίστα με 1 έως 100 αναγνωριστικά εγγραφών"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Delete, restore ή purge πολλών εγγραφών"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Επιλέξτε τις εγγραφές με ένα από: ids (έως 100), \"all\": true, parent, where"
+" (τιμές πεδίων ή εύρη που εξυπηρετούνται από ευρετήριο, όπως στα ερωτήματα) ή"
+" q (αναζήτηση). Όσο το next είναι null, καλέστε ξανά με cursor ίσο με next. "
+"Τα where και q μόνο για delete. Το purge απαιτεί διαχειριστή."

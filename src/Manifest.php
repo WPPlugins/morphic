@@ -136,7 +136,7 @@ final class Manifest
             $this->unique[$name] = [
                 'name' => $name,
                 'fields' => array_values($list),
-                'within' => ($entry['within'] ?? 'scope') === 'parent' ? 'parent' : 'scope',
+                'within' => $entry['within'] ?? 'scope',
             ];
         }
     }
@@ -270,6 +270,9 @@ final class Manifest
             throw Failure::invalid('fields', 'derived_limit', sprintf(__('at most %d fulltext fields', 'morphic'), self::LIMITS['derived']));
         }
         foreach ($this->unique as $name => $rule) {
+            if (!in_array($rule['within'], ['scope', 'parent'], true)) {
+                throw Failure::invalid('unique.' . $name . '.within', 'enum', __('within is scope or parent', 'morphic'));
+            }
             foreach ($rule['fields'] as $field) {
                 if (!isset($this->fields[$field]) && !isset(self::SYSTEM[$field])) {
                     /* translators: 1: field name, 2: type name */
@@ -422,6 +425,15 @@ final class Manifest
             }
             if (isset($field['secret']) && !in_array($kind, ['text'], true)) {
                 throw Failure::invalid($at . '.secret', 'kind', __('only text fields can be secret', 'morphic'));
+            }
+            if (isset($field['index']) && is_array($field['index'])) {
+                $indexKind = $field['index']['kind'] ?? 'ordered';
+                if (!in_array($indexKind, ['ordered', 'fulltext'], true)) {
+                    throw Failure::invalid($at . '.index.kind', 'enum', __('index kind is ordered or fulltext', 'morphic'));
+                }
+                if ($indexKind === 'fulltext' && !in_array($kind, ['text', 'richtext'], true)) {
+                    throw Failure::invalid($at . '.index.kind', 'kind', __('only text and richtext fields take a fulltext index', 'morphic'));
+                }
             }
             if (isset($field['secret']) && $depth > 0) {
                 throw Failure::invalid($at . '.secret', 'depth', __('only top-level fields can be secret', 'morphic'));

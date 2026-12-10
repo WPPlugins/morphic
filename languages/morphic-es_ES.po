@@ -66,7 +66,8 @@ msgstr "Los campos de Morphic no se guardaron: %s"
 #: /Users/bogdan/projects/datacms/morphic/src/Attach.php:262
 #, php-format
 msgid "%s needs a valid email address, for example name@example.com"
-msgstr "%s necesita una dirección de correo válida, por ejemplo name@example.com"
+msgstr ""
+"%s necesita una dirección de correo válida, por ejemplo name@example.com"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Attach.php:338
 msgid "you may not see the fields attached to this item"
@@ -123,7 +124,9 @@ msgstr "clave %s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
 msgid "Morphic: the stored languages are invalid, so the site locale is used."
-msgstr "Morphic: los idiomas guardados no son válidos, así que se usa el idioma del sitio."
+msgstr ""
+"Morphic: los idiomas guardados no son válidos, así que se usa el idioma del "
+"sitio."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
@@ -475,8 +478,8 @@ msgstr ""
 msgid ""
 "Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
 msgstr ""
-"Id del adjunto de la biblioteca de medios. Añade ?expand=<field> para "
-"obtener la URL, los tamaños y el texto alternativo."
+"Id del adjunto de la biblioteca de medios. Añade ?expand=<field> para obtener"
+" la URL, los tamaños y el texto alternativo."
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:164
 #, php-format
@@ -887,7 +890,9 @@ msgstr "las traducciones son un objeto con clave por código de idioma"
 #: /Users/bogdan/projects/datacms/morphic/src/Validator.php:115
 #, php-format
 msgid "%s is the default language. Enter its values in the main fields."
-msgstr "%s es el idioma predeterminado. Introduce sus valores en los campos principales."
+msgstr ""
+"%s es el idioma predeterminado. Introduce sus valores en los campos "
+"principales."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Validator.php:119
 #, php-format
@@ -1053,7 +1058,6 @@ msgstr "%1$s respondió %2$s para la operación %3$s"
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-
 msgid "Interface language"
 msgstr "Idioma de la interfaz"
 
@@ -1071,3 +1075,96 @@ msgstr ""
 msgid "Save"
 msgstr "Guardar"
 
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Acelera los datos de WordPress: campos personalizados, modelos de contenido, "
+"datos de plugins y backends de apps en tablas indexadas, para un rendimiento "
+"que escala."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "un índice compuesto necesita un valor eq para cada campo"
+
+msgid "a relation is sent under the relations key"
+msgstr "una relación se envía con la clave relations"
+
+msgid "a request key was used concurrently"
+msgstr "una clave de solicitud se usó al mismo tiempo"
+
+msgid "data must be an object"
+msgstr "data debe ser un objeto"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq debe ser un valor o una lista de valores"
+
+msgid "index kind is ordered or fulltext"
+msgstr "el tipo de índice es ordered o fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "solo los campos text y richtext admiten un índice fulltext"
+
+msgid "rev must be a whole number"
+msgstr "rev debe ser un número entero"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr "el modelo se cambió al mismo tiempo; recarga y vuelve a intentarlo"
+
+msgid "this key is not a declared field"
+msgstr "esta clave no es un campo declarado"
+
+msgid "unknown language"
+msgstr "idioma desconocido"
+
+msgid "within is scope or parent"
+msgstr "within es scope o parent"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Page %d"
+msgstr "Página %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Tamaño de página. Fijo en 20 en Morphic; Morphic Pro permite al sitio definir"
+" el tamaño y el máximo."
+
+msgid "Pages"
+msgstr "Páginas"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "action must be delete, restore or purge"
+msgstr "action debe ser delete, restore o purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "envía exactamente uno de: ids, all, parent, where o q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr ""
+"where y q seleccionan entradas fuera de la papelera; úsalos solo para delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids debe ser una lista de 1 a 100 ids de entradas"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Delete, restore o purge de muchas entradas"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Elige las entradas con una de estas opciones: ids (hasta 100), \"all\": true,"
+" parent, where (valores de campos o rangos que responde un índice, como en "
+"las consultas) o q (búsqueda). Mientras next sea null, vuelve a llamar con "
+"cursor establecido en next. where y q solo sirven para delete. Purge requiere"
+" un administrador."

@@ -13,12 +13,12 @@ msgstr ""
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:22
 #, php-format
 msgid ""
-"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused."
-" Ask your host to switch to PHP 8.0 or newer."
+"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. "
+"Ask your host to switch to PHP 8.0 or newer."
 msgstr ""
-"Morphic изисква PHP 8.0 или по-нова версия. Този сайт използва PHP %s, "
-"затова Morphic е спрян. Помолете хостинг доставчика си да премине на PHP 8.0"
-" или по-нова версия."
+"Morphic изисква PHP 8.0 или по-нова версия. Този сайт използва PHP %s, затова"
+" Morphic е спрян. Помолете хостинг доставчика си да премине на PHP 8.0 или "
+"по-нова версия."
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
@@ -100,8 +100,8 @@ msgid ""
 "No filter of %1$s matches this list. Turn on \"Filter by this field\" for: "
 "%2$s"
 msgstr ""
-"Никой филтър от %1$s не отговаря на този списък. Включете „Филтриране по "
-"това поле“ за: %2$s"
+"Никой филтър от %1$s не отговаря на този списък. Включете „Филтриране по това"
+" поле“ за: %2$s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:433
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:238
@@ -207,8 +207,8 @@ msgstr "съставният индекс има от 2 до 4 полета"
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:249
 msgid "only text, number, bool, time, enum, id and media are indexable"
 msgstr ""
-"само текст, число, булева стойност, време, изброяване, идентификатор и медия"
-" могат да се индексират"
+"само текст, число, булева стойност, време, изброяване, идентификатор и медия "
+"могат да се индексират"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:253
 #, php-format
@@ -322,8 +322,7 @@ msgstr "изброяването изброява стойностите си"
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:378
 msgid "choose what this field links to: posts, pages, users or terms"
 msgstr ""
-"изберете към какво сочи полето: публикации, страници, потребители или "
-"термини"
+"изберете към какво сочи полето: публикации, страници, потребители или термини"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:381
 msgid "a field that links to several items cannot be a filter"
@@ -447,8 +446,7 @@ msgstr "20 с %1$s = %2$s"
 #, php-format
 msgid "no index of %s answers this query; add a filter for these fields"
 msgstr ""
-"никой индекс на %s не отговаря на тази заявка; добавете филтър за тези "
-"полета"
+"никой индекс на %s не отговаря на тази заявка; добавете филтър за тези полета"
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:61
 #, php-format
@@ -478,8 +476,7 @@ msgstr "Unix време в милисекунди (при запис се при
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:157
 msgid ""
-"Media library attachment id. Add ?expand=<field> for url, sizes and alt "
-"text."
+"Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
 msgstr ""
 "Идентификатор на прикачения файл от медийната библиотека. Добавете "
 "?expand=<field> за url, размери и алтернативен текст."
@@ -1075,3 +1072,95 @@ msgstr ""
 
 msgid "Save"
 msgstr "Запазване"
+
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Ускорете данните в WordPress: персонални полета, модели на съдържание, данни "
+"от добавки и бекенди на приложения в индексирани таблици за производителност,"
+" която расте с мащаба."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "съставният индекс изисква стойност eq за всяко поле"
+
+msgid "a relation is sent under the relations key"
+msgstr "връзката се изпраща под ключа relations"
+
+msgid "a request key was used concurrently"
+msgstr "ключът на заявката беше използван едновременно"
+
+msgid "data must be an object"
+msgstr "data трябва да е обект"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq трябва да е стойност или списък от стойности"
+
+msgid "index kind is ordered or fulltext"
+msgstr "видът индекс е ordered или fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "само полетата text и richtext могат да имат fulltext индекс"
+
+msgid "rev must be a whole number"
+msgstr "rev трябва да е цяло число"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr "моделът беше променен едновременно; презаредете и опитайте отново"
+
+msgid "this key is not a declared field"
+msgstr "този ключ не е деклариран като поле"
+
+msgid "unknown language"
+msgstr "непознат език"
+
+msgid "within is scope or parent"
+msgstr "within е scope или parent"
+
+msgid "Next"
+msgstr "Напред"
+
+msgid "Page %d"
+msgstr "Страница %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Размер на страницата. Фиксиран на 20 в Morphic; Morphic Pro позволява на "
+"сайта да зададе размера и максимума."
+
+msgid "Pages"
+msgstr "Страници"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "action must be delete, restore or purge"
+msgstr "action трябва да е delete, restore или purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "изпратете точно едно от: ids, all, parent, where или q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr "where и q избират записи извън кошчето; използвайте ги само за delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids трябва да е списък от 1 до 100 ID на записи"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Delete, restore или purge на много записи"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Изберете записите с едно от: ids (до 100), \"all\": true, parent, where "
+"(стойности на полета или диапазони, обслужвани от индекс, както в заявките) "
+"или q (търсене). Докато next е null, извикайте отново с cursor, зададен на "
+"next. where и q само за delete. Purge изисква администратор."

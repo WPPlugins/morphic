@@ -8,8 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : ((n % 10 >= 2 && n % 10 <= 4 "
-"&& (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2);\n"
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:22
 #, php-format
@@ -123,7 +122,8 @@ msgstr "klucz %s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
 msgid "Morphic: the stored languages are invalid, so the site locale is used."
-msgstr "Morphic: zapisane języki są nieprawidłowe, więc używany jest język witryny."
+msgstr ""
+"Morphic: zapisane języki są nieprawidłowe, więc używany jest język witryny."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
@@ -1048,7 +1048,6 @@ msgstr "%1$s odpowiedział %2$s na operację %3$s"
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-
 msgid "Interface language"
 msgstr "Język interfejsu"
 
@@ -1065,3 +1064,96 @@ msgstr ""
 msgid "Save"
 msgstr "Zapisz"
 
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Przyspiesz dane WordPress: pola niestandardowe, modele treści, dane wtyczek i"
+" zaplecza aplikacji w indeksowanych tabelach, dla wydajności, która się "
+"skaluje."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "indeks złożony wymaga wartości eq dla każdego pola"
+
+msgid "a relation is sent under the relations key"
+msgstr "relacja jest wysyłana pod kluczem relations"
+
+msgid "a request key was used concurrently"
+msgstr "klucz żądania został użyty równocześnie"
+
+msgid "data must be an object"
+msgstr "data musi być obiektem"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq musi być wartością lub listą wartości"
+
+msgid "index kind is ordered or fulltext"
+msgstr "rodzaj indeksu to ordered lub fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "indeks fulltext mogą mieć tylko pola text i richtext"
+
+msgid "rev must be a whole number"
+msgstr "rev musi być liczbą całkowitą"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr ""
+"model został zmieniony w tym samym czasie; załaduj ponownie i spróbuj jeszcze"
+" raz"
+
+msgid "this key is not a declared field"
+msgstr "ten klucz nie jest zadeklarowanym polem"
+
+msgid "unknown language"
+msgstr "nieznany język"
+
+msgid "within is scope or parent"
+msgstr "within to scope lub parent"
+
+msgid "Next"
+msgstr "Dalej"
+
+msgid "Page %d"
+msgstr "Strona %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Rozmiar strony. Stały na 20 w Morphic; Morphic Pro pozwala witrynie ustawić "
+"rozmiar i maksimum."
+
+msgid "Pages"
+msgstr "Strony"
+
+msgid "Previous"
+msgstr "Wstecz"
+
+msgid "action must be delete, restore or purge"
+msgstr "action musi być delete, restore lub purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "wyślij dokładnie jedno z: ids, all, parent, where lub q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr "where i q wybierają wpisy spoza kosza; używaj ich tylko do delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids musi być listą od 1 do 100 identyfikatorów wpisów"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Usuwanie, przywracanie lub purge wielu wpisów"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Wybierz wpisy jednym z: ids (do 100), \"all\": true, parent, where (wartości "
+"pól lub zakresy obsługiwane przez indeks, jak w zapytaniach) lub q "
+"(wyszukiwanie). Dopóki next ma wartość null, wywołuj ponownie z cursor "
+"ustawionym na next. where i q tylko do delete. Purge wymaga administratora."

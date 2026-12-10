@@ -248,9 +248,10 @@ final class Migrate
         $components = [];
         $map = [];
         foreach (self::acfGroups($postType) as $f) {
-            $key = self::fieldKey($f['name']);
-            if (array_key_exists($key, $fields)) {
-                continue;
+            $base = self::fieldKey($f['name']);
+            $key = $base;
+            for ($n = 1; array_key_exists($key, $fields); $n++) {
+                $key = $base . 'Field' . ($n > 1 ? $n : '');
             }
             $def = self::mapField($f, $model, $components);
             if ($def === null) {

@@ -113,7 +113,7 @@ final class Pages
                     self::$entry = $page['items'][0] ?? null;
                 }
             } else {
-                $per = max(1, min(100, (int) get_option('posts_per_page', 10)));
+                $per = Paging::size($type, null, 'archive');
                 $number = max(1, (int) get_query_var('morphic_page'));
                 $cursor = null;
                 $page = ['items' => [], 'next' => null];
@@ -129,14 +129,11 @@ final class Pages
                 self::$number = $number;
             }
         } catch (Failure) {
-            self::$entry = null;
-            self::$list = null;
+            self::notFound();
+            return;
         }
-        global $wp_query;
         if (($slug !== '' && self::$entry === null) || (self::$list !== null && self::$list['items'] === [] && self::$number > 1)) {
-            self::$list = null;
-            $wp_query->set_404();
-            status_header(404);
+            self::notFound();
             return;
         }
         if (self::$entry === null && self::$list === null) {
@@ -148,6 +145,15 @@ final class Pages
         } else {
             Theme::archive($type, self::$list['items'], self::$number, self::$list['next'] !== null);
         }
+    }
+
+    private static function notFound(): void
+    {
+        global $wp_query;
+        self::$entry = null;
+        self::$list = null;
+        $wp_query->set_404();
+        status_header(404);
     }
 
     public static function current(): ?array

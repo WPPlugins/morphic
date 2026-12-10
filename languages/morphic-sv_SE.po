@@ -13,8 +13,8 @@ msgstr ""
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:22
 #, php-format
 msgid ""
-"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused."
-" Ask your host to switch to PHP 8.0 or newer."
+"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. "
+"Ask your host to switch to PHP 8.0 or newer."
 msgstr ""
 "Morphic kräver PHP 8.0 eller nyare. Den här webbplatsen kör PHP %s, så "
 "Morphic är pausat. Be din webbhotellleverantör att byta till PHP 8.0 eller "
@@ -101,8 +101,8 @@ msgid ""
 "No filter of %1$s matches this list. Turn on \"Filter by this field\" for: "
 "%2$s"
 msgstr ""
-"Inget filter för %1$s matchar den här listan. Aktivera \"Filtrera efter "
-"detta fält\" för: %2$s"
+"Inget filter för %1$s matchar den här listan. Aktivera \"Filtrera efter detta"
+" fält\" för: %2$s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:433
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:238
@@ -470,8 +470,7 @@ msgstr "Unixtid i millisekunder (ISO 8601-strängar accepteras vid skrivning)."
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:157
 msgid ""
-"Media library attachment id. Add ?expand=<field> for url, sizes and alt "
-"text."
+"Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
 msgstr ""
 "Id för bilagan i mediebiblioteket. Lägg till ?expand=<field> för url, "
 "storlekar och alt-text."
@@ -492,8 +491,7 @@ msgstr "Krävs vid uppdatering: den rev du läste."
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:239
 msgid "Idempotency key; a repeat returns the first result."
-msgstr ""
-"Idempotensnyckel; ett upprepat anrop returnerar det första resultatet."
+msgstr "Idempotensnyckel; ett upprepat anrop returnerar det första resultatet."
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:244
 msgid "OK"
@@ -1063,3 +1061,95 @@ msgstr "Ändrar språket i Morphics adminskärmar bara för din användare."
 
 msgid "Save"
 msgstr "Spara"
+
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Snabba upp WordPress-data: anpassade fält, innehållsmodeller, plugin-data och"
+" appbackends i indexerade tabeller, för prestanda som skalar."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "ett sammansatt index kräver ett eq-värde för varje fält"
+
+msgid "a relation is sent under the relations key"
+msgstr "en relation skickas under nyckeln relations"
+
+msgid "a request key was used concurrently"
+msgstr "en begäransnyckel användes samtidigt"
+
+msgid "data must be an object"
+msgstr "data måste vara ett objekt"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq måste vara ett värde eller en lista med värden"
+
+msgid "index kind is ordered or fulltext"
+msgstr "indextypen är ordered eller fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "endast fälten text och richtext kan använda ett fulltext-index"
+
+msgid "rev must be a whole number"
+msgstr "rev måste vara ett heltal"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr "modellen ändrades samtidigt; ladda om och försök igen"
+
+msgid "this key is not a declared field"
+msgstr "den här nyckeln är inte ett deklarerat fält"
+
+msgid "unknown language"
+msgstr "okänt språk"
+
+msgid "within is scope or parent"
+msgstr "within är scope eller parent"
+
+msgid "Next"
+msgstr "Nästa"
+
+msgid "Page %d"
+msgstr "Sida %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Sidstorlek. Fast på 20 i Morphic; med Morphic Pro väljer webbplatsen storlek "
+"och maximum."
+
+msgid "Pages"
+msgstr "Sidor"
+
+msgid "Previous"
+msgstr "Föregående"
+
+msgid "action must be delete, restore or purge"
+msgstr "action måste vara delete, restore eller purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "skicka exakt en av: ids, all, parent, where eller q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr ""
+"where och q väljer poster utanför papperskorgen; använd dem bara för delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids måste vara en lista med 1 till 100 post-ids"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Delete, restore eller purge flera poster"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Välj posterna med ett av: ids (upp till 100), \"all\": true, parent, where "
+"(fältvärden eller intervall som besvaras av ett index, som i frågor) eller q "
+"(sök). Tills next är null, anropa igen med cursor satt till next. where och q"
+" används bara för delete. Purge kräver en administratör."

@@ -23,7 +23,13 @@ final class Morphic
             }
         }
 
-        return Registry::instance()->save($manifest, [])->raw;
+        $saved = Registry::instance()->save($manifest, [])->raw;
+
+        if (array_key_exists($type, Pages::routes())) {
+            update_option(Pages::FLUSH, 1, true);
+        }
+
+        return $saved;
     }
 
     public static function model(string $type): ?array
@@ -154,6 +160,11 @@ final class Morphic
     public static function restore(string $id, int $rev): array
     {
         return Store::instance()->restore($id, $rev, Access::actor(), null);
+    }
+
+    public static function bulk(string $type, string $action, array $select = ['all' => true]): array
+    {
+        return (new Api(fn () => true, true))->bulk($type, ['action' => $action] + $select, INF, Access::actor());
     }
 
     public static function link(string $src, string $rel, string $dst): array

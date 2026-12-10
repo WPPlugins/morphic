@@ -11,6 +11,7 @@ final class Builder
     public const HOOK = 'morphic_work';
     public const RETENTION = 'morphic_history_days';
     private const BUDGET = 20;
+    public const REQUEST_BUDGET = 3;
     private const CLEAR_BATCH = 5000;
     private const FILL_BATCH = 200;
     private const OPS_BATCH = 100;
@@ -102,7 +103,7 @@ final class Builder
         return Webhooks::behind() || (bool) Store::instance()->metaPrefix('bridge:backfill:') || self::migrating(Store::instance()->metaPrefix('migrate:')) || (bool) apply_filters('morphic/pending', false);
     }
 
-    public static function run(): void
+    public static function run($budget = self::BUDGET): void
     {
         global $wpdb;
         $lock = 'morphic_work_' . md5(DB_NAME . '.' . $wpdb->prefix);
@@ -110,7 +111,7 @@ final class Builder
             return;
         }
         try {
-            $deadline = microtime(true) + self::BUDGET;
+            $deadline = microtime(true) + (is_numeric($budget) && $budget > 0 ? min((float) $budget, self::BUDGET) : self::BUDGET);
             update_option('morphic_last_work', time(), false);
             $store = Store::instance();
             $registry = Registry::instance();
@@ -122,6 +123,8 @@ final class Builder
             Webhooks::deliver($store, $deadline);
             if (self::pending()) {
                 wp_schedule_single_event(time() + 5, self::HOOK);
+            } elseif (($retryAt = Webhooks::retryAt()) !== null) {
+                wp_schedule_single_event($retryAt, self::HOOK);
             }
         } finally {
             $wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
@@ -135,13 +138,15 @@ final class Builder
             return;
         }
         $before = Clock::now() - $days * 86400000;
-        $guard = Webhooks::status()['seq'];
-        $where = 'at < ' . $before . (Webhooks::all() ? ' AND seq <= ' . (int) $guard : '');
+        $guard = Webhooks::all() ? (int) Webhooks::status()['seq'] : PHP_INT_MAX;
+        $db = $store->db();
+        $table = $store->table('op');
         while (microtime(true) < $deadline) {
-            $store->exec('DELETE FROM ' . $store->table('op') . " WHERE $where ORDER BY seq LIMIT " . self::TRIM_BATCH);
-            if ((int) $store->db()->rows_affected < self::TRIM_BATCH) {
+            $last = $db->get_var($db->prepare('SELECT MAX(seq) FROM (SELECT seq, at FROM %i ORDER BY seq LIMIT %d) oldest WHERE at < %d AND seq <= %d', $table, self::TRIM_BATCH, $before, $guard));
+            if ($last === null) {
                 break;
             }
+            $store->exec($db->prepare('DELETE FROM %i WHERE seq <= %d AND at < %d ORDER BY seq LIMIT %d', $table, (int) $last, $before, self::TRIM_BATCH));
         }
     }
 

@@ -123,7 +123,9 @@ msgstr "Schlüssel %s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
 msgid "Morphic: the stored languages are invalid, so the site locale is used."
-msgstr "Morphic: Die gespeicherten Sprachen sind ungültig, daher wird die Website-Sprache verwendet."
+msgstr ""
+"Morphic: Die gespeicherten Sprachen sind ungültig, daher wird die Website-"
+"Sprache verwendet."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
@@ -1057,7 +1059,6 @@ msgstr "%1$s hat %2$s für die Operation %3$s beantwortet"
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-
 msgid "Interface language"
 msgstr "Oberflächensprache"
 
@@ -1075,3 +1076,96 @@ msgstr ""
 msgid "Save"
 msgstr "Speichern"
 
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Beschleunige WordPress-Daten: eigene Felder, Inhaltstypen, Plugin-Daten und "
+"App-Backends in indexierten Tabellen, für Leistung, die mitwächst."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "ein zusammengesetzter Index braucht einen eq-Wert für jedes Feld"
+
+msgid "a relation is sent under the relations key"
+msgstr "eine Beziehung wird unter dem Schlüssel relations gesendet"
+
+msgid "a request key was used concurrently"
+msgstr "ein Anfrageschlüssel wurde gleichzeitig verwendet"
+
+msgid "data must be an object"
+msgstr "data muss ein Objekt sein"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq muss ein Wert oder eine Liste von Werten sein"
+
+msgid "index kind is ordered or fulltext"
+msgstr "Indextyp ist ordered oder fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "nur text- und richtext-Felder können einen fulltext-Index haben"
+
+msgid "rev must be a whole number"
+msgstr "rev muss eine ganze Zahl sein"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr ""
+"der Inhaltstyp wurde gleichzeitig geändert; neu laden und erneut versuchen"
+
+msgid "this key is not a declared field"
+msgstr "dieser Schlüssel ist kein deklariertes Feld"
+
+msgid "unknown language"
+msgstr "unbekannte Sprache"
+
+msgid "within is scope or parent"
+msgstr "within ist scope oder parent"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Page %d"
+msgstr "Seite %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Seitengröße. In Morphic fest auf 20; Morphic Pro erlaubt der Website, Größe "
+"und Maximum festzulegen."
+
+msgid "Pages"
+msgstr "Seiten"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "action must be delete, restore or purge"
+msgstr "action muss delete, restore oder purge sein"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "sende genau eines von ids, all, parent, where oder q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr ""
+"where und q wählen Einträge außerhalb des Papierkorbs aus; verwende sie nur "
+"für delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids muss eine Liste mit 1 bis 100 Eintrags-IDs sein"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Delete, restore oder purge vieler Einträge"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Wähle die Einträge mit einem von: ids (bis zu 100), \"all\": true, parent, "
+"where (Feldwerte oder Bereiche, die ein Index beantwortet, wie in Abfragen) "
+"oder q (Suche). Solange next null ist, ruf erneut auf mit cursor auf next "
+"gesetzt. where und q nur für delete. Purge braucht einen Administrator."

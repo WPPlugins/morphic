@@ -18,7 +18,7 @@ export default async function collection({ type, params }, ctx) {
   const searchable = info.paths.filter((p) => p.op === 'search');
   const indexes = info.paths.filter((p) => p.op === 'find');
   const lenses = hasPro('lenses') ? info.paths.filter((p) => p.op === 'lens') : [];
-  const st = { view: params.get('view') || 'all', reverse: true, filter: null, q: '', items: [], next: null, loading: false, selected: new Set() };
+  const st = { view: params.get('view') || 'all', reverse: true, filter: null, q: '', items: [], next: null, loading: false, selected: new Set(), everything: false };
 
   const root = h('div', { class: 'mx-page is-wide' });
   const head = h('div', { class: 'mx-page-head' });
@@ -193,7 +193,7 @@ export default async function collection({ type, params }, ctx) {
             }
             if (values.gte) used.push(sprintf(__('≥ %s'), values.gte));
             if (values.lte) used.push(sprintf(__('≤ %s'), values.lte));
-            st.filter = { index: chosen.name, eq, gte: values.gte || '', lte: values.lte || '', text: used.length ? used.join(', ') : sprintf(__('Sorted by %s'), chosen.name) };
+            st.filter = { index: chosen.name, eq, gte: values.gte || '', lte: values.lte || '', rangeField: (chosen.fields[Object.keys(eq).length] || '').replace(/^-/, ''), text: used.length ? used.join(', ') : sprintf(__('Sorted by %s'), chosen.name) };
             pop.close();
             drawToolbar();
             reload();
@@ -302,26 +302,76 @@ export default async function collection({ type, params }, ctx) {
   }
 
   function drawBulk() {
-    if (!st.selected.size) { fill(bulk, ); return; }
+    if (!st.selected.size) { st.everything = false; fill(bulk, ); return; }
+    const page = st.items.length > 0 && st.items.every((n) => st.selected.has(n.id));
+    if (!page) st.everything = false;
+    const bin = st.view === 'bin';
+    const canAll = page && (st.next || (st.q && !bin)) && (st.view === 'all' || bin);
+    const matching = !bin && !selector().all;
+    const total = state.counts[type] ?? 0;
     const chosen = st.items.filter((n) => st.selected.has(n.id));
-    fill(bulk, h('div', { class: 'mx-bulkbar' }, h('span', {}, sprintf(__('%s selected'), st.selected.size)),
-      st.view === 'bin'
-        ? h('button', { class: 'mx-btn is-sm', type: 'button', onclick: async () => {
-          let ok = 0;
-          for (const n of chosen) { try { await api('POST', 'items/' + type + '/' + n.id + '/restore', { rev: n.rev }); ok++; } catch (error) { fail(error); } }
-          toast(sprintf(__('%d restored'), ok));
-          reload();
-        } }, icon('restore', 14), __('Restore'))
-        : h('button', { class: 'mx-btn is-sm', type: 'button', onclick: async () => {
-          if (!(await confirmDialog({ title: sprintf(_n('Move %d entry to the bin?', 'Move %d entries to the bin?', chosen.length), chosen.length), text: __('You can restore them from the bin later.'), confirm: __('Move to bin'), danger: true }))) return;
-          let ok = 0;
-          for (const n of chosen) { try { await api('DELETE', 'items/' + type + '/' + n.id + qs({ rev: n.rev })); ok++; } catch (error) { fail(error); } }
-          toast(sprintf(__('%d moved to the bin'), ok));
-          await ctx.refresh();
-          reload();
-        } }, icon('trash', 14), __('Delete')),
-      st.view === 'bin' ? null : ctx.ext.bulkActions.map((a) => h('button', { class: 'mx-btn is-sm', type: 'button', onclick: () => a.run({ type, model: m, chosen, ctx, done: async () => { st.selected.clear(); await ctx.refresh(); reload(); } }) }, icon(a.icon || 'edit', 14), a.label)),
-      h('button', { class: 'mx-btn is-sm is-ghost', type: 'button', style: { color: 'inherit' }, onclick: () => { st.selected.clear(); drawTable(); } }, __('Clear'))));
+    const count = st.everything ? (bin ? null : total) : st.selected.size;
+    const summary = st.everything ? (bin ? __('Everything in the bin is selected') : matching ? __('All matching entries are selected') : sprintf(_n('All %s entry selected', 'All %s entries selected', total), total.toLocaleString())) : sprintf(__('%s selected'), st.selected.size);
+    const act = (action, iconName, text, ask) => h('button', { class: 'mx-btn is-sm', type: 'button', onclick: async () => {
+      if (ask && !(await confirmDialog(ask))) return;
+      await runBulk(action);
+    } }, icon(iconName, 14), text);
+    const eraseAsk = { title: st.everything ? __('Empty the bin?') : sprintf(_n('Erase %d entry forever?', 'Erase %d entries forever?', count), count), text: __('This removes the entries and their links permanently. It cannot be undone.'), confirm: __('Erase forever'), danger: true };
+    const deleteAsk = { title: st.everything && matching ? __('Move all matching entries to the bin?') : st.everything ? sprintf(_n('Move all %d entry to the bin?', 'Move all %d entries to the bin?', total), total) : sprintf(_n('Move %d entry to the bin?', 'Move %d entries to the bin?', count), count), text: __('You can restore them from the bin later.'), confirm: __('Move to bin'), danger: true };
+    fill(bulk, h('div', { class: 'mx-bulkbar' }, h('span', {}, summary),
+      canAll && !st.everything ? h('button', { class: 'mx-btn is-sm is-ghost', type: 'button', style: { color: 'inherit' }, onclick: () => { st.everything = true; drawBulk(); } }, bin ? __('Select everything in the bin') : matching ? __('Select all matching entries') : sprintf(_n('Select all %s entry', 'Select all %s entries', total), total.toLocaleString())) : null,
+      bin ? act('restore', 'restore', __('Restore')) : act('delete', 'trash', __('Delete'), deleteAsk),
+      bin && state.user.admin ? act('purge', 'trash', __('Erase forever'), eraseAsk) : null,
+      bin || st.everything ? null : ctx.ext.bulkActions.map((a) => h('button', { class: 'mx-btn is-sm', type: 'button', onclick: () => a.run({ type, model: m, chosen, ctx, done: async () => { st.selected.clear(); await ctx.refresh(); reload(); } }) }, icon(a.icon || 'edit', 14), a.label)),
+      h('button', { class: 'mx-btn is-sm is-ghost', type: 'button', style: { color: 'inherit' }, onclick: () => { st.selected.clear(); st.everything = false; drawTable(); } }, __('Clear'))));
+  }
+
+  function selector() {
+    if (st.view === 'bin') return { all: true };
+    if (st.q) return { q: st.q };
+    if (st.filter) {
+      const where = { ...st.filter.eq };
+      const range = {};
+      if (st.filter.gte) range.gte = st.filter.gte;
+      if (st.filter.lte) range.lte = st.filter.lte;
+      if (Object.keys(range).length && st.filter.rangeField) where[st.filter.rangeField] = range;
+      if (Object.keys(where).length) return { where };
+    }
+    if (params.get('parent')) return { parent: params.get('parent') };
+    return { all: true };
+  }
+
+  async function runBulk(action) {
+    const ids = st.everything ? null : [...st.selected];
+    let done = 0;
+    const failed = [];
+    const progress = () => fill(bulk, h('div', { class: 'mx-bulkbar', role: 'status' }, h('span', {}, sprintf(__('Working… %d done'), done))));
+    progress();
+    try {
+      if (ids === null) {
+        let cursor = '';
+        do {
+          const r = await api('POST', 'items/' + type + '/bulk', { action, ...selector(), cursor });
+          done += r.done;
+          failed.push(...r.failed);
+          cursor = r.next;
+          progress();
+        } while (cursor);
+      } else {
+        for (let i = 0; i < ids.length; i += 100) {
+          const r = await api('POST', 'items/' + type + '/bulk', { action, ids: ids.slice(i, i + 100) });
+          done += r.done;
+          failed.push(...r.failed);
+          progress();
+        }
+      }
+    } catch (error) { fail(error); }
+    const text = { delete: __('%d moved to the bin'), restore: __('%d restored'), purge: __('%d erased forever') }[action];
+    toast(sprintf(text, done));
+    if (failed.length) fail(sprintf(_n('%1$d entry could not be changed: %2$s', '%1$d entries could not be changed: %2$s', failed.length), failed.length, failed[0].error.message));
+    st.everything = false;
+    await ctx.refresh();
+    reload();
   }
 
   drawTabs();

@@ -177,7 +177,7 @@ export const GUIDES = [
         { label: 'PHP', lang: 'php', code: `$response = wp_remote_get('${root()}items/article?limit=10', [\n    'headers' => ['Authorization' => 'Basic ' . base64_encode('editor:abcd efgh ijkl mnop')],\n]);\n$page = json_decode(wp_remote_retrieve_body($response), true);` },
       ]],
       ['h', __('Reading')],
-      ['list', [__('Lists return `{ items, next }`. Pass `cursor=` with the value of `next` to get the following page; `limit` goes up to 500.'), __('Add `expand=author,cover` to embed related entries and media details.'), __('`reverse=1` gives newest first.')]],
+      ['list', [__('Lists return `{ items, next, limit }` in pages of 20. Pass `cursor=` with the value of `next` to get the following page. With Morphic Pro the site sets its own page size and callers can send `limit` up to the maximum it allows.'), __('Add `expand=author,cover` to embed related entries and media details.'), __('`reverse=1` gives newest first.')]],
       ['h', __('Writing')],
       ['code', [
         { label: __('Create'), lang: 'bash', code: `curl -u "$USER:$PASS" -X POST "${root()}items/article" \\\n  -H "Content-Type: application/json" \\\n  -d '{"data":{"title":"Hello"},"relations":{"author":"aut_…"}}'` },

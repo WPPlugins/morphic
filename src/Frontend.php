@@ -10,6 +10,8 @@ final class Frontend
 {
     private static array $stack = [];
 
+    private static int $listCount = 0;
+
     public static function register(): void
     {
         add_action('init', fn () => [
@@ -238,19 +240,26 @@ final class Frontend
     public static function listShortcode($atts): string
     {
         $atts = shortcode_atts(
-            ['model' => '', 'where' => '', 'order' => '', 'limit' => '10', 'layout' => 'cards', 'fields' => '', 'lang' => ''],
+            ['model' => '', 'where' => '', 'order' => '', 'limit' => '', 'layout' => 'cards', 'fields' => '', 'lang' => ''],
             $atts
         );
         $model = (string) $atts['model'];
         if ($model === '' || !Registry::instance()->has($model)) {
             return '';
         }
-        $limit = min(100, max(1, (int) $atts['limit']));
+        self::$listCount++;
+        $pageArg = self::$listCount === 1 ? 'mx_page' : 'mx_page_' . self::$listCount;
+        $number = max(1, absint(wp_unslash($_GET[$pageArg] ?? 1)));
+        $size = Paging::size($model, $atts['limit'] !== '' ? $atts['limit'] : null, 'shortcode');
         $where = self::parseWhere((string) $atts['where']);
         $order = (string) $atts['order'];
+        $lang = $atts['lang'] !== '' ? ['lang' => $atts['lang']] : [];
         try {
             if ($where === [] && in_array($order, ['', '-created'], true)) {
-                $page = self::api()->items($model, ['limit' => $limit, 'reverse' => 1] + ($atts['lang'] !== '' ? ['lang' => $atts['lang']] : []));
+                $page = self::walk(
+                    fn ($cursor) => self::api()->items($model, ['limit' => $size, 'reverse' => 1, 'cursor' => $cursor] + $lang),
+                    $number
+                );
             } else {
                 $plan = Query::plan(
                     Registry::instance()->get($model),
@@ -267,16 +276,55 @@ final class Frontend
                         )) . '</p>'
                         : '';
                 }
-                $q = ['eq' => $plan['eq'], 'limit' => $limit, 'reverse' => $plan['reverse'] ? 1 : 0]
+                $q = ['eq' => $plan['eq'], 'limit' => $size, 'reverse' => ($plan['reverse'] || $order === '') ? 1 : 0]
                     + $plan['range']
-                    + ($atts['lang'] !== '' ? ['lang' => $atts['lang']] : []);
-                $page = self::api()->find($model, $plan['index'], $q);
+                    + $lang;
+                $page = self::walk(
+                    fn ($cursor) => self::api()->find($model, $plan['index'], $q + ['cursor' => $cursor]),
+                    $number
+                );
             }
         } catch (Failure $e) {
             return self::failure($e);
         }
 
-        return self::cards($page['items'], self::fieldList((string) $atts['fields']), (string) $atts['layout']);
+        return self::cards($page['items'], self::fieldList((string) $atts['fields']), (string) $atts['layout'])
+            . self::pager($number, $page['next'] !== null, $pageArg);
+    }
+
+    private static function walk(callable $fetch, int $number): array
+    {
+        $cursor = null;
+        $page = ['items' => [], 'next' => null];
+        for ($i = 1; $i <= $number && $number <= 200; $i++) {
+            $page = $fetch($cursor);
+            $cursor = $page['next'];
+            if ($cursor === null && $i < $number) {
+                return ['items' => [], 'next' => null];
+            }
+        }
+
+        return $page;
+    }
+
+    private static function pager(int $number, bool $hasNext, string $pageArg): string
+    {
+        if ($number === 1 && !$hasNext) {
+            return '';
+        }
+        $links = '';
+        if ($number > 1) {
+            $links .= '<a class="morphic-pager-prev" rel="prev" href="' . esc_url(add_query_arg($pageArg, $number - 1))
+                . '">' . esc_html__('Previous', 'morphic') . '</a>';
+        }
+        /* translators: %d: page number */
+        $links .= '<span class="morphic-pager-current" aria-current="page">' . esc_html(sprintf(__('Page %d', 'morphic'), $number)) . '</span>';
+        if ($hasNext) {
+            $links .= '<a class="morphic-pager-next" rel="next" href="' . esc_url(add_query_arg($pageArg, $number + 1))
+                . '">' . esc_html__('Next', 'morphic') . '</a>';
+        }
+
+        return '<nav class="morphic-pager" aria-label="' . esc_attr__('Pages', 'morphic') . '">' . $links . '</nav>';
     }
 
     public static function entryShortcode($atts, $content = null): string

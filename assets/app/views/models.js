@@ -119,7 +119,7 @@ function overview(ctx) {
   return h('div', { class: 'mx-page' },
     h('div', { class: 'mx-page-head' }, h('div', {}, h('div', { class: 'mx-page-title' }, __('Models')), h('div', { class: 'mx-page-sub' }, __('A model describes one kind of content. Components are field groups you reuse inside models.'))),
       h('div', { class: 'mx-page-actions' }, button(__('New component'), { icon: 'puzzle', onClick: () => navigate('#/models/new?kind=component') }), button(__('New model'), { primary: true, icon: 'plus', onClick: () => navigate('#/models/new?kind=node') }))),
-    h('div', { class: 'mx-section' }, h('div', { class: 'mx-section-head' }, h('div', { class: 'mx-section-title' }, __('Start from a template')), helpDot(__('Creates ready-made models you can change afterwards. Existing models with the same names are left alone.'))),
+    h('div', { class: 'mx-section' }, h('div', { class: 'mx-section-head' }, h('div', { class: 'mx-section-title' }, __('Start from a template')), helpDot(__('Creates ready-made models you can change afterwards. Names and id prefixes already in use are changed to free ones.'))),
       h('div', { class: 'mx-tiles' }, TEMPLATES.concat(ctx.ext.templates).map((t) => h('button', { type: 'button', class: 'mx-card is-hover mx-tile', style: { textAlign: 'left', fontFamily: 'inherit', color: 'inherit' }, onclick: () => applyTemplate(t) },
         h('div', { class: 'mx-tile-icon' }, t.icon), h('div', { class: 'mx-tile-title' }, t.title), h('div', { class: 'mx-tile-meta' }, t.text),
         h('div', { class: 'mx-row wrap', style: { marginTop: '6px' } }, t.types.map((x) => badge((x.icon || '') + ' ' + (x.label || x.type))))))
@@ -130,19 +130,53 @@ function overview(ctx) {
         h('div', { class: 'mx-tile-meta' }, sprintf(__('%1$s · v%2$s'), sprintf(_n('%d field', '%d fields', Object.keys(m.fields || {}).length), Object.keys(m.fields || {}).length), m.v) + (m.prefix ? sprintf(__(' · %s_'), m.prefix) : '')))))) : null);
 }
 
+const REFERENCE_KEYS = ['to', 'parent', 'components', 'component'];
+
+function freeTypeName(type, taken) {
+  let name = type;
+  for (let n = 2; taken.has(name); n++) name = type + '_' + n;
+  return name;
+}
+
+function freePrefix(prefix, taken) {
+  const letters = 'abcdefghijklmnopqrstuvwxyz';
+  const candidates = [prefix].concat([...letters].map((c) => prefix.slice(0, 2) + c));
+  for (const a of letters) for (const b of letters) for (const c of letters) candidates.push(a + b + c);
+  return candidates.find((p) => !taken.has(p)) || '';
+}
+
+function renameReferences(node, renames) {
+  if (Array.isArray(node)) return node.map((item) => renameReferences(item, renames));
+  if (!node || typeof node !== 'object') return node;
+  return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, REFERENCE_KEYS.includes(key) ? renameTypeReferences(value, renames) : renameReferences(value, renames)]));
+}
+
+function renameTypeReferences(value, renames) {
+  if (Array.isArray(value)) return value.map((item) => renameTypeReferences(item, renames));
+  if (typeof value === 'string') return renames.get(value) || value;
+  return renameReferences(value, renames);
+}
+
 async function applyTemplate(t) {
-  const existing = new Set(state.types.map((m) => m.type));
-  const todo = t.types.filter((x) => !existing.has(x.type));
-  if (!todo.length) { toast(__('All models of this template already exist')); return; }
-  if (!(await confirmDialog({ title: sprintf(__('Create the %s template?'), t.title), text: sprintf(__('This adds %s. You can change or remove them afterwards.'), todo.map((x) => x.label || x.type).join(', ')), confirm: __('Create') }))) return;
+  if (!(await confirmDialog({ title: sprintf(__('Create the %s template?'), t.title), text: sprintf(__('This adds %s. You can change or remove them afterwards.'), t.types.map((x) => x.label || x.type).join(', ')), confirm: __('Create') }))) return;
   try {
-    for (const x of todo) {
-      const manifest = clone(x);
-      await api('PUT', 'types/' + x.type, { manifest, steps: [] });
-    }
+    const takenTypes = new Set(state.types.map((m) => m.type));
+    const takenPrefixes = new Set(state.types.map((m) => m.prefix).filter(Boolean));
+    const renames = new Map();
+    const planned = t.types.map((x) => {
+      const type = freeTypeName(x.type, takenTypes);
+      takenTypes.add(type);
+      renames.set(x.type, type);
+      if (x.kind !== 'node') return Object.assign({}, x, { type });
+      const prefix = freePrefix(x.prefix, takenPrefixes);
+      if (!prefix) throw new Error(__('No free id prefix is left for this template'));
+      takenPrefixes.add(prefix);
+      return Object.assign({}, x, { type, prefix });
+    });
+    for (const x of planned) await api('PUT', 'types/' + x.type, { manifest: renameReferences(x, renames), steps: [] });
     await refresh();
     toast(sprintf(__('%s template created'), t.title));
-    const first = todo.find((x) => x.kind === 'node');
+    const first = planned.find((x) => x.kind === 'node');
     navigate(first ? '#/models/' + first.type : '#/models');
   } catch (error) { fail(error); }
 }

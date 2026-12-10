@@ -17,3 +17,4 @@ dl.morphic-fields dd.morphic-value{margin:0}
 .morphic-block{margin:1.5em 0}
 .morphic-block .morphic-field{margin:0 0 .4em}
 .morphic-block .morphic-label{display:inline;text-transform:none;letter-spacing:0;font-size:.9em;opacity:.7;margin-right:.4em}
+.morphic-pager{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:1em 0}

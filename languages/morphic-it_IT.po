@@ -17,8 +17,8 @@ msgid ""
 "Ask your host to switch to PHP 8.0 or newer."
 msgstr ""
 "Morphic richiede PHP 8.0 o versione successiva. Questo sito usa PHP %s, "
-"quindi Morphic è in pausa. Chiedi al tuo host di passare a PHP 8.0 o "
-"versione successiva."
+"quindi Morphic è in pausa. Chiedi al tuo host di passare a PHP 8.0 o versione"
+" successiva."
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
@@ -123,7 +123,8 @@ msgstr "chiave %s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
 msgid "Morphic: the stored languages are invalid, so the site locale is used."
-msgstr "Morphic: le lingue salvate non sono valide, quindi si usa la lingua del sito."
+msgstr ""
+"Morphic: le lingue salvate non sono valide, quindi si usa la lingua del sito."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
@@ -889,7 +890,8 @@ msgstr "le traduzioni sono un oggetto con il codice della lingua come chiave"
 #: /Users/bogdan/projects/datacms/morphic/src/Validator.php:115
 #, php-format
 msgid "%s is the default language. Enter its values in the main fields."
-msgstr "%s è la lingua predefinita. Inserisci i suoi valori nei campi principali."
+msgstr ""
+"%s è la lingua predefinita. Inserisci i suoi valori nei campi principali."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Validator.php:119
 #, php-format
@@ -1055,7 +1057,6 @@ msgstr "%1$s ha risposto %2$s per l'operazione %3$s"
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-
 msgid "Interface language"
 msgstr "Lingua dell’interfaccia"
 
@@ -1073,3 +1074,94 @@ msgstr ""
 msgid "Save"
 msgstr "Salva"
 
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Velocizza i dati di WordPress: campi personalizzati, modelli di contenuto, "
+"dati dei plugin e backend delle app in tabelle indicizzate, per prestazioni "
+"che scalano."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "un indice composito richiede un valore eq per ogni campo"
+
+msgid "a relation is sent under the relations key"
+msgstr "una relazione viene inviata sotto la chiave relations"
+
+msgid "a request key was used concurrently"
+msgstr "una chiave della richiesta è stata usata in contemporanea"
+
+msgid "data must be an object"
+msgstr "data deve essere un oggetto"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq deve essere un valore o un elenco di valori"
+
+msgid "index kind is ordered or fulltext"
+msgstr "il tipo di indice è ordered o fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "solo i campi text e richtext accettano un indice fulltext"
+
+msgid "rev must be a whole number"
+msgstr "rev deve essere un numero intero"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr "il modello è stato modificato nello stesso momento; ricarica e riprova"
+
+msgid "this key is not a declared field"
+msgstr "questa chiave non è un campo dichiarato"
+
+msgid "unknown language"
+msgstr "lingua sconosciuta"
+
+msgid "within is scope or parent"
+msgstr "within è scope o parent"
+
+msgid "Next"
+msgstr "Successivo"
+
+msgid "Page %d"
+msgstr "Pagina %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Dimensione pagina. Fissa a 20 in Morphic; Morphic Pro permette al sito di "
+"impostare la dimensione e il massimo."
+
+msgid "Pages"
+msgstr "Pagine"
+
+msgid "Previous"
+msgstr "Precedente"
+
+msgid "action must be delete, restore or purge"
+msgstr "action deve essere delete, restore o purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "invia esattamente uno tra ids, all, parent, where o q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr "where e q selezionano voci fuori dal cestino; usali solo con delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids deve essere un elenco di da 1 a 100 id di voci"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Elimina, ripristina o purge di più voci"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Scegli le voci con uno tra: ids (fino a 100), \"all\": true, parent, where "
+"(valori di campo o intervalli gestiti da un indice, come nelle query) o q "
+"(ricerca). Finché next è null, richiama con cursor impostato su next. where e"
+" q servono solo per delete. Purge richiede un amministratore."

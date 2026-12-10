@@ -22,7 +22,15 @@ final class Store
     private Validator $validator;
     private int $depth = 0;
     private array $touched = [];
+    private array $pendingOps = [];
+    private array $pendingCounts = [];
     private array $t = [];
+    private const RETRY_ERRORS = ['Record has changed since last read', 'Deadlock found'];
+    private const ATTEMPTS = 3;
+    private const MEMO_MAX = 2000;
+    private array $memo = [];
+    private static ?bool $readCommitted = null;
+    private string $lastDbError = '';
 
     public static function instance(): self
     {
@@ -58,9 +66,32 @@ final class Store
 
     public function atomic(callable $work)
     {
+        if ($this->depth > 0) {
+            return $this->transaction($work);
+        }
+        for ($attempt = 1; ; $attempt++) {
+            $this->lastDbError = '';
+            try {
+                return $this->transaction($work);
+            } catch (Failure $e) {
+                if ($attempt >= self::ATTEMPTS || !$this->retryable()) {
+                    throw $e;
+                }
+                usleep(random_int(5000, 25000) * $attempt);
+            }
+        }
+    }
+
+    private function transaction(callable $work)
+    {
         if ($this->depth === 0) {
+            if ($this->readCommitted()) {
+                $this->exec('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
+            }
             $this->exec('START TRANSACTION');
             $this->touched = [];
+            $this->pendingOps = [];
+            $this->pendingCounts = [];
         }
         $this->depth++;
         try {
@@ -69,25 +100,103 @@ final class Store
             $this->depth = 0;
             $this->db->query('ROLLBACK');
             $this->touched = [];
+            $this->pendingOps = [];
+            $this->pendingCounts = [];
             throw $e;
         }
         $this->depth--;
         if ($this->depth === 0) {
+            try {
+                $this->flushPending();
+            } catch (\Throwable $e) {
+                $this->db->query('ROLLBACK');
+                $this->touched = [];
+                $this->pendingOps = [];
+                $this->pendingCounts = [];
+                throw $e;
+            }
             $this->exec('COMMIT');
             $this->invalidate();
         }
         return $result;
     }
 
+    private function retryable(): bool
+    {
+        foreach (self::RETRY_ERRORS as $needle) {
+            if (str_contains($this->lastDbError, $needle)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private function isMysql(): bool
+    {
+        return !(defined('DB_ENGINE') && DB_ENGINE === 'sqlite') && !class_exists('WP_SQLite_DB', false);
+    }
+
+    private function readCommitted(): bool
+    {
+        if (self::$readCommitted === null) {
+            $format = $this->isMysql() ? $this->db->get_var('SELECT @@SESSION.binlog_format') : null;
+            self::$readCommitted = $this->isMysql() && strtoupper((string) $format) !== 'STATEMENT';
+        }
+        return self::$readCommitted;
+    }
+
     private function invalidate(): void
     {
         foreach ($this->touched['ids'] ?? [] as $id => $_) {
-            wp_cache_delete('n:' . $id, 'morphic');
+            $this->forget((string) $id);
         }
         foreach ($this->touched['types'] ?? [] as $type => $_) {
             self::bump($type);
         }
         $this->touched = [];
+    }
+
+    private function cached(array $ids): array
+    {
+        if (wp_using_ext_object_cache()) {
+            $found = wp_cache_get_multiple(array_map(fn ($id) => 'n:' . $id, $ids), 'morphic');
+            $out = [];
+            foreach ($ids as $id) {
+                $row = $found['n:' . $id] ?? false;
+                if (is_array($row)) {
+                    $out[$id] = $row;
+                }
+            }
+            return $out;
+        }
+        return array_intersect_key($this->memo, array_flip($ids));
+    }
+
+    private function remember(array $rows): void
+    {
+        if (wp_using_ext_object_cache()) {
+            $set = [];
+            foreach ($rows as $row) {
+                $set['n:' . $row['id']] = $row;
+            }
+            if ($set) {
+                wp_cache_set_multiple($set, 'morphic');
+            }
+            return;
+        }
+        foreach ($rows as $row) {
+            unset($this->memo[$row['id']]);
+            $this->memo[$row['id']] = $row;
+        }
+        if (count($this->memo) > self::MEMO_MAX) {
+            $this->memo = array_slice($this->memo, -self::MEMO_MAX, null, true);
+        }
+    }
+
+    private function forget(string $id): void
+    {
+        wp_cache_delete('n:' . $id, 'morphic');
+        unset($this->memo[$id]);
     }
 
     public static function generation(string $type): int
@@ -216,13 +325,13 @@ final class Store
 
     private function fetch(string $id): ?array
     {
-        $row = wp_cache_get('n:' . $id, 'morphic');
-        if (is_array($row)) {
-            return $row;
+        $hit = $this->cached([$id]);
+        if (isset($hit[$id])) {
+            return $hit[$id];
         }
         $row = $this->one('SELECT ' . self::COLUMNS . " FROM {$this->t['node']} WHERE id = " . $this->str($id));
         if ($row !== null) {
-            wp_cache_set('n:' . $id, $row, 'morphic');
+            $this->remember([$row]);
         }
         return $row;
     }
@@ -251,13 +360,12 @@ final class Store
         $ids = array_values(array_unique(array_filter($ids, fn ($id) => is_string($id) && Id::valid($id))));
         $out = [];
         foreach (array_chunk($ids, self::MANY_MAX) as $chunk) {
-            $cached = wp_cache_get_multiple(array_map(fn ($id) => 'n:' . $id, $chunk), 'morphic');
+            $hits = $this->cached($chunk);
             $rows = [];
             $missing = [];
             foreach ($chunk as $id) {
-                $row = $cached['n:' . $id] ?? false;
-                if (is_array($row)) {
-                    $rows[$id] = $row;
+                if (isset($hits[$id])) {
+                    $rows[$id] = $hits[$id];
                 } else {
                     $missing[] = $id;
                 }
@@ -266,10 +374,10 @@ final class Store
                 $fresh = [];
                 foreach ($this->rows('SELECT ' . self::COLUMNS . " FROM {$this->t['node']} WHERE id IN " . $this->in($missing)) as $row) {
                     $rows[$row['id']] = $row;
-                    $fresh['n:' . $row['id']] = $row;
+                    $fresh[] = $row;
                 }
                 if ($fresh) {
-                    wp_cache_set_multiple($fresh, 'morphic');
+                    $this->remember($fresh);
                 }
             }
             foreach ($chunk as $id) {
@@ -401,7 +509,7 @@ final class Store
                 }
             }
         }
-        $sql = "SELECT HEX(i.k) AS k, i.id, n.type, n.v, n.root, n.parent, n.rev, n.created, n.updated, n.actor, n.deleted, n.data FROM {$this->t['idx']} i JOIN {$this->t['node']} n ON n.id = i.id WHERE i.type = " . $this->str($type) . ' AND i.name = ' . $this->str($name)
+        $sql = "SELECT HEX(i.k) AS k, i.id, n.type, n.v, n.root, n.parent, n.rev, n.created, n.updated, n.actor, n.deleted, n.data FROM {$this->t['idx']} i " . ($this->isMysql() ? 'STRAIGHT_JOIN' : 'JOIN') . " {$this->t['node']} n ON n.id = i.id WHERE i.type = " . $this->str($type) . ' AND i.name = ' . $this->str($name)
             . ' AND i.k >= ' . $this->bin($low) . ($high === null ? '' : ' AND i.k < ' . $this->bin($high));
         $position = self::position($cursor);
         if ($position !== null) {
@@ -413,12 +521,14 @@ final class Store
         $sql .= ' LIMIT ' . ($limit + 1);
         [$rows, $next] = $this->page($this->rows($sql), $limit, fn ($r) => [strtolower($r['k']), $r['id']]);
         $items = [];
+        $nodes = [];
         foreach ($rows as $row) {
             $node = $row;
             unset($node['k']);
-            wp_cache_set('n:' . $node['id'], $node, 'morphic');
+            $nodes[] = $node;
             $items[] = $this->wire($node);
         }
+        $this->remember($nodes);
         return ['ids' => array_column($rows, 'id'), 'items' => $items, 'next' => $next];
     }
 
@@ -434,6 +544,15 @@ final class Store
     }
 
     public function counted(string $type, int $delta): void
+    {
+        if ($this->depth > 0) {
+            $this->pendingCounts[$type] = ($this->pendingCounts[$type] ?? 0) + $delta;
+            return;
+        }
+        $this->writeCount($type, $delta);
+    }
+
+    private function writeCount(string $type, int $delta): void
     {
         $this->exec("UPDATE {$this->t['meta']} SET value = GREATEST(0, CAST(value AS SIGNED) + ($delta)) WHERE k = " . $this->str('count:' . $type));
     }
@@ -538,12 +657,17 @@ final class Store
         $inner = "SELECT id, MAX($match) AS score FROM {$this->t['text']} WHERE type = " . $this->str($type)
             . ($field !== null ? ' AND field = ' . $this->str($field) : '') . " AND $match GROUP BY id ORDER BY score DESC LIMIT $limit";
         $sql = "SELECT s.id, s.score, n.type, n.v, n.root, n.parent, n.rev, n.created, n.updated, n.actor, n.deleted, n.data FROM ($inner) s JOIN {$this->t['node']} n ON n.id = s.id AND n.deleted IS NULL ORDER BY s.score DESC";
-        return array_map(function ($r) {
+        $rows = $this->rows($sql);
+        $result = array_map(function ($r) {
             $score = (float) $r['score'];
             unset($r['score']);
-            wp_cache_set('n:' . $r['id'], $r, 'morphic');
             return ['id' => $r['id'], 'score' => $score, 'node' => $this->wire($r)];
-        }, $this->rows($sql));
+        }, $rows);
+        $this->remember(array_map(function ($r) {
+            unset($r['score']);
+            return $r;
+        }, $rows));
+        return $result;
     }
 
     public function ops(int $after, $limit): array
@@ -585,26 +709,56 @@ final class Store
 
     public function op(string $kind, string $subject, array $payload, ?string $actor, ?string $request): int
     {
-        $this->exec("UPDATE {$this->t['seq']} SET next = LAST_INSERT_ID(next + 1) WHERE name = 'op'");
-        $seq = (int) $this->db->get_var('SELECT LAST_INSERT_ID()');
-        if ($seq < 1) {
+        $row = [$actor, Clock::now(), $kind, $subject, $request !== '' ? $request : null, wp_json_encode($payload)];
+        if ($this->depth > 0) {
+            $this->pendingOps[] = $row;
+            return 0;
+        }
+        return $this->writeOps([$row]);
+    }
+
+    private function writeOps(array $rows): int
+    {
+        $count = count($rows);
+        $this->exec("UPDATE {$this->t['seq']} SET next = LAST_INSERT_ID(next + $count) WHERE name = 'op'");
+        $last = (int) $this->db->get_var('SELECT LAST_INSERT_ID()');
+        if ($last < $count) {
             throw Failure::unavailable('sequence');
         }
-        $sql = "INSERT INTO {$this->t['op']} (seq, actor, at, kind, subject, request, payload) VALUES ($seq, "
-            . $this->str($actor) . ', ' . Clock::now() . ', ' . $this->str($kind) . ', ' . $this->str($subject) . ', '
-            . $this->str($request !== '' ? $request : null) . ', ' . $this->str(wp_json_encode($payload)) . ')';
-        if ($this->db->query($sql) === false) {
-            if (str_contains($this->db->last_error, 'Duplicate')) {
-                /* translators: %s: request key */
-                throw new Failure('conflict', sprintf(__('request key %s was used concurrently', 'morphic'), $request));
-            }
-            throw $this->dbFailure();
+        $seq = $last - $count + 1;
+        $values = [];
+        foreach ($rows as [$actor, $at, $kind, $subject, $request, $payload]) {
+            $values[] = '(' . $seq++ . ', ' . $this->str($actor) . ', ' . (int) $at . ', ' . $this->str($kind) . ', ' . $this->str($subject) . ', ' . $this->str($request) . ', ' . $this->str($payload) . ')';
         }
-        return $seq;
+        foreach (array_chunk($values, 500) as $chunk) {
+            $sql = "INSERT INTO {$this->t['op']} (seq, actor, at, kind, subject, request, payload) VALUES " . implode(', ', $chunk);
+            if ($this->db->query($sql) === false) {
+                if (str_contains($this->db->last_error, 'Duplicate')) {
+                    throw new Failure('conflict', __('a request key was used concurrently', 'morphic'));
+                }
+                throw $this->dbFailure();
+            }
+        }
+        return $last;
+    }
+
+    private function flushPending(): void
+    {
+        if ($this->pendingOps !== []) {
+            $this->writeOps($this->pendingOps);
+        }
+        $counts = array_filter($this->pendingCounts);
+        ksort($counts);
+        foreach ($counts as $type => $delta) {
+            $this->writeCount((string) $type, (int) $delta);
+        }
+        $this->pendingOps = [];
+        $this->pendingCounts = [];
     }
 
     private function dbFailure(): Failure
     {
+        $this->lastDbError = $this->db->last_error;
         wp_trigger_error(__METHOD__, 'Morphic database error: ' . $this->db->last_error, E_USER_WARNING);
         return Failure::unavailable(__('the database could not complete the request; see the server error log', 'morphic'));
     }
@@ -844,6 +998,46 @@ final class Store
         });
     }
 
+    public function bulk(string $type, string $action, array $ids, ?string $actor): array
+    {
+        if (!$ids) {
+            return ['done' => 0, 'failed' => []];
+        }
+        try {
+            $this->atomic(function () use ($type, $action, $ids, $actor) {
+                foreach ($ids as $id) {
+                    $this->bulkOne($type, $action, $id, $actor);
+                }
+            });
+            return ['done' => count($ids), 'failed' => []];
+        } catch (Failure $failure) {
+            $done = 0;
+            $failed = [];
+            foreach ($ids as $id) {
+                try {
+                    $this->atomic(fn () => $this->bulkOne($type, $action, $id, $actor));
+                    $done++;
+                } catch (Failure $one) {
+                    $failed[] = ['id' => $id] + $one->body();
+                }
+            }
+            return ['done' => $done, 'failed' => $failed];
+        }
+    }
+
+    private function bulkOne(string $type, string $action, string $id, ?string $actor): void
+    {
+        $row = Id::valid($id) ? $this->locked($id) : null;
+        if ($row === null || $row['type'] !== $type) {
+            throw Failure::notFound($type . ' ' . $id);
+        }
+        if ($action === 'purge') {
+            $this->purge($id, $actor);
+            return;
+        }
+        $this->$action($id, (int) $row['rev'], $actor, null);
+    }
+
     private function clearDerived(string $id): void
     {
         $this->exec("DELETE FROM {$this->t['idx']} WHERE id = " . $this->str($id));
@@ -861,12 +1055,15 @@ final class Store
         }
         $this->exec("UPDATE {$this->t['edge']} SET deleted = $now, rev = rev + 1, updated = $now, actor = " . $this->str($actor)
             . ' WHERE (src = ' . $this->str($id) . ' OR dst = ' . $this->str($id) . ') AND deleted IS NULL');
+        $others = [];
         foreach ($rows as $row) {
             $edge = ['deleted' => $now, 'rev' => (int) $row['rev'] + 1, 'updated' => $now, 'actor' => $actor] + $this->edgeWire($row);
             $this->touch($row['src'], $this->typeOf($row['src']));
             $this->touch($row['dst'], $this->typeOf($row['dst']));
             $this->op('edge_delete', $row['src'] . '/' . $row['rel'] . '/' . $row['dst'], $edge, $actor, null);
+            $others[$row['src'] === $id ? $row['dst'] : $row['src']] = true;
         }
+        $this->refreshNodes(array_keys($others));
     }
 
     private function restoreEdges(string $id, int $deletedAt, ?string $actor): void
@@ -1210,8 +1407,10 @@ final class Store
                 $manifest = $this->registry->get($type);
                 do_action('morphic/refresh', $this, $manifest, $nodes);
                 if ($this->usesRelationsInIndexes($manifest)) {
+                    foreach (array_chunk(array_column($nodes, 'id'), 500) as $chunk) {
+                        $this->exec("DELETE FROM {$this->t['idx']} WHERE id IN (" . implode(', ', array_map(fn (string $id): string => $this->str($id), $chunk)) . ')');
+                    }
                     foreach ($nodes as $node) {
-                        $this->exec("DELETE FROM {$this->t['idx']} WHERE id = " . $this->str($node['id']));
                         $this->writeIndexes($manifest, $node, null);
                     }
                 }

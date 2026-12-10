@@ -16,9 +16,9 @@ msgid ""
 "Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. "
 "Ask your host to switch to PHP 8.0 or newer."
 msgstr ""
-"Morphic vaatii PHP 8.0:n tai uudemman. Tämä sivusto käyttää PHP %s -"
-"versiota, joten Morphic on keskeytetty. Pyydä palveluntarjoajaasi vaihtamaan "
-"PHP 8.0:aan tai uudempaan."
+"Morphic vaatii PHP 8.0:n tai uudemman. Tämä sivusto käyttää PHP %s -versiota,"
+" joten Morphic on keskeytetty. Pyydä palveluntarjoajaasi vaihtamaan PHP "
+"8.0:aan tai uudempaan."
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
@@ -66,7 +66,8 @@ msgstr "Morphic-kenttiä ei tallennettu: %s"
 #: /Users/bogdan/projects/datacms/morphic/src/Attach.php:262
 #, php-format
 msgid "%s needs a valid email address, for example name@example.com"
-msgstr "%s tarvitsee kelvollisen sähköpostiosoitteen, esimerkiksi name@example.com"
+msgstr ""
+"%s tarvitsee kelvollisen sähköpostiosoitteen, esimerkiksi name@example.com"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Attach.php:338
 msgid "you may not see the fields attached to this item"
@@ -123,7 +124,9 @@ msgstr "avain %s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
 msgid "Morphic: the stored languages are invalid, so the site locale is used."
-msgstr "Morphic: tallennetut kielet ovat virheellisiä, joten käytetään sivuston kieltä."
+msgstr ""
+"Morphic: tallennetut kielet ovat virheellisiä, joten käytetään sivuston "
+"kieltä."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
@@ -322,8 +325,8 @@ msgstr "enum listaa arvonsa"
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:378
 msgid "choose what this field links to: posts, pages, users or terms"
 msgstr ""
-"valitse, mihin tämä kenttä linkittyy: artikkeleihin, sivuihin, käyttäjiin "
-"tai termeihin"
+"valitse, mihin tämä kenttä linkittyy: artikkeleihin, sivuihin, käyttäjiin tai"
+" termeihin"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:381
 msgid "a field that links to several items cannot be a filter"
@@ -342,8 +345,8 @@ msgstr "dynaaminen alue luettelee komponenttinsa"
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:406
 msgid "a list holds text, number, bool, time, enum, id, media or object"
 msgstr ""
-"luettelon tyyppi on teksti, luku, totuusarvo, aika, enum, tunniste, media "
-"tai objekti"
+"luettelon tyyppi on teksti, luku, totuusarvo, aika, enum, tunniste, media tai"
+" objekti"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:412
 msgid "an enum list lists its values"
@@ -428,8 +431,8 @@ msgstr "artikkelityyppiä %s ei voi tuoda"
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:299
 msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
 msgstr ""
-"mallin nimen on alettava kirjaimella ja sisältää vain a–z, 0–9 ja _ "
-"(enintään 64 merkkiä)"
+"mallin nimen on alettava kirjaimella ja sisältää vain a–z, 0–9 ja _ (enintään"
+" 64 merkkiä)"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:303
 #, php-format
@@ -1052,7 +1055,6 @@ msgstr "%1$s vastasi %2$s operaatiolle %3$s"
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-
 msgid "Save"
 msgstr "Tallenna"
 
@@ -1068,3 +1070,97 @@ msgstr "Sivuston oletus"
 msgid "Changes the language of the Morphic admin screens for your user only."
 msgstr "Vaihtaa Morphicin hallintanäkymien kielen vain sinun käyttäjällesi."
 
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Nopeuta WordPressin dataa: mukautetut kentät, sisältömallit, lisäosan data ja"
+" sovellustaustat indeksoiduissa taulukoissa, skaalautuvaa suorituskykyä "
+"varten."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "yhdistelmäindeksi tarvitsee eq-arvon jokaiselle kentälle"
+
+msgid "a relation is sent under the relations key"
+msgstr "suhde lähetetään relations-avaimen alla"
+
+msgid "a request key was used concurrently"
+msgstr "pyynnön avainta käytettiin samanaikaisesti"
+
+msgid "data must be an object"
+msgstr "data on oltava objekti"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq on oltava arvo tai arvolista"
+
+msgid "index kind is ordered or fulltext"
+msgstr "indeksin tyyppi on ordered tai fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "fulltext-indeksin voivat saada vain teksti- ja richtext-kentät"
+
+msgid "rev must be a whole number"
+msgstr "rev on oltava kokonaisluku"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr ""
+"mallia muutettiin samaan aikaan; lataa sivu uudelleen ja yritä uudelleen"
+
+msgid "this key is not a declared field"
+msgstr "tätä avainta ei ole määritelty kentäksi"
+
+msgid "unknown language"
+msgstr "tuntematon kieli"
+
+msgid "within is scope or parent"
+msgstr "within on scope tai parent"
+
+msgid "Next"
+msgstr "Seuraava"
+
+msgid "Page %d"
+msgstr "Sivu %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Sivun koko. Morphicissa kiinteä 20; Morphic Pro antaa sivuston asettaa koon "
+"ja enimmäismäärän."
+
+msgid "Pages"
+msgstr "Sivut"
+
+msgid "Previous"
+msgstr "Edellinen"
+
+msgid "action must be delete, restore or purge"
+msgstr "action on oltava delete, restore tai purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "lähetä tasan yksi: ids, all, parent, where tai q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr ""
+"where ja q valitsevat merkintöjä roskakorin ulkopuolelta; käytä niitä delete-"
+"toimintoon vain"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids on oltava lista 1–100 merkinnän ID:stä"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Delete, restore tai purge useita merkintöjä"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Valitse merkinnät yhdellä seuraavista: ids (enintään 100), \"all\": true, "
+"parent, where (kenttäarvot tai välit, jotka indeksi vastaa, kuten kyselyissä)"
+" tai q (haku). Kunnes next on null, kutsu uudelleen asettaen cursor-arvoksi "
+"next. where ja q vain delete. Purge vaatii ylläpitäjän."

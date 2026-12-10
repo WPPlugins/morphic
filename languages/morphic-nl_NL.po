@@ -17,8 +17,8 @@ msgid ""
 "Ask your host to switch to PHP 8.0 or newer."
 msgstr ""
 "Morphic heeft PHP 8.0 of nieuwer nodig. Deze site draait op PHP %s, dus "
-"Morphic is gepauzeerd. Vraag je hostingprovider om over te schakelen naar "
-"PHP 8.0 of nieuwer."
+"Morphic is gepauzeerd. Vraag je hostingprovider om over te schakelen naar PHP"
+" 8.0 of nieuwer."
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
@@ -123,7 +123,8 @@ msgstr "sleutel %s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
 msgid "Morphic: the stored languages are invalid, so the site locale is used."
-msgstr "Morphic: de opgeslagen talen zijn ongeldig, dus de sitetaal wordt gebruikt."
+msgstr ""
+"Morphic: de opgeslagen talen zijn ongeldig, dus de sitetaal wordt gebruikt."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
@@ -424,8 +425,8 @@ msgstr "berichttype %s kan niet worden geïmporteerd"
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:299
 msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
 msgstr ""
-"model moet beginnen met een letter en mag alleen a-z, 0-9 en _ gebruiken "
-"(max 64)"
+"model moet beginnen met een letter en mag alleen a-z, 0-9 en _ gebruiken (max"
+" 64)"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:303
 #, php-format
@@ -711,8 +712,8 @@ msgstr "gelijkheidsvelden moeten een voorvoegsel van %s zijn"
 #: /Users/bogdan/projects/datacms/morphic/src/Store.php:377
 msgid "a range needs the next field of the index after the equality prefix"
 msgstr ""
-"een bereik heeft het volgende veld van de index na het "
-"gelijkheidsvoorvoegsel nodig"
+"een bereik heeft het volgende veld van de index na het gelijkheidsvoorvoegsel"
+" nodig"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Store.php:400
 msgid "range operators are gt, gte, lt, lte"
@@ -1053,7 +1054,6 @@ msgstr "%1$s antwoordde %2$s op bewerking %3$s"
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-
 msgid "Interface language"
 msgstr "Interfacetaal"
 
@@ -1070,3 +1070,96 @@ msgstr ""
 msgid "Save"
 msgstr "Opslaan"
 
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Versnel WordPress-gegevens: aangepaste velden, contenttypen, plugingegevens "
+"en app-backends in geïndexeerde tabellen, voor prestaties die meeschalen."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "een samengestelde index heeft voor elk veld een eq-waarde nodig"
+
+msgid "a relation is sent under the relations key"
+msgstr "een relatie wordt verzonden onder de sleutel relations"
+
+msgid "a request key was used concurrently"
+msgstr "een aanvraagsleutel is tegelijk gebruikt"
+
+msgid "data must be an object"
+msgstr "data moet een object zijn"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq moet een waarde of een lijst met waarden zijn"
+
+msgid "index kind is ordered or fulltext"
+msgstr "indextype is ordered of fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "alleen tekst- en richtext-velden accepteren een fulltext-index"
+
+msgid "rev must be a whole number"
+msgstr "rev moet een geheel getal zijn"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr "het model is tegelijk gewijzigd; laad opnieuw en probeer het nog eens"
+
+msgid "this key is not a declared field"
+msgstr "deze sleutel is geen gedeclareerd veld"
+
+msgid "unknown language"
+msgstr "onbekende taal"
+
+msgid "within is scope or parent"
+msgstr "within is scope of parent"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "Page %d"
+msgstr "Pagina %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Paginagrootte. Vast op 20 in Morphic; met Morphic Pro bepaalt de site de "
+"grootte en het maximum."
+
+msgid "Pages"
+msgstr "Pagina's"
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "action must be delete, restore or purge"
+msgstr "action moet delete, restore of purge zijn"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "stuur precies één van ids, all, parent, where of q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr ""
+"where en q selecteren items buiten de prullenbak; gebruik ze alleen om te "
+"delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids moet een lijst zijn met 1 tot 100 item-ids"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Veel items verwijderen, herstellen of purge"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Kies de items met een van: ids (tot 100), \"all\": true, parent, where "
+"(veldwaarden of bereiken die door een index worden beantwoord, zoals in "
+"queries) of q (zoeken). Zolang next null is, roep opnieuw aan met cursor "
+"ingesteld op next. where en q alleen voor delete. Purge vereist een "
+"beheerder."

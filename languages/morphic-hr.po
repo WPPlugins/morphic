@@ -13,12 +13,12 @@ msgstr ""
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:22
 #, php-format
 msgid ""
-"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused."
-" Ask your host to switch to PHP 8.0 or newer."
+"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. "
+"Ask your host to switch to PHP 8.0 or newer."
 msgstr ""
-"Morphic zahtijeva PHP 8.0 ili noviji. Ova web-stranica koristi PHP %s, pa je"
-" Morphic pauziran. Zamolite svog hosting pružatelja da prijeđe na PHP 8.0 "
-"ili noviji."
+"Morphic zahtijeva PHP 8.0 ili noviji. Ova web-stranica koristi PHP %s, pa je "
+"Morphic pauziran. Zamolite svog hosting pružatelja da prijeđe na PHP 8.0 ili "
+"noviji."
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
@@ -100,8 +100,8 @@ msgid ""
 "No filter of %1$s matches this list. Turn on \"Filter by this field\" for: "
 "%2$s"
 msgstr ""
-"Nijedan filtar za %1$s ne odgovara ovom popisu. Uključite \"Filtriraj po "
-"ovom polju\" za: %2$s"
+"Nijedan filtar za %1$s ne odgovara ovom popisu. Uključite \"Filtriraj po ovom"
+" polju\" za: %2$s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Frontend.php:433
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:238
@@ -339,8 +339,8 @@ msgstr "dinamička zona navodi svoje komponente"
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:406
 msgid "a list holds text, number, bool, time, enum, id, media or object"
 msgstr ""
-"popis sadrži tekst, broj, logičku vrijednost, vrijeme, nabrajanje, id, medij"
-" ili objekt"
+"popis sadrži tekst, broj, logičku vrijednost, vrijeme, nabrajanje, id, medij "
+"ili objekt"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:412
 msgid "an enum list lists its values"
@@ -425,8 +425,7 @@ msgstr "vrsta članka %s ne može se uvesti"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:299
 msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
-msgstr ""
-"model mora započeti slovom i sadržavati samo a-z, 0-9 i _ (najviše 64)"
+msgstr "model mora započeti slovom i sadržavati samo a-z, 0-9 i _ (najviše 64)"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:303
 #, php-format
@@ -472,11 +471,10 @@ msgstr ""
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:157
 msgid ""
-"Media library attachment id. Add ?expand=<field> for url, sizes and alt "
-"text."
+"Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
 msgstr ""
-"Id privitka u medijskoj knjižnici. Dodajte ?expand=<field> za URL, veličine "
-"i alternativni tekst."
+"Id privitka u medijskoj knjižnici. Dodajte ?expand=<field> za URL, veličine i"
+" alternativni tekst."
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:164
 #, php-format
@@ -1063,8 +1061,99 @@ msgstr "Zadano za web-mjesto"
 
 msgid "Changes the language of the Morphic admin screens for your user only."
 msgstr ""
-"Mijenja jezik Morphic zaslona za administraciju samo za vaš korisnički "
-"račun."
+"Mijenja jezik Morphic zaslona za administraciju samo za vaš korisnički račun."
 
 msgid "Save"
 msgstr "Spremi"
+
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Ubrzajte WordPress podatke: prilagođena polja, sadržajne modele, podatke "
+"dodataka i pozadine aplikacija u indeksiranim tablicama, za performanse koje "
+"se skaliraju."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "složeni indeks treba eq vrijednost za svako polje"
+
+msgid "a relation is sent under the relations key"
+msgstr "relacija se šalje pod ključem relations"
+
+msgid "a request key was used concurrently"
+msgstr "ključ zahtjeva upotrijebljen je istodobno"
+
+msgid "data must be an object"
+msgstr "data mora biti objekt"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq mora biti vrijednost ili popis vrijednosti"
+
+msgid "index kind is ordered or fulltext"
+msgstr "vrsta indeksa je ordered ili fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "fulltext indeks mogu imati samo tekstualna i richtext polja"
+
+msgid "rev must be a whole number"
+msgstr "rev mora biti cijeli broj"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr "model je istodobno promijenjen; ponovno učitajte i pokušajte ponovno"
+
+msgid "this key is not a declared field"
+msgstr "ovaj ključ nije deklarirano polje"
+
+msgid "unknown language"
+msgstr "nepoznat jezik"
+
+msgid "within is scope or parent"
+msgstr "within je scope ili parent"
+
+msgid "Next"
+msgstr "Sljedeće"
+
+msgid "Page %d"
+msgstr "Stranica %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Veličina stranice. Fiksna je na 20 u Morphicu; Morphic Pro omogućuje web-"
+"mjestu da postavi veličinu i maksimum."
+
+msgid "Pages"
+msgstr "Stranice"
+
+msgid "Previous"
+msgstr "Prethodno"
+
+msgid "action must be delete, restore or purge"
+msgstr "action mora biti delete, restore ili purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "pošalji točno jedno od: ids, all, parent, where ili q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr "where i q odabiru unose izvan smeća; koristi ih samo za delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids mora biti popis od 1 do 100 ID-ova unosa"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Delete, restore ili purge više unosa"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Odaberi unose jednim od: ids (do 100), \"all\": true, parent, where "
+"(vrijednosti polja ili rasponi koje odgovara indeks, kao u upitima) ili q "
+"(pretraga). Dok je next null, pozovi ponovo i postavi cursor na next. where i"
+" q samo za delete. Purge zahtijeva administratora."

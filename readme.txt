@@ -4,7 +4,7 @@ Tags: performance, speed, custom fields, custom post types, headless cms
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.8.0
+Stable tag: 2.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,7 +92,7 @@ Morphic, this plugin, is complete on its own. Morphic Pro is a separate add-on f
 * Pro adds team work: approval workflow with a review queue, comments with mentions and assignments, field-level permissions, history with compare and restore, and an audit log.
 * Pro adds translation workflow: missing and outdated translations per language, side-by-side translating and XLIFF files for translators.
 * Pro adds speed and scale: a fast endpoint that skips the WordPress bootstrap, live views with counts and sums, a key-value store and batch transactions.
-* Pro adds site building and operations: Gutenberg blocks, ACF compatibility, bulk edit, more model templates and model sync between sites. It also adds API key permissions and rate limits, a webhook delivery log with replay, scheduled publishing, CSV import and export, and scheduled exports by email.
+* Pro adds site building and operations: your own page sizes for lists, Gutenberg blocks, ACF compatibility, bulk edit, more model templates and model sync between sites. It also adds API key permissions and rate limits, a webhook delivery log with replay, scheduled publishing, CSV import and export, and scheduled exports by email.
 
 = Privacy and external services =
 
@@ -118,7 +118,7 @@ Morphic Pro is a separate paid add-on for this plugin. This plugin works fully w
 
 1. Get a licence at https://morphicwp.com and choose a plan. Your licence key appears in My Account after purchase.
 2. Download the Morphic Pro zip from My Account at https://morphicwp.com/my-account/.
-3. In WordPress, go to Plugins → Add New → Upload Plugin, choose the zip, then install and activate it. The free Morphic plugin must be installed and active first, version 2.7.6 or newer.
+3. In WordPress, go to Plugins → Add New → Upload Plugin, choose the zip, then install and activate it. The free Morphic plugin must be installed and active first, version 2.10.0 or newer.
 4. Open Morphic → Settings → Licence, paste the key into "Enter a licence key" and click Activate. You can also use "Activate with my account".
 
 Pro features then appear in the Morphic menu.
@@ -132,6 +132,14 @@ It speeds up custom field and content queries, filters and REST API responses. I
 = Does Morphic replace a caching plugin? =
 
 No. Morphic isn't a page cache. Keep your caching plugin and use Morphic for the content queries it speeds up.
+
+= How are lists paged? =
+
+Every list comes in pages of 20: the REST API, the [morphic_list] shortcode and the archive pages of your models. Lists on your site show page links, and API responses carry a `next` cursor for the following page. With Morphic Pro you choose the page size and the maximum a caller may ask for, for the whole site or per model, in the settings, through the REST API or in PHP.
+
+= Can I delete many entries at once? =
+
+Yes. In a list, tick the box at the top, then choose to select all entries, all entries that match your filter or search, or everything in the bin. Delete moves them to the bin, and Restore brings them back. Administrators can also erase entries in the bin forever. The same works over the REST API with `POST /morphic/v1/items/<model>/bulk`, and in PHP with `Morphic\Morphic::bulk()`. Anyone who may delete entries of a model can use it.
 
 = Is it really free without limits? =
 
@@ -216,6 +224,15 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 
 == Changelog ==
 
+= 2.10.0 =
+Delete, restore or erase many entries at once: everything in a model, everything matching a filter or search, or everything in the bin.
+Small polish throughout.
+
+= 2.9.0 =
+Lists now come in pages of 20 everywhere, with page links under lists on your site.
+Faster and steadier under heavy traffic, with clearer messages when something is not right.
+Small fixes and polish throughout.
+
 = 2.8.0 =
 A clearer plugin description and a fuller FAQ.
 Small polish throughout.
@@ -285,6 +302,12 @@ A friendlier help area to get you started.
 A big release that brings a lot under one roof.
 
 == Upgrade Notice ==
+
+= 2.10.0 =
+Adds deleting many entries at once, from the list screen, the REST API and PHP.
+
+= 2.9.0 =
+A recommended update with paged lists that makes busy sites faster and steadier.
 
 = 2.8.0 =
 A recommended update with small improvements.

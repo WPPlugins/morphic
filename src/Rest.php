@@ -27,6 +27,7 @@ final class Rest
             ['/types/' . $name('type') . '/builds/(?P<struct>[a-z]+)/' . $name('name') . '/retry', 'POST', 'retryBuild'],
             ['/items/' . $name('type'), 'GET', 'items'],
             ['/items/' . $name('type'), 'POST', 'create'],
+            ['/items/' . $name('type') . '/bulk', 'POST', 'bulk'],
             ['/items/' . $name('type') . '/' . $id('id'), 'GET', 'item'],
             ['/items/' . $name('type') . '/' . $id('id'), 'PUT', 'update'],
             ['/items/' . $name('type') . '/' . $id('id'), 'PATCH', 'patch'],
@@ -87,7 +88,8 @@ final class Rest
             }
             return $response;
         } catch (Failure $failure) {
-            return new \WP_REST_Response($failure->body(), $failure->status());
+            $status = $failure->failure === 'forbidden' && !is_user_logged_in() ? rest_authorization_required_code() : $failure->status();
+            return new \WP_REST_Response($failure->body(), $status);
         } catch (\Throwable $e) {
             wp_trigger_error(__METHOD__, 'Morphic: ' . $e->getMessage(), E_USER_WARNING);
             $failure = Failure::unavailable(__('the request could not be completed; see the server error log', 'morphic'));
@@ -127,7 +129,13 @@ final class Rest
 
     public static function rev($value): ?int
     {
-        return $value === null || $value === '' ? null : (int) $value;
+        if ($value === null || $value === '') {
+            return null;
+        }
+        if (filter_var($value, FILTER_VALIDATE_INT) === false || (int) $value < 0) {
+            throw Failure::invalid('rev', 'invalid', __('rev must be a whole number', 'morphic'));
+        }
+        return (int) $value;
     }
 
     private static function types(\WP_REST_Request $request): array
@@ -207,8 +215,14 @@ final class Rest
     private static function retryBuild(\WP_REST_Request $request): array
     {
         self::admin();
-        Registry::instance()->get((string) $request['type']);
-        Builder::retry((string) $request['type'], (string) $request['struct'], (string) $request['name']);
+        $type = (string) $request['type'];
+        $struct = (string) $request['struct'];
+        $name = (string) $request['name'];
+        $manifest = Registry::instance()->get($type);
+        if (!array_key_exists($struct . ':' . $name, Builder::structures($manifest))) {
+            throw Failure::notFound($type . ' ' . $struct . ':' . $name);
+        }
+        Builder::retry($type, $struct, $name);
         return ['state' => 'building'];
     }
 
@@ -231,9 +245,20 @@ final class Rest
         return $params;
     }
 
+    private static function paged(\WP_REST_Request $request, ?string $type, callable $list): array
+    {
+        $query = self::query($request);
+        $limit = Paging::client($request)
+            ? Paging::size($type, $query['limit'] ?? null, 'api')
+            : Store::limit($query['limit'] ?? null);
+        $query['limit'] = $limit;
+        return ['limit' => $limit] + $list($query);
+    }
+
     private static function items(\WP_REST_Request $request): array
     {
-        return self::api()->items((string) $request['type'], self::query($request));
+        $type = (string) $request['type'];
+        return self::paged($request, $type, fn (array $query) => self::api()->items($type, $query));
     }
 
     private static function item(\WP_REST_Request $request): array
@@ -247,7 +272,11 @@ final class Rest
         $api = self::api();
         $manifest = $api->manifest($type, $id === null ? 'create' : 'update');
         $body = self::body($request);
-        $data = is_array($body['data'] ?? null) ? $body['data'] : [];
+        $hasData = is_array($body['data'] ?? null);
+        if (!$hasData && (!$merge || isset($body['data']))) {
+            throw Failure::invalid('data', 'required', __('data must be an object', 'morphic'));
+        }
+        $data = $hasData ? $body['data'] : [];
         $relations = is_array($body['relations'] ?? null) ? $body['relations'] : null;
         $parent = $id === null ? ($body['parent'] ?? null) : (array_key_exists('parent', $body) ? $body['parent'] : false);
         $request_key = isset($body['request']) ? (string) $body['request'] : ($request->get_header('idempotency_key') ?: null);
@@ -292,6 +321,15 @@ final class Rest
         return Access::shape($manifest, $node, Access::can($manifest, 'full'));
     }
 
+    private static function bulk(\WP_REST_Request $request): array
+    {
+        $body = self::body($request);
+        if (($body['action'] ?? null) === 'purge') {
+            self::admin();
+        }
+        return self::api()->bulk((string) $request['type'], $body, microtime(true) + Builder::REQUEST_BUDGET, Access::actor());
+    }
+
     private static function restore(\WP_REST_Request $request): array
     {
         $type = (string) $request['type'];
@@ -299,7 +337,11 @@ final class Rest
         self::api()->manifest($type, 'delete');
         self::owned($type, $id);
         $body = self::body($request);
-        $node = Store::instance()->restore($id, self::rev($body['rev'] ?? $request['rev']), Access::actor(), $body['request'] ?? null);
+        $rev = self::rev($body['rev'] ?? $request['rev']);
+        if ($rev === null) {
+            throw Failure::invalid('rev', 'required', __('rev must be a whole number', 'morphic'));
+        }
+        $node = Store::instance()->restore($id, $rev, Access::actor(), $body['request'] ?? null);
         return self::api()->shapeMany([$node], [], true)[0];
     }
 
@@ -323,7 +365,8 @@ final class Rest
 
     private static function find(\WP_REST_Request $request): array
     {
-        return self::api()->find((string) $request['type'], (string) $request['index'], self::query($request));
+        $type = (string) $request['type'];
+        return self::paged($request, $type, fn (array $query) => self::api()->find($type, (string) $request['index'], $query));
     }
 
     private static function by(\WP_REST_Request $request): array
@@ -333,7 +376,7 @@ final class Rest
 
     private static function edges(\WP_REST_Request $request): array
     {
-        return self::api()->edges((string) $request['id'], (string) $request['rel'], self::query($request));
+        return self::paged($request, null, fn (array $query) => self::api()->edges((string) $request['id'], (string) $request['rel'], $query));
     }
 
     private static function edgeWriter(string $src): void
@@ -359,7 +402,8 @@ final class Rest
 
     private static function search(\WP_REST_Request $request): array
     {
-        return self::api()->search((string) $request['type'], self::query($request));
+        $type = (string) $request['type'];
+        return self::paged($request, $type, fn (array $query) => self::api()->search($type, $query));
     }
 
     private static function webhooks(\WP_REST_Request $request): array
@@ -378,9 +422,8 @@ final class Rest
     private static function work(\WP_REST_Request $request): array
     {
         self::admin();
-        $last = (int) get_option('morphic_last_work', 0);
-        if (Builder::pending() && time() - $last > 60) {
-            Builder::run();
+        if (Builder::pending()) {
+            Builder::run(Builder::REQUEST_BUDGET);
         }
         return ['pending' => Builder::pending(), 'last' => (int) get_option('morphic_last_work', 0)];
     }

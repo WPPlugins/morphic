@@ -13,8 +13,8 @@ msgstr ""
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:22
 #, php-format
 msgid ""
-"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused."
-" Ask your host to switch to PHP 8.0 or newer."
+"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. "
+"Ask your host to switch to PHP 8.0 or newer."
 msgstr ""
 "Morphic vyžaduje PHP 8.0 nebo novější. Tento web běží na PHP %s, proto je "
 "Morphic pozastaven. Požádejte svého hostitele, aby přepnul na PHP 8.0 nebo "
@@ -256,8 +256,7 @@ msgstr "vyberte příspěvky, stránky, uživatele, taxonomii nebo typ příspě
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:308
 msgid "attached models need a filterable, unique number field called wpId"
 msgstr ""
-"připojené modely potřebují filtrovatelné, jedinečné číselné pole nazvané "
-"wpId"
+"připojené modely potřebují filtrovatelné, jedinečné číselné pole nazvané wpId"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:314
 #, php-format
@@ -464,11 +463,10 @@ msgstr "Unixový čas v milisekundách (při zápisu lze použít řetězce ISO 
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:157
 msgid ""
-"Media library attachment id. Add ?expand=<field> for url, sizes and alt "
-"text."
+"Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
 msgstr ""
-"ID přílohy z knihovny médií. Pro url, velikosti a alternativní text přidejte"
-" ?expand=<field>."
+"ID přílohy z knihovny médií. Pro url, velikosti a alternativní text přidejte "
+"?expand=<field>."
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:164
 #, php-format
@@ -609,8 +607,8 @@ msgstr "%1$s %2$s.%3$s je %4$s"
 msgid ""
 "the model changed since you opened it; reload and apply your changes again"
 msgstr ""
-"model se změnil od chvíle, kdy jste ho otevřeli; načtěte jej znovu a "
-"použijte své změny znovu"
+"model se změnil od chvíle, kdy jste ho otevřeli; načtěte jej znovu a použijte"
+" své změny znovu"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Registry.php:204
 msgid "the kind of a type never changes"
@@ -627,8 +625,7 @@ msgstr "Na %1$s odkazuje %2$s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Rest.php:93
 msgid "the request could not be completed; see the server error log"
-msgstr ""
-"požadavek nelze dokončit; podrobnosti najdete v protokolu chyb serveru"
+msgstr "požadavek nelze dokončit; podrobnosti najdete v protokolu chyb serveru"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Rest.php:118
 msgid "administrators only"
@@ -771,8 +768,7 @@ msgstr "%1$s je na rev %2$s, ne %3$s"
 #: /Users/bogdan/projects/datacms/morphic/src/Store.php:703
 #, php-format
 msgid "a %s stays under its partition root; set partition self to move it"
-msgstr ""
-"%s zůstává pod kořenem své oblasti; pro přesun nastavte partition self"
+msgstr "%s zůstává pod kořenem své oblasti; pro přesun nastavte partition self"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Store.php:706
 msgid "a node cannot be its own parent"
@@ -1057,3 +1053,94 @@ msgstr "Změní jazyk administrace Morphic jen pro váš účet."
 
 msgid "Save"
 msgstr "Uložit"
+
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Zrychlete data WordPressu: vlastní pole, modely obsahu, data pluginů a "
+"backendy aplikací v indexovaných tabulkách pro výkon, který se škáluje."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "složený index potřebuje hodnotu eq pro každé pole"
+
+msgid "a relation is sent under the relations key"
+msgstr "vztah se odesílá pod klíčem relations"
+
+msgid "a request key was used concurrently"
+msgstr "klíč požadavku byl použit současně"
+
+msgid "data must be an object"
+msgstr "data musí být objekt"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq musí být hodnota nebo seznam hodnot"
+
+msgid "index kind is ordered or fulltext"
+msgstr "typ indexu je ordered nebo fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "fulltext index mohou mít jen pole text a richtext"
+
+msgid "rev must be a whole number"
+msgstr "rev musí být celé číslo"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr "model byl mezitím změněn; obnovte stránku a zkuste to znovu"
+
+msgid "this key is not a declared field"
+msgstr "tento klíč není deklarované pole"
+
+msgid "unknown language"
+msgstr "neznámý jazyk"
+
+msgid "within is scope or parent"
+msgstr "within je scope nebo parent"
+
+msgid "Next"
+msgstr "Další"
+
+msgid "Page %d"
+msgstr "Stránka %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Velikost stránky. V Morphic pevně 20; Morphic Pro umožňuje webu nastavit "
+"velikost a maximum."
+
+msgid "Pages"
+msgstr "Stránky"
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "action must be delete, restore or purge"
+msgstr "action musí být delete, restore nebo purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "pošlete právě jedno z: ids, all, parent, where nebo q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr "where a q vybírají položky mimo koš; používejte je jen pro delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids musí být seznam 1 až 100 ID položek"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Delete, restore nebo purge mnoha položek"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Položky vyberte jedním z: ids (až 100), \"all\": true, parent, where (hodnoty"
+" polí nebo rozsahy obsluhované indexem, jako v dotazech) nebo q (hledání). "
+"Dokud je next null, zavolejte znovu s cursor nastaveným na next. where a q "
+"slouží jen k delete. Purge vyžaduje správce."

@@ -8,8 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : "
-"2);\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2);\n"
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:22
 #, php-format
@@ -18,8 +17,8 @@ msgid ""
 "Ask your host to switch to PHP 8.0 or newer."
 msgstr ""
 "Morphic vyžaduje PHP 8.0 alebo novšie. Tento web beží na PHP %s, preto je "
-"Morphic pozastavený. Požiadajte svojho hostiteľa, aby prepol na PHP 8.0 "
-"alebo novšie."
+"Morphic pozastavený. Požiadajte svojho hostiteľa, aby prepol na PHP 8.0 alebo"
+" novšie."
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
@@ -1047,7 +1046,6 @@ msgstr "%1$s odpovedal %2$s pre operáciu %3$s"
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-
 msgid "Interface language"
 msgstr "Jazyk rozhrania"
 
@@ -1063,3 +1061,94 @@ msgstr "Mení jazyk administračných obrazoviek Morphic iba pre váš účet."
 msgid "Save"
 msgstr "Uložiť"
 
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Zrýchlite údaje WordPressu: vlastné polia, typy obsahu, údaje pluginov a "
+"backendy aplikácií v indexovaných tabuľkách, pre výkon, ktorý sa škáluje."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "zložený index potrebuje hodnotu eq pre každé pole"
+
+msgid "a relation is sent under the relations key"
+msgstr "vzťah sa posiela pod kľúčom relations"
+
+msgid "a request key was used concurrently"
+msgstr "kľúč požiadavky bol použitý súbežne"
+
+msgid "data must be an object"
+msgstr "data musia byť objekt"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq musí byť hodnota alebo zoznam hodnôt"
+
+msgid "index kind is ordered or fulltext"
+msgstr "druh indexu je ordered alebo fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "fulltext index môžu použiť len polia text a richtext"
+
+msgid "rev must be a whole number"
+msgstr "rev musí byť celé číslo"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr ""
+"typ obsahu bol zmenený v tom istom čase; obnovte stránku a skúste to znova"
+
+msgid "this key is not a declared field"
+msgstr "tento kľúč nie je deklarované pole"
+
+msgid "unknown language"
+msgstr "neznámy jazyk"
+
+msgid "within is scope or parent"
+msgstr "within je scope alebo parent"
+
+msgid "Next"
+msgstr "Ďalej"
+
+msgid "Page %d"
+msgstr "Strana %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Veľkosť strany. Pevne 20 v Morphic; Morphic Pro umožňuje webu nastaviť "
+"veľkosť a maximum."
+
+msgid "Pages"
+msgstr "Strany"
+
+msgid "Previous"
+msgstr "Späť"
+
+msgid "action must be delete, restore or purge"
+msgstr "action musí byť delete, restore alebo purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "pošlite presne jeden z: ids, all, parent, where alebo q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr "where a q vyberajú záznamy mimo koša; používajte ich len na delete"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids musí byť zoznam 1 až 100 ids záznamov"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Delete, restore alebo purge viacero záznamov"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Vyberte záznamy jednou z možností: ids (až 100), \"all\": true, parent, where"
+" (hodnoty polí alebo rozsahy, ktoré spracuje index, ako v dotazoch) alebo q "
+"(hľadanie). Kým next nie je null, volajte znova s cursor nastaveným na next. "
+"where a q iba na delete. Purge vyžaduje správcu."

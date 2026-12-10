@@ -333,6 +333,9 @@ final class Attach
         Rest::route('/attached/(?P<target>[a-z0-9_:-]+)/(?P<id>\d+)', 'GET', function (\WP_REST_Request $request): array {
             $target = (string) $request['target'];
             $id = (int) $request['id'];
+            if ($target === 'user' ? !get_userdata($id) : (str_starts_with($target, 'term:') ? !get_term($id) : !get_post($id))) {
+                throw Failure::notFound($target . ' ' . $id);
+            }
             $allowed = $target === 'user' ? current_user_can('edit_user', $id) : (str_starts_with($target, 'term:') ? current_user_can('edit_term', $id) : current_user_can('edit_post', $id));
             if (!$allowed) {
                 throw new Failure('forbidden', __('you may not see the fields attached to this item', 'morphic'));

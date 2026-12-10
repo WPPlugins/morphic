@@ -29,6 +29,9 @@ final class Validator
         }
         $out = $old !== null ? $this->unknown($manifest->fields, $old) : [];
         foreach ($incoming as $name => $value) {
+            if (isset($manifest->relations[$name])) {
+                throw Failure::invalid($name, 'relation', __('a relation is sent under the relations key', 'morphic'));
+            }
             if (!isset($manifest->fields[$name])) {
                 $out[$name] = $value;
             }
@@ -183,7 +186,7 @@ final class Validator
         switch ($kind) {
             case 'text':
             case 'richtext':
-                if (!is_string($value) && !is_int($value) && !is_float($value)) {
+                if (!is_string($value)) {
                     /* translators: %s: field path */
                     throw Failure::invalid($path, 'type', sprintf(__('%s is text', 'morphic'), $path));
                 }
@@ -332,7 +335,7 @@ final class Validator
                     }
                     unset($item['__component']);
                     $component = $this->registry->get($name, 'component');
-                    $out[] = ['__component' => $name] + $this->object($component->fields, $item, $path . '.' . $i, $depth);
+                    $out[] = ['__component' => $name] + $this->object($component->fields, $item, $path . '.' . $i, $depth, false);
                 }
                 return $out;
             case 'list':
@@ -375,7 +378,7 @@ final class Validator
         }
     }
 
-    private function object(array $fields, $value, string $path, int $depth): array
+    private function object(array $fields, $value, string $path, int $depth, bool $strict = true): array
     {
         if (!is_array($value) || ($value && (PHP_VERSION_ID >= 80100 ? array_is_list($value) : self::isList($value)))) {
             /* translators: %s: field path */
@@ -388,6 +391,9 @@ final class Validator
         $out = [];
         foreach ($value as $name => $item) {
             if (!isset($fields[$name])) {
+                if ($strict) {
+                    throw Failure::invalid($path . '.' . $name, 'unknown', __('this key is not a declared field', 'morphic'));
+                }
                 $out[$name] = $item;
             }
         }

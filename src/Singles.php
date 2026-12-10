@@ -18,8 +18,17 @@ final class Singles
         return is_array($m) && is_string($m['id'] ?? null) ? $m['id'] : null;
     }
 
+    private static function assertSingle(string $type): void
+    {
+        if (empty(Registry::instance()->get($type)->raw['single'])) {
+            /* translators: %s: type name */
+            throw new Failure('not_found', sprintf(__('%s is not a settings page', 'morphic'), $type));
+        }
+    }
+
     public static function entry(string $type): ?array
     {
+        self::assertSingle($type);
         if (array_key_exists($type, self::$cache)) {
             return self::$cache[$type];
         }
@@ -48,6 +57,12 @@ final class Singles
             /* translators: %s: type name */
             throw Failure::invalid('type', 'single', sprintf(__('%s is not a settings page', 'morphic'), $type));
         }
+        foreach (array_keys($data) as $name) {
+            if ($name !== '_i18n' && !isset($m->fields[$name])) {
+                /* translators: 1: field name, 2: model name */
+                throw Failure::invalid((string) $name, 'unknown', sprintf(__('%1$s is not a field of %2$s', 'morphic'), $name, $type));
+            }
+        }
         $node = Store::instance()->atomic(function () use ($type, $data, $rev) {
             $id = self::id($type);
             if ($id === null) {
@@ -70,6 +85,7 @@ final class Singles
                 /* translators: %s: type name */
                 throw new Failure('forbidden', sprintf(__('you may not read %s', 'morphic'), $type));
             }
+            self::assertSingle($type);
             $id = self::id($type);
             if ($id === null) {
                 return ['id' => null, 'type' => $type, 'rev' => 0, 'data' => new \stdClass()];

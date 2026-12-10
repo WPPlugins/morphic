@@ -191,41 +191,44 @@ final class Registry
 
     public function save(array $raw, array $steps, ?int $base = null): Manifest
     {
-        global $wpdb;
-        $this->load();
         $type = (string) ($raw['type'] ?? '');
-        $previous = $this->latest[$type] ?? null;
-        unset($raw['retired']);
-        if ($previous !== null) {
-            if ($base !== null && (int) $previous['v'] !== $base) {
-                throw new Failure('conflict', __('the model changed since you opened it; reload and apply your changes again', 'morphic'));
+        return $this->locked($type, function () use ($raw, $steps, $base, $type): Manifest {
+            $previous = $this->latestRow($type);
+            unset($raw['retired']);
+            if ($previous !== null) {
+                if ($base !== null && (int) $previous['v'] !== $base) {
+                    throw new Failure('conflict', __('the model changed since you opened it; reload and apply your changes again', 'morphic'));
+                }
+                if (($previous['kind'] ?? 'node') !== ($raw['kind'] ?? 'node')) {
+                    throw Failure::invalid('kind', 'immutable', __('the kind of a type never changes', 'morphic'));
+                }
+                if (($previous['kind'] ?? 'node') === 'node' && ($previous['prefix'] ?? '') !== ($raw['prefix'] ?? '')) {
+                    throw Failure::invalid('prefix', 'immutable', __('the prefix of a type never changes', 'morphic'));
+                }
+                if (empty($previous['retired']) && !$steps && self::unversioned($raw) == self::unversioned($previous)) {
+                    return new Manifest($previous);
+                }
             }
-            if (($previous['kind'] ?? 'node') !== ($raw['kind'] ?? 'node')) {
-                throw Failure::invalid('kind', 'immutable', __('the kind of a type never changes', 'morphic'));
+            $v = $previous !== null ? (int) $previous['v'] + 1 : 1;
+            $upgrade = $previous['upgrade'] ?? [];
+            if ($previous !== null && $steps) {
+                $upgrade[(string) ($v - 1)] = array_values($steps);
             }
-            if (($previous['kind'] ?? 'node') === 'node' && ($previous['prefix'] ?? '') !== ($raw['prefix'] ?? '')) {
-                throw Failure::invalid('prefix', 'immutable', __('the prefix of a type never changes', 'morphic'));
+            $raw['v'] = $v;
+            if ($upgrade) {
+                $raw['upgrade'] = $upgrade;
+            } else {
+                unset($raw['upgrade']);
             }
-        }
-        $v = $previous !== null ? (int) $previous['v'] + 1 : 1;
-        $upgrade = $previous['upgrade'] ?? [];
-        if ($previous !== null && $steps) {
-            $upgrade[(string) ($v - 1)] = array_values($steps);
-        }
-        $raw['v'] = $v;
-        if ($upgrade) {
-            $raw['upgrade'] = $upgrade;
-        } else {
-            unset($raw['upgrade']);
-        }
-        $manifest = new Manifest($raw);
-        $old = $previous !== null && empty($previous['retired']) ? new Manifest($previous) : null;
-        $manifest->check($this, $old);
-        $this->insert($type, $v, $raw);
-        Builder::plan($old, $manifest);
-        $this->flush();
-        do_action('morphic/model_saved', $manifest);
-        return $this->get($type, $manifest->kind);
+            $manifest = new Manifest($raw);
+            $old = $previous !== null && empty($previous['retired']) ? new Manifest($previous) : null;
+            $manifest->check($this, $old);
+            $this->insert($type, $v, $raw);
+            Builder::plan($old, $manifest);
+            $this->flush();
+            do_action('morphic/model_saved', $manifest);
+            return $this->get($type, $manifest->kind);
+        });
     }
 
     public function retire(string $type): void
@@ -250,10 +253,51 @@ final class Registry
                 throw Failure::invalid('type', 'in_use', sprintf(__('%1$s is referenced by %2$s', 'morphic'), $type, $other));
             }
         }
-        $raw['v'] = (int) $raw['v'] + 1;
-        $raw['retired'] = true;
-        $this->insert($type, (int) $raw['v'], $raw);
-        $this->flush();
+        $this->locked($type, function () use ($type): void {
+            $raw = $this->latestRow($type);
+            $raw['v'] = (int) $raw['v'] + 1;
+            $raw['retired'] = true;
+            $this->insert($type, (int) $raw['v'], $raw);
+            $this->flush();
+        });
+    }
+
+    private function locked(string $type, callable $work): mixed
+    {
+        global $wpdb;
+        $lock = 'morphic_type_' . $type;
+        $acquired = $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock));
+        if ($wpdb->last_error !== '') {
+            wp_trigger_error(__METHOD__, 'Morphic database error: ' . $wpdb->last_error, E_USER_WARNING);
+            throw Failure::unavailable(__('the database could not complete the request; see the server error log', 'morphic'));
+        }
+        if ((string) $acquired !== '1') {
+            throw new Failure('conflict', __('the model was changed at the same time; reload and try again', 'morphic'));
+        }
+        try {
+            return $work();
+        } finally {
+            $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
+        }
+    }
+
+    private function latestRow(string $type): ?array
+    {
+        global $wpdb;
+        $row = $wpdb->get_row(
+            $wpdb->prepare('SELECT v, manifest FROM %i WHERE type = %s ORDER BY v DESC LIMIT 1', Schema::table('type'), $type),
+            ARRAY_A
+        );
+        if ($wpdb->last_error !== '') {
+            wp_trigger_error(__METHOD__, 'Morphic database error: ' . $wpdb->last_error, E_USER_WARNING);
+            throw Failure::unavailable(__('the database could not complete the request; see the server error log', 'morphic'));
+        }
+        return $row === null ? null : json_decode($row['manifest'], true);
+    }
+
+    private static function unversioned(array $manifest): array
+    {
+        return array_diff_key($manifest, ['v' => true, 'upgrade' => true, 'retired' => true]);
     }
 
     private static function usesComponent(array $fields, string $component): bool

@@ -53,6 +53,13 @@ if (!function_exists('morphic_update')) {
     }
 }
 
+if (!function_exists('morphic_page_size')) {
+    function morphic_page_size(?string $type = null): int
+    {
+        return \Morphic\Paging::size($type, null, 'php');
+    }
+}
+
 if (!function_exists('morphic_setting')) {
     function morphic_setting(string $type, ?string $field = null)
     {

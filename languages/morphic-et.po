@@ -16,9 +16,9 @@ msgid ""
 "Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. "
 "Ask your host to switch to PHP 8.0 or newer."
 msgstr ""
-"Morphic vajab PHP 8.0 või uuemat versiooni. See sait kasutab PHP %s, "
-"seetõttu on Morphic peatatud. Palu oma hostimisteenuse pakkujal lülituda PHP "
-"8.0 või uuemale versioonile."
+"Morphic vajab PHP 8.0 või uuemat versiooni. See sait kasutab PHP %s, seetõttu"
+" on Morphic peatatud. Palu oma hostimisteenuse pakkujal lülituda PHP 8.0 või "
+"uuemale versioonile."
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
@@ -123,7 +123,8 @@ msgstr "võti %s"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:21
 msgid "Morphic: the stored languages are invalid, so the site locale is used."
-msgstr "Morphic: salvestatud keeled on vigased, seetõttu kasutatakse saidi keelt."
+msgstr ""
+"Morphic: salvestatud keeled on vigased, seetõttu kasutatakse saidi keelt."
 
 #: /Users/bogdan/projects/datacms/morphic/src/Languages.php:48
 msgid "language codes look like en, fr or pt-br"
@@ -423,8 +424,8 @@ msgstr "postitusetüüpi %s ei saa importida"
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:299
 msgid "model must start with a letter and use only a-z, 0-9 and _ (max 64)"
 msgstr ""
-"mudeli nimi peab algama tähega ja sisaldama ainult tähti a–z, numbreid 0–9 "
-"ja _ (kuni 64)"
+"mudeli nimi peab algama tähega ja sisaldama ainult tähti a–z, numbreid 0–9 ja"
+" _ (kuni 64)"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Migrate.php:303
 #, php-format
@@ -1042,7 +1043,6 @@ msgstr "%1$s vastas tehtele %3$s: %2$s"
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-
 msgid "Interface language"
 msgstr "Liidese keel"
 
@@ -1058,3 +1058,96 @@ msgstr "Muudab ainult sinu kasutaja Morphicu haldusvaadete keelt."
 msgid "Save"
 msgstr "Salvesta"
 
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Kiirenda WordPressi andmeid: kohandatud väljad, sisumudelid, pistikprogrammi "
+"andmed ja rakenduste taustaosad indekseeritud tabelites, et jõudlus "
+"skaleeruks."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "liitindeks vajab iga välja jaoks eq väärtust"
+
+msgid "a relation is sent under the relations key"
+msgstr "seos saadetakse võtme relations all"
+
+msgid "a request key was used concurrently"
+msgstr "päringu võtit kasutati samaaegselt"
+
+msgid "data must be an object"
+msgstr "data peab olema objekt"
+
+msgid "eq must be a value or a list of values"
+msgstr "eq peab olema väärtus või väärtuste loend"
+
+msgid "index kind is ordered or fulltext"
+msgstr "indeksi liik on ordered või fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "fulltext-indeksit saavad kasutada ainult tekst- ja richtext-väljad"
+
+msgid "rev must be a whole number"
+msgstr "rev peab olema täisarv"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr "mudelit muudeti samal ajal; laadi uuesti ja proovi uuesti"
+
+msgid "this key is not a declared field"
+msgstr "seda võtit ei ole deklareeritud väljana"
+
+msgid "unknown language"
+msgstr "tundmatu keel"
+
+msgid "within is scope or parent"
+msgstr "within on scope või parent"
+
+msgid "Next"
+msgstr "Järgmine"
+
+msgid "Page %d"
+msgstr "Lehekülg %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Lehe suurus. Morphicus fikseeritud 20 peale; Morphic Pro lubab saidil määrata"
+" suuruse ja maksimumi."
+
+msgid "Pages"
+msgstr "Lehed"
+
+msgid "Previous"
+msgstr "Eelmine"
+
+msgid "action must be delete, restore or purge"
+msgstr "action peab olema delete, restore või purge"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "saada täpselt üks: ids, all, parent, where või q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr ""
+"where ja q valivad prügikastist väljas olevaid kirjeid; kasuta neid delete "
+"puhul ainult"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "ids peab olema nimekiri 1–100 kirje ID-st"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Delete, restore või purge mitu kirjet"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Vali kirjed ühega järgmistest: ids (kuni 100), \"all\": true, parent, where "
+"(väärtused või vahemikud, mille vastuse annab indeks, nagu päringutes) või q "
+"(otsing). Kuni next on null, kutsu uuesti, määrates cursor väärtuseks next. "
+"where ja q ainult delete. Purge nõuab administraatorit."

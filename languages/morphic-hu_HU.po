@@ -13,12 +13,12 @@ msgstr ""
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:22
 #, php-format
 msgid ""
-"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused."
-" Ask your host to switch to PHP 8.0 or newer."
+"Morphic needs PHP 8.0 or newer. This site runs PHP %s, so Morphic is paused. "
+"Ask your host to switch to PHP 8.0 or newer."
 msgstr ""
-"A Morphichoz PHP 8.0 vagy újabb verzió szükséges. Ez a webhely PHP %s "
-"verziót futtat, ezért a Morphic szünetel. Kérje meg tárhelyszolgáltatóját, "
-"hogy váltson PHP 8.0 vagy újabb verzióra."
+"A Morphichoz PHP 8.0 vagy újabb verzió szükséges. Ez a webhely PHP %s verziót"
+" futtat, ezért a Morphic szünetel. Kérje meg tárhelyszolgáltatóját, hogy "
+"váltson PHP 8.0 vagy újabb verzióra."
 
 #: /Users/bogdan/projects/datacms/morphic/morphic.php:58
 msgid "Every minute (Morphic)"
@@ -347,8 +347,8 @@ msgstr "a dinamikus zóna felsorolja a komponenseit"
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:406
 msgid "a list holds text, number, bool, time, enum, id, media or object"
 msgstr ""
-"a lista szöveget, számot, logikai, idő, enum, azonosító, média vagy objektum"
-" típust tartalmazhat"
+"a lista szöveget, számot, logikai, idő, enum, azonosító, média vagy objektum "
+"típust tartalmazhat"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Manifest.php:412
 msgid "an enum list lists its values"
@@ -450,8 +450,8 @@ msgstr "20 ilyen: %1$s = %2$s"
 #, php-format
 msgid "no index of %s answers this query; add a filter for these fields"
 msgstr ""
-"a(z) %s egyik indexe sem felel meg ennek a lekérdezésnek; adjon hozzá szűrőt"
-" ezekhez a mezőkhöz"
+"a(z) %s egyik indexe sem felel meg ennek a lekérdezésnek; adjon hozzá szűrőt "
+"ezekhez a mezőkhöz"
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:61
 #, php-format
@@ -481,11 +481,10 @@ msgstr ""
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:157
 msgid ""
-"Media library attachment id. Add ?expand=<field> for url, sizes and alt "
-"text."
+"Media library attachment id. Add ?expand=<field> for url, sizes and alt text."
 msgstr ""
-"Médiatár-melléklet azonosítója. Az URL-hez, méretekhez és alt szöveghez adja"
-" meg a ?expand=<field> paramétert."
+"Médiatár-melléklet azonosítója. Az URL-hez, méretekhez és alt szöveghez adja "
+"meg a ?expand=<field> paramétert."
 
 #: /Users/bogdan/projects/datacms/morphic/src/OpenApi.php:164
 #, php-format
@@ -596,8 +595,7 @@ msgstr "Átmenetileg nem elérhető, vagy az index épül; próbálja meg újra"
 #: /Users/bogdan/projects/datacms/morphic/src/Schema.php:125
 #: /Users/bogdan/projects/datacms/morphic/src/Store.php:609
 msgid "the database could not complete the request; see the server error log"
-msgstr ""
-"az adatbázis nem tudta befejezni a kérést; lásd a szerver hibanaplóját"
+msgstr "az adatbázis nem tudta befejezni a kérést; lásd a szerver hibanaplóját"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Registry.php:120
 #: /Users/bogdan/projects/datacms/morphic/src/Registry.php:237
@@ -625,8 +623,8 @@ msgstr "%1$s %2$s.%3$s értéke %4$s"
 msgid ""
 "the model changed since you opened it; reload and apply your changes again"
 msgstr ""
-"a modell megváltozott, mióta megnyitotta; töltse be újra, és alkalmazza újra"
-" a módosításait"
+"a modell megváltozott, mióta megnyitotta; töltse be újra, és alkalmazza újra "
+"a módosításait"
 
 #: /Users/bogdan/projects/datacms/morphic/src/Registry.php:204
 msgid "the kind of a type never changes"
@@ -1075,3 +1073,98 @@ msgstr ""
 
 msgid "Save"
 msgstr "Mentés"
+
+msgid "Morphic – Adaptive Content Engine"
+msgstr "Morphic – Adaptive Content Engine"
+
+msgid ""
+"Speed up WordPress data: custom fields, content models, plugin data and app "
+"backends in indexed tables, for performance that scales."
+msgstr ""
+"Gyorsítsa a WordPress-adatokat: egyéni mezők, tartalommodellek, "
+"bővítményadatok és alkalmazás-háttérrendszerek indexelt táblákban, a jól "
+"skálázódó teljesítményért."
+
+msgid "a composite index needs an eq value for each field"
+msgstr "az összetett indexhez minden mezőhöz egy eq érték kell"
+
+msgid "a relation is sent under the relations key"
+msgstr "a kapcsolat a relations kulcs alatt kerül elküldésre"
+
+msgid "a request key was used concurrently"
+msgstr "egy kéréskulcsot egyidejűleg használtak"
+
+msgid "data must be an object"
+msgstr "a data csak objektum lehet"
+
+msgid "eq must be a value or a list of values"
+msgstr "az eq egy érték vagy értéklista kell legyen"
+
+msgid "index kind is ordered or fulltext"
+msgstr "az index típusa ordered vagy fulltext"
+
+msgid "only text and richtext fields take a fulltext index"
+msgstr "fulltext indexet csak szöveg- és richtext-mezők kaphatnak"
+
+msgid "rev must be a whole number"
+msgstr "a rev egész szám kell legyen"
+
+msgid "the model was changed at the same time; reload and try again"
+msgstr "a modellt közben módosították; töltse újra, és próbálja újra"
+
+msgid "this key is not a declared field"
+msgstr "ez a kulcs nincs mezőként deklarálva"
+
+msgid "unknown language"
+msgstr "ismeretlen nyelv"
+
+msgid "within is scope or parent"
+msgstr "a within scope vagy parent lehet"
+
+msgid "Next"
+msgstr "Következő"
+
+msgid "Page %d"
+msgstr "Oldal %d"
+
+msgid ""
+"Page size. Fixed at 20 in Morphic; Morphic Pro lets the site set the size and"
+" the maximum."
+msgstr ""
+"Oldalméret. A Morphicben 20-ra van rögzítve; a Morphic Pro-ban a webhely "
+"állíthatja be a méretet és a maximumot."
+
+msgid "Pages"
+msgstr "Oldalak"
+
+msgid "Previous"
+msgstr "Előző"
+
+msgid "action must be delete, restore or purge"
+msgstr "az action csak delete, restore vagy purge lehet"
+
+msgid "send exactly one of ids, all, parent, where or q"
+msgstr "pontosan egyet küldjön ezek közül: ids, all, parent, where vagy q"
+
+msgid "where and q select entries outside the bin; use them only to delete"
+msgstr ""
+"a where és a q a kukán kívüli bejegyzéseket jelöli ki; csak delete esetén "
+"használja őket"
+
+msgid "ids must be a list of 1 to 100 entry ids"
+msgstr "az ids 1 és 100 közötti bejegyzésazonosítókból álló lista legyen"
+
+msgid "Delete, restore or purge many entries"
+msgstr "Delete, restore vagy purge több bejegyzésen"
+
+msgid ""
+"Choose the entries with one of: ids (up to 100), \"all\": true, parent, where"
+" (field values or ranges answered by an index, as in queries) or q (search). "
+"Until next is null, call again with cursor set to next. where and q only "
+"delete. Purge needs an administrator."
+msgstr ""
+"Válassza ki a bejegyzéseket az alábbiak egyikével: ids (legfeljebb 100), "
+"\"all\": true, parent, where (mezőértékek vagy indexel megválaszolt "
+"tartományok, ahogy a lekérdezésekben) vagy q (keresés). Amíg a next értéke "
+"null, hívja újra a cursor next értékkel. A where és a q csak delete. A purge "
+"rendszergazdát igényel."
