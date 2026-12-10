@@ -358,8 +358,8 @@ export default async function collection({ type, params }, ctx) {
           progress();
         } while (cursor);
       } else {
-        for (let i = 0; i < ids.length; i += 100) {
-          const r = await api('POST', 'items/' + type + '/bulk', { action, ids: ids.slice(i, i + 100) });
+        for (let i = 0; i < ids.length; i += 100000) {
+          const r = await api('POST', 'items/' + type + '/bulk', { action, ids: ids.slice(i, i + 100000) });
           done += r.done;
           failed.push(...r.failed);
           progress();
@@ -376,7 +376,7 @@ export default async function collection({ type, params }, ctx) {
 
   drawTabs();
   drawToolbar();
-  root.append(head, tabs, toolbar, chips, body, bulk);
+  root.append(head, tabs, toolbar, chips, bulk, body);
   reload();
   return root;
 }

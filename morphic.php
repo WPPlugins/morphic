@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 const MORPHIC_HEADER = <<<'HEADER'
 Plugin Name: Morphic – Adaptive Content Engine
 Description: Speed up WordPress data: custom fields, content models, plugin data and app backends in indexed tables, for performance that scales.
-Version: 2.10.1
+Version: 2.10.2
 Requires at least: 6.9
 Requires PHP: 8.0
 License: GPL-2.0-or-later
@@ -26,7 +26,7 @@ if (PHP_VERSION_ID < 80000) {
 }
 
 define('MORPHIC_FILE', __FILE__);
-define('MORPHIC_VERSION', '2.10.1');
+define('MORPHIC_VERSION', '2.10.2');
 
 require __DIR__ . '/src/autoload.php';
 require __DIR__ . '/src/functions.php';

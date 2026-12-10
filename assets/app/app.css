@@ -252,7 +252,7 @@ kbd.mx-kbd, .mx-root kbd, .mx-layer kbd { font: 500 11px/1 var(--mx-font); paddi
 .mx-table .mx-cell-check { width: 36px; padding-right: 0; }
 .mx-table .mx-cell-title { font-weight: 550; }
 .mx-table .mx-cell-faint { color: var(--mx-text-3); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.mx-bulkbar { position: sticky; bottom: 16px; margin: 12px auto 0; width: max-content; max-width: calc(100% - 24px); flex-wrap: wrap; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 999px; background: var(--mx-text); color: var(--mx-bg); box-shadow: var(--mx-shadow-lg); font-size: 13px; }
+.mx-bulkbar { position: sticky; top: 8px; z-index: 5; margin: 0 auto 12px; width: max-content; max-width: calc(100% - 24px); flex-wrap: wrap; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 999px; background: var(--mx-text); color: var(--mx-bg); box-shadow: var(--mx-shadow-lg); font-size: 13px; }
 .mx-bulkbar .mx-btn { height: 28px; border-radius: 999px; }
 .mx-pager { display: flex; justify-content: center; padding: 14px; }
 

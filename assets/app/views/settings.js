@@ -105,7 +105,7 @@ async function webhooks(ctx) {
   const st = data.status;
   const list = h('div', { class: 'mx-stack' });
   const nodeTypes = models('node');
-  const kinds = [['put', __('Created or edited')], ['delete', __('Moved to bin')], ['restore', __('Restored')], ['purge', __('Erased')], ['edge_put', __('Linked')], ['edge_delete', __('Unlinked')]];
+  const kinds = [['put', __('Created or edited')], ['delete', __('Moved to bin')], ['restore', __('Restored')], ['purge', __('Erased')], ['delete_many', __('Many moved to bin')], ['purge_many', __('Many erased')], ['edge_put', __('Linked')], ['edge_delete', __('Unlinked')]];
   const draw = () => fill(list, ...(items.length ? items.map((hook, i) => h('div', { class: 'mx-card' }, h('div', { class: 'mx-card-body mx-stack' },
     h('div', { class: 'mx-row' }, h('div', { style: { flex: 1 } }, field(__('Address'), input(hook.url, { type: 'url', placeholder: 'https://example.com/hooks/morphic', oninput: (e) => { hook.url = e.target.value; } }))),
       h('div', { style: { paddingTop: '22px' } }, switchControl(hook.enabled !== false, (v) => { hook.enabled = v; }, __('Enabled'))),

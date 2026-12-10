@@ -66,6 +66,7 @@ final class Bridge
         }, 5);
         add_action('morphic/written', [self::class, 'written'], 20, 6);
         add_action('morphic/deleted', [self::class, 'deleted'], 20, 4);
+        add_action('morphic/deleted_many', [self::class, 'deletedMany'], 20, 4);
         add_filter('post_type_link', [self::class, 'link'], 10, 2);
         add_filter('get_post_metadata', [self::class, 'meta'], 10, 4);
         add_action('morphic/work', [self::class, 'backfill'], 20, 2);
@@ -198,6 +199,18 @@ final class Bridge
     public static function deleted($store, Manifest $m, array $node, int $at): void
     {
         self::sync($m, $node);
+    }
+
+    public static function deletedMany($store, Manifest $m, array $ids, int $at): void
+    {
+        if (!in_array($m->type, self::models(), true)) {
+            return;
+        }
+        foreach (array_chunk($ids, 500) as $chunk) {
+            foreach ($store->getMany($chunk, true) as $node) {
+                self::sync($m, ['deleted' => $at] + $node);
+            }
+        }
     }
 
     public static function link(string $url, \WP_Post $post): string

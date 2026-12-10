@@ -353,55 +353,103 @@ final class Api
         if ($bin && in_array($mode, ['where', 'q'], true)) {
             throw Failure::invalid($mode, 'invalid', __('where and q select entries outside the bin; use them only to delete', 'morphic'));
         }
+        $field = $manifest->publishField();
+        $visible = $field !== null && !$this->allows($manifest, 'update') ? $this->store->jsonField($field) . " = 'published'" : '';
         if ($mode === 'ids') {
             $ids = $q['ids'];
-            if (!is_array($ids) || !$ids || count($ids) > 100 || array_values($ids) !== $ids || array_filter($ids, 'is_string') !== $ids) {
-                throw Failure::invalid('ids', 'invalid', __('ids must be a list of 1 to 100 entry ids', 'morphic'));
-            }
-            $visible = [];
-            foreach ($this->store->getMany($ids, true) as $node) {
-                if ($node['type'] === $type && !$this->hidden($manifest, $node)) {
-                    $visible[$node['id']] = true;
-                }
+            if (!is_array($ids) || !$ids || count($ids) > Store::BULK_LIST || array_values($ids) !== $ids || array_filter($ids, 'is_string') !== $ids) {
+                /* translators: %d: largest number of ids in one call */
+                throw Failure::invalid('ids', 'invalid', sprintf(__('ids must be a list of 1 to %d entry ids', 'morphic'), Store::BULK_LIST));
             }
             $failed = [];
-            foreach (array_diff($ids, array_keys($visible)) as $id) {
-                $failed[] = ['id' => $id] + Failure::notFound($type . ' ' . $id)->body();
+            if ($visible !== '') {
+                $allowed = array_flip($this->store->matching($type, $ids, $visible));
+                foreach ($ids as $id) {
+                    if (!isset($allowed[$id])) {
+                        $failed[] = ['id' => $id] + Failure::notFound($type . ' ' . $id)->body();
+                    }
+                }
+                $ids = array_keys($allowed);
             }
-            $result = $this->store->bulk($type, $action, array_keys($visible), $actor);
-            return ['done' => $result['done'], 'failed' => array_merge($failed, $result['failed']), 'next' => null];
+            $result = $this->store->bulk($type, $action, $ids, $actor);
+            return ['done' => $result['done'], 'failed' => array_slice(array_merge($failed, $result['failed']), 0, 100), 'next' => null];
         }
-        $plan = null;
-        if ($mode === 'where') {
-            $plan = is_array($q['where']) && $q['where'] ? Query::plan($manifest, $q['where']) : null;
-            if ($plan === null) {
-                /* translators: %s: content type name */
-                throw Failure::invalid('where', 'no_access_path', sprintf(__('no index of %s answers this query; add a filter for these fields', 'morphic'), $type));
-            }
-        }
-        $text = $mode === 'q' && is_scalar($q['q']) ? trim((string) $q['q']) : '';
-        if ($mode === 'q' && $text === '') {
-            throw Failure::invalid('q', 'required', __('search needs q', 'morphic'));
-        }
-        $field = isset($q['field']) && is_string($q['field']) && $q['field'] !== '' ? $q['field'] : null;
-        $parent = $mode === 'parent' && $q['parent'] !== null && $q['parent'] !== '' ? (string) $q['parent'] : null;
-        $cursor = $mode !== 'q' && isset($q['cursor']) && $q['cursor'] !== '' ? (string) $q['cursor'] : null;
         $done = 0;
         $failed = [];
+        if ($mode === 'q') {
+            $text = is_scalar($q['q']) ? trim((string) $q['q']) : '';
+            if ($text === '') {
+                throw Failure::invalid('q', 'required', __('search needs q', 'morphic'));
+            }
+            $in = isset($q['field']) && is_string($q['field']) && $q['field'] !== '' ? $q['field'] : null;
+            do {
+                $ids = array_column(array_filter(array_column($this->store->search($type, $in, $text, Store::PAGE_MAX), 'node'), fn ($n) => !$this->hidden($manifest, $n)), 'id');
+                $result = $this->store->bulk($type, $action, $ids, $actor);
+                $done += $result['done'];
+                $failed = array_slice(array_merge($failed, $result['failed']), 0, 100);
+                $more = $result['done'] > 0;
+            } while ($more && microtime(true) < $deadline);
+            return ['done' => $done, 'failed' => $failed, 'next' => $more ? 'more' : null];
+        }
+        $parent = null;
+        if ($mode === 'parent') {
+            $parent = is_string($q['parent']) && Id::valid($q['parent']) ? $q['parent'] : null;
+            if ($parent === null) {
+                throw Failure::invalid('parent', 'invalid', __('parent must be an entry id', 'morphic'));
+            }
+        }
+        $where = $visible;
+        if ($mode === 'where') {
+            if (!is_array($q['where']) || !$q['where']) {
+                throw Failure::invalid('where', 'required', __('where needs at least one field', 'morphic'));
+            }
+            $where = implode(' AND ', array_filter([$visible, $this->whereSql($manifest, $q['where'])]));
+        }
+        $cursor = $q['cursor'] ?? '';
+        if (!is_string($cursor) || ($cursor !== '' && !Id::valid($cursor))) {
+            throw Failure::invalid('cursor', 'invalid', __('cursor is not one this server issued', 'morphic'));
+        }
         do {
-            $page = match ($mode) {
-                'all' => $this->store->byType($type, $cursor, Store::PAGE_MAX, $bin),
-                'parent' => $this->store->children($parent, $type, $cursor, Store::PAGE_MAX, $bin),
-                'where' => $this->store->find($type, $plan['index'], $plan['eq'], $plan['range'], $cursor, Store::PAGE_MAX, false),
-                'q' => ['items' => array_column($this->store->search($type, $field, $text, Store::PAGE_MAX), 'node'), 'next' => null],
-            };
-            $ids = array_column(array_filter($page['items'], fn ($n) => !$this->hidden($manifest, $n)), 'id');
-            $result = $this->store->bulk($type, $action, $ids, $actor);
+            $page = $this->store->bulkIds($type, $bin, $parent, $where, $cursor, Store::BULK_LIST);
+            $result = $this->store->bulk($type, $action, $page['ids'], $actor);
             $done += $result['done'];
             $failed = array_slice(array_merge($failed, $result['failed']), 0, 100);
-            $cursor = $mode === 'q' ? ($result['done'] > 0 ? 'more' : null) : $page['next'];
+            $cursor = $page['next'];
         } while ($cursor !== null && microtime(true) < $deadline);
         return ['done' => $done, 'failed' => $failed, 'next' => $cursor];
+    }
+
+    private function whereSql(Manifest $manifest, array $where): string
+    {
+        $operators = ['eq' => '=', 'ne' => '<>', 'gt' => '>', 'gte' => '>=', 'lt' => '<', 'lte' => '<='];
+        $parts = [];
+        foreach ($where as $name => $condition) {
+            $name = (string) $name;
+            $column = in_array($name, ['created', 'updated'], true) ? $name : null;
+            $kind = $column !== null ? 'number' : ($manifest->fields[$name]['kind'] ?? null);
+            if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $name) || !in_array($kind, ['text', 'number', 'bool', 'enum', 'time', 'id'], true)) {
+                /* translators: %s: field name */
+                throw Failure::invalid('where.' . $name, 'field', sprintf(__('%s cannot be used in where; use a text, number, yes/no, choice, date or id field, created or updated', 'morphic'), $name));
+            }
+            $expression = $column ?? $this->store->jsonField($name);
+            $numeric = $kind === 'number';
+            $conditions = is_array($condition) ? $condition : ['eq' => $condition];
+            if (!$conditions) {
+                throw Failure::invalid('where.' . $name, 'invalid', __('where needs a value or a range such as {"gte": 1}', 'morphic'));
+            }
+            foreach ($conditions as $operator => $value) {
+                $operator = (string) $operator;
+                $values = $operator === 'in' && is_array($value) && $value && array_values($value) === $value ? $value : [$value];
+                if (($operator !== 'in' && !isset($operators[$operator])) || array_filter($values, fn ($v) => !is_scalar($v) || ($numeric && !is_numeric($v)))) {
+                    /* translators: %s: field name */
+                    throw Failure::invalid('where.' . $name, 'invalid', sprintf(__('%s needs a value, or eq, ne, gt, gte, lt, lte or in with plain values', 'morphic'), $name));
+                }
+                $sql = array_map(fn ($v) => $numeric ? (string) ($v + 0) : $this->store->str($kind === 'bool' ? (filter_var($v, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false') : (string) $v), $values);
+                $left = $numeric && $column === null ? "CAST($expression AS DECIMAL(65,10))" : $expression;
+                $parts[] = $operator === 'in' ? "$left IN (" . implode(', ', $sql) . ')' : "$left {$operators[$operator]} {$sql[0]}";
+            }
+        }
+        return implode(' AND ', $parts);
     }
 
     public function search(string $type, array $q): array

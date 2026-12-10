@@ -999,27 +999,23 @@ final class Store
         });
     }
 
+    public const BULK_LIST = 100000;
+    private const BULK_CHUNK = 10000;
+
     public function bulk(string $type, string $action, array $ids, ?string $actor): array
     {
-        if (!$ids) {
-            return ['done' => 0, 'failed' => []];
-        }
-        try {
-            return $this->atomic(fn () => $this->bulkBatch($type, $action, $ids, $actor));
-        } catch (Failure $failure) {
-            $done = 0;
-            $failed = [];
-            foreach ($ids as $id) {
-                try {
-                    $result = $this->atomic(fn () => $this->bulkBatch($type, $action, [$id], $actor));
-                    $done += $result['done'];
-                    $failed = array_merge($failed, $result['failed']);
-                } catch (Failure $one) {
-                    $failed[] = ['id' => $id] + $one->body();
-                }
+        $done = 0;
+        $failed = [];
+        foreach (array_chunk($ids, self::BULK_CHUNK) as $chunk) {
+            try {
+                $result = $this->atomic(fn () => $this->bulkBatch($type, $action, $chunk, $actor));
+            } catch (Failure $failure) {
+                $result = ['done' => 0, 'failed' => array_map(fn ($id) => ['id' => $id] + $failure->body(), $chunk)];
             }
-            return ['done' => $done, 'failed' => $failed];
+            $done += $result['done'];
+            $failed = array_merge($failed, array_slice($result['failed'], 0, max(0, 100 - count($failed))));
         }
+        return ['done' => $done, 'failed' => $failed];
     }
 
     public function bulking(): bool
@@ -1027,12 +1023,46 @@ final class Store
         return $this->bulk;
     }
 
+    public function bulkIds(string $type, bool $bin, ?string $parent, string $where, string $after, int $limit): array
+    {
+        $sql = "SELECT id FROM {$this->t['node']} WHERE type = " . $this->str($type) . ' AND deleted ' . ($bin ? 'IS NOT NULL' : 'IS NULL')
+            . ($parent !== null ? ' AND parent = ' . $this->str($parent) : '') . ' AND id > ' . $this->str($after) . " ORDER BY id LIMIT $limit";
+        if ($where === '') {
+            $ids = array_column($this->rows($sql), 'id');
+            return ['ids' => $ids, 'next' => count($ids) === $limit ? end($ids) : null];
+        }
+        $rows = $this->rows(str_replace('SELECT id FROM', "SELECT id, ($where) AS hit FROM", $sql));
+        $ids = [];
+        foreach ($rows as $row) {
+            if ((int) $row['hit'] === 1) {
+                $ids[] = $row['id'];
+            }
+        }
+        $last = $rows ? $rows[count($rows) - 1]['id'] : null;
+        return ['ids' => $ids, 'next' => count($rows) === $limit ? $last : null];
+    }
+
+    public function matching(string $type, array $ids, string $where): array
+    {
+        $out = [];
+        foreach (array_chunk(array_values(array_filter($ids, fn ($id) => Id::valid($id))), self::BULK_CHUNK) as $chunk) {
+            $out = array_merge($out, array_column($this->rows("SELECT id FROM {$this->t['node']} WHERE id IN " . $this->in($chunk) . ' AND type = ' . $this->str($type) . " AND ($where)"), 'id'));
+        }
+        return $out;
+    }
+
+    public function jsonField(string $field): string
+    {
+        $path = $this->str('$."' . $field . '"');
+        return $this->isMysql() ? "JSON_UNQUOTE(JSON_EXTRACT(data, $path))" : "json_extract(data, $path)";
+    }
+
     private function bulkBatch(string $type, string $action, array $ids, ?string $actor): array
     {
         $valid = array_values(array_unique(array_filter($ids, fn ($id) => is_string($id) && Id::valid($id))));
         $rows = [];
         if ($valid) {
-            foreach ($this->rows('SELECT ' . self::COLUMNS . " FROM {$this->t['node']} WHERE id IN " . $this->in($valid) . ' FOR UPDATE') as $row) {
+            foreach ($this->rows("SELECT id, type, rev, deleted FROM {$this->t['node']} WHERE id IN " . $this->in($valid) . ' FOR UPDATE') as $row) {
                 if ($row['type'] === $type) {
                     $rows[$row['id']] = $row;
                 }
@@ -1064,90 +1094,110 @@ final class Store
         }
         $this->bulk = true;
         try {
-            $action === 'purge' ? $this->purgeMany($type, $ready, $actor) : $this->deleteMany($type, $ready, $actor);
+            $action === 'purge' ? $this->purgeMany($type, array_keys($ready), $actor) : $this->deleteMany($type, array_keys($ready), $actor);
         } finally {
             $this->bulk = false;
         }
         return ['done' => count($ready), 'failed' => $failed];
     }
 
-    private function deleteMany(string $type, array $rows, ?string $actor): void
+    private function deleteMany(string $type, array $ids, ?string $actor): void
     {
         $manifest = $this->registry->get($type);
-        $ids = array_keys($rows);
         $now = Clock::now();
         $this->exec("UPDATE {$this->t['node']} SET deleted = $now, rev = rev + 1, updated = $now, actor = " . $this->str($actor) . ' WHERE id IN ' . $this->in($ids));
         $this->counted($type, -count($ids));
-        $this->clearDerivedMany($ids);
-        $nodes = [];
-        foreach ($rows as $id => $row) {
-            $nodes[$id] = ['deleted' => $now, 'rev' => (int) $row['rev'] + 1, 'updated' => $now, 'actor' => $actor] + $this->wire($row);
-            $this->touch($id, $type);
-            do_action('morphic/deleting', $this, $manifest, $nodes[$id], $now);
-        }
-        do_action('morphic/deleting_many', $this, $manifest, $nodes, $now);
-        $this->cascadeEdgesMany($ids, $now, $actor);
-        do_action('morphic/deleted_many', $this, $manifest, $nodes, $now);
-        foreach ($nodes as $node) {
-            do_action('morphic/deleted', $this, $manifest, $node, $now);
-            $this->op('delete', $node['id'], $this->redact($manifest, $node), $actor, null);
-        }
+        $this->clearDerivedMany($manifest, $ids);
+        $edges = $this->linkable($type) ? $this->cascadeEdgesMany($ids, $now, $actor) : [];
+        $this->touchMany($type, $ids);
+        do_action('morphic/deleted_many', $this, $manifest, $ids, $now);
+        $this->op('delete_many', $type, ['type' => $type, 'ids' => $ids, 'edges' => $edges, 'deleted' => $now], $actor, null);
     }
 
-    private function purgeMany(string $type, array $rows, ?string $actor): void
+    private function purgeMany(string $type, array $ids, ?string $actor): void
     {
-        $ids = array_keys($rows);
         $list = $this->in($ids);
-        $this->clearDerivedMany($ids);
-        $this->exec("DELETE FROM {$this->t['edge']} WHERE src IN $list");
-        $this->exec("DELETE FROM {$this->t['edge']} WHERE dst IN $list");
+        if ($this->linkable($type)) {
+            $this->exec("DELETE FROM {$this->t['edge']} WHERE src IN $list");
+            $this->exec("DELETE FROM {$this->t['edge']} WHERE dst IN $list");
+        }
         $this->exec("DELETE FROM {$this->t['node']} WHERE id IN $list");
+        $this->touchMany($type, $ids);
+        $this->op('purge_many', $type, ['type' => $type, 'ids' => $ids], $actor, null);
+    }
+
+    private function touchMany(string $type, array $ids): void
+    {
+        $this->touched['types'][$type] = true;
         foreach ($ids as $id) {
-            $this->touch($id, $type);
-            $this->op('purge', $id, ['id' => $id, 'type' => $type], $actor, null);
+            $this->touched['ids'][$id] = true;
         }
     }
 
-    private function clearDerivedMany(array $ids): void
+    private function clearDerivedMany(Manifest $manifest, array $ids): void
     {
         $list = $this->in($ids);
-        $this->exec("DELETE FROM {$this->t['idx']} WHERE id IN $list");
-        $this->exec("DELETE FROM {$this->t['uniq']} WHERE id IN $list");
-        $this->exec("DELETE FROM {$this->t['text']} WHERE id IN $list");
-        foreach ($ids as $id) {
-            do_action('morphic/cleared', $this, $id);
+        if ($manifest->indexes) {
+            $this->exec("DELETE FROM {$this->t['idx']} WHERE id IN $list");
         }
-        do_action('morphic/cleared_many', $this, $ids);
+        if ($manifest->unique) {
+            $this->exec("DELETE FROM {$this->t['uniq']} WHERE id IN $list");
+        }
+        if ($manifest->fulltext) {
+            $this->exec("DELETE FROM {$this->t['text']} WHERE id IN $list");
+        }
+        do_action('morphic/cleared_many', $this, $ids, $manifest);
     }
 
-    private function cascadeEdgesMany(array $ids, int $now, ?string $actor): void
+    private function linkable(string $type): bool
+    {
+        foreach ($this->registry->raw() as $other => $_) {
+            if (!$this->registry->has((string) $other, 'node')) {
+                continue;
+            }
+            $manifest = $this->registry->get((string) $other);
+            if ($other === $type && $manifest->relations) {
+                return true;
+            }
+            foreach ($manifest->relations as $relation) {
+                $to = (array) ($relation['to'] ?? []);
+                if (in_array($type, $to, true) || in_array('*', $to, true)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private function cascadeEdgesMany(array $ids, int $now, ?string $actor): array
     {
         $list = $this->in($ids);
-        $columns = 'src, rel, dst, HEX(rnk) AS rnk, rev, created, updated, actor, deleted, data';
         $rows = array_merge(
-            $this->rows("SELECT $columns FROM {$this->t['edge']} WHERE src IN $list AND deleted IS NULL"),
-            $this->rows("SELECT $columns FROM {$this->t['edge']} WHERE dst IN $list AND src NOT IN $list AND deleted IS NULL")
+            $this->rows("SELECT src, rel, dst FROM {$this->t['edge']} WHERE src IN $list AND deleted IS NULL"),
+            $this->rows("SELECT src, rel, dst FROM {$this->t['edge']} WHERE dst IN $list AND src NOT IN $list AND deleted IS NULL")
         );
         if (!$rows) {
-            return;
+            return [];
         }
         $set = "SET deleted = $now, rev = rev + 1, updated = $now, actor = " . $this->str($actor);
         $this->exec("UPDATE {$this->t['edge']} $set WHERE src IN $list AND deleted IS NULL");
         $this->exec("UPDATE {$this->t['edge']} $set WHERE dst IN $list AND deleted IS NULL");
         $gone = array_flip($ids);
         $others = [];
+        $edges = [];
         foreach ($rows as $row) {
-            $edge = ['deleted' => $now, 'rev' => (int) $row['rev'] + 1, 'updated' => $now, 'actor' => $actor] + $this->edgeWire($row);
-            $this->touch($row['src'], $this->typeOf($row['src']));
-            $this->touch($row['dst'], $this->typeOf($row['dst']));
-            $this->op('edge_delete', $row['src'] . '/' . $row['rel'] . '/' . $row['dst'], $edge, $actor, null);
+            $edges[] = $row['src'] . '/' . $row['rel'] . '/' . $row['dst'];
             foreach ([$row['src'], $row['dst']] as $end) {
                 if (!isset($gone[$end])) {
                     $others[$end] = true;
                 }
             }
         }
+        foreach (array_keys($others) as $other) {
+            $this->touch($other, $this->typeOf($other));
+        }
         $this->refreshNodes(array_keys($others));
+        return $edges;
     }
 
     private function clearDerived(string $id): void

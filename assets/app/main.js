@@ -50,7 +50,7 @@ function parse() {
 function navItem({ href, iconName, emoji, text, count, active, lock, onClick, badgeEl }) {
   const el = h('a', { class: 'mx-nav-item' + (active ? ' is-active' : ''), href: href || '#', onclick: onClick ? (e) => { e.preventDefault(); onClick(); } : null },
     emoji ? h('span', { class: 'mx-emoji' }, emoji) : icon(iconName, 16), h('span', { class: 'mx-truncate' }, text),
-    count !== undefined && count !== null ? h('span', { class: 'mx-count' }, count >= 10000 ? '10k+' : count) : null,
+    count !== undefined && count !== null ? h('span', { class: 'mx-count', title: Number(count).toLocaleString() }, count >= 1000 ? new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 }).format(count) : count) : null,
     lock ? h('span', { class: 'mx-lock mx-faint' }, icon('lock', 13)) : null, badgeEl || null);
   return el;
 }
