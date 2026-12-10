@@ -4,7 +4,7 @@ Tags: performance, speed, custom fields, custom post types, headless cms
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.10.0
+Stable tag: 2.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,7 +118,7 @@ Morphic Pro is a separate paid add-on for this plugin. This plugin works fully w
 
 1. Get a licence at https://morphicwp.com and choose a plan. Your licence key appears in My Account after purchase.
 2. Download the Morphic Pro zip from My Account at https://morphicwp.com/my-account/.
-3. In WordPress, go to Plugins → Add New → Upload Plugin, choose the zip, then install and activate it. The free Morphic plugin must be installed and active first, version 2.10.0 or newer.
+3. In WordPress, go to Plugins → Add New → Upload Plugin, choose the zip, then install and activate it. The free Morphic plugin must be installed and active first, version 2.10.1 or newer.
 4. Open Morphic → Settings → Licence, paste the key into "Enter a licence key" and click Activate. You can also use "Activate with my account".
 
 Pro features then appear in the Morphic menu.
@@ -224,6 +224,9 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 
 == Changelog ==
 
+= 2.10.1 =
+Deleting, restoring and erasing many entries at once is several times faster.
+
 = 2.10.0 =
 Delete, restore or erase many entries at once: everything in a model, everything matching a filter or search, or everything in the bin.
 Small polish throughout.
@@ -302,6 +305,9 @@ A friendlier help area to get you started.
 A big release that brings a lot under one roof.
 
 == Upgrade Notice ==
+
+= 2.10.1 =
+Makes deleting many entries at once several times faster.
 
 = 2.10.0 =
 Adds deleting many entries at once, from the list screen, the REST API and PHP.

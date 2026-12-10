@@ -390,10 +390,10 @@ final class Api
         $failed = [];
         do {
             $page = match ($mode) {
-                'all' => $this->store->byType($type, $cursor, 100, $bin),
-                'parent' => $this->store->children($parent, $type, $cursor, 100, $bin),
-                'where' => $this->store->find($type, $plan['index'], $plan['eq'], $plan['range'], $cursor, 100, false),
-                'q' => ['items' => array_column($this->store->search($type, $field, $text, 100), 'node'), 'next' => null],
+                'all' => $this->store->byType($type, $cursor, Store::PAGE_MAX, $bin),
+                'parent' => $this->store->children($parent, $type, $cursor, Store::PAGE_MAX, $bin),
+                'where' => $this->store->find($type, $plan['index'], $plan['eq'], $plan['range'], $cursor, Store::PAGE_MAX, false),
+                'q' => ['items' => array_column($this->store->search($type, $field, $text, Store::PAGE_MAX), 'node'), 'next' => null],
             };
             $ids = array_column(array_filter($page['items'], fn ($n) => !$this->hidden($manifest, $n)), 'id');
             $result = $this->store->bulk($type, $action, $ids, $actor);
