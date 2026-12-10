@@ -312,16 +312,17 @@ export default async function collection({ type, params }, ctx) {
     const chosen = st.items.filter((n) => st.selected.has(n.id));
     const count = st.everything ? (bin ? null : total) : st.selected.size;
     const summary = st.everything ? (bin ? __('Everything in the bin is selected') : matching ? __('All matching entries are selected') : sprintf(_n('All %s entry selected', 'All %s entries selected', total), total.toLocaleString())) : sprintf(__('%s selected'), st.selected.size);
-    const act = (action, iconName, text, ask) => h('button', { class: 'mx-btn is-sm', type: 'button', onclick: async () => {
+    const act = (action, iconName, text, ask, extra = {}) => h('button', { class: 'mx-btn is-sm', type: 'button', onclick: async () => {
       if (ask && !(await confirmDialog(ask))) return;
-      await runBulk(action);
+      await runBulk(action, extra);
     } }, icon(iconName, 14), text);
     const eraseAsk = { title: st.everything ? __('Empty the bin?') : sprintf(_n('Erase %d entry forever?', 'Erase %d entries forever?', count), count), text: __('This removes the entries and their links permanently. It cannot be undone.'), confirm: __('Erase forever'), danger: true };
     const deleteAsk = { title: st.everything && matching ? __('Move all matching entries to the bin?') : st.everything ? sprintf(_n('Move all %d entry to the bin?', 'Move all %d entries to the bin?', total), total) : sprintf(_n('Move %d entry to the bin?', 'Move %d entries to the bin?', count), count), text: __('You can restore them from the bin later.'), confirm: __('Move to bin'), danger: true };
+    const wipeAsk = { title: st.everything && matching ? __('Erase all matching entries forever?') : sprintf(_n('Erase %d entry forever?', 'Erase %d entries forever?', count), count), text: __('This skips the bin and removes the entries and their links permanently. It cannot be undone.'), confirm: __('Erase forever'), danger: true };
     fill(bulk, h('div', { class: 'mx-bulkbar' }, h('span', {}, summary),
       canAll && !st.everything ? h('button', { class: 'mx-btn is-sm is-ghost', type: 'button', style: { color: 'inherit' }, onclick: () => { st.everything = true; drawBulk(); } }, bin ? __('Select everything in the bin') : matching ? __('Select all matching entries') : sprintf(_n('Select all %s entry', 'Select all %s entries', total), total.toLocaleString())) : null,
       bin ? act('restore', 'restore', __('Restore')) : act('delete', 'trash', __('Delete'), deleteAsk),
-      bin && state.user.admin ? act('purge', 'trash', __('Erase forever'), eraseAsk) : null,
+      state.user.admin ? (bin ? act('purge', 'trash', __('Erase forever'), eraseAsk) : act('purge', 'trash', __('Erase forever'), wipeAsk, { skip_bin: true })) : null,
       bin || st.everything ? null : ctx.ext.bulkActions.map((a) => h('button', { class: 'mx-btn is-sm', type: 'button', onclick: () => a.run({ type, model: m, chosen, ctx, done: async () => { st.selected.clear(); await ctx.refresh(); reload(); } }) }, icon(a.icon || 'edit', 14), a.label)),
       h('button', { class: 'mx-btn is-sm is-ghost', type: 'button', style: { color: 'inherit' }, onclick: () => { st.selected.clear(); st.everything = false; drawTable(); } }, __('Clear'))));
   }
@@ -341,7 +342,7 @@ export default async function collection({ type, params }, ctx) {
     return { all: true };
   }
 
-  async function runBulk(action) {
+  async function runBulk(action, extra = {}) {
     const ids = st.everything ? null : [...st.selected];
     let done = 0;
     const failed = [];
@@ -351,7 +352,7 @@ export default async function collection({ type, params }, ctx) {
       if (ids === null) {
         let cursor = '';
         do {
-          const r = await api('POST', 'items/' + type + '/bulk', { action, ...selector(), cursor });
+          const r = await api('POST', 'items/' + type + '/bulk', { action, ...extra, ...selector(), cursor });
           done += r.done;
           failed.push(...r.failed);
           cursor = r.next;
@@ -359,7 +360,7 @@ export default async function collection({ type, params }, ctx) {
         } while (cursor);
       } else {
         for (let i = 0; i < ids.length; i += 100000) {
-          const r = await api('POST', 'items/' + type + '/bulk', { action, ids: ids.slice(i, i + 100000) });
+          const r = await api('POST', 'items/' + type + '/bulk', { action, ...extra, ids: ids.slice(i, i + 100000) });
           done += r.done;
           failed.push(...r.failed);
           progress();

@@ -1002,13 +1002,13 @@ final class Store
     public const BULK_LIST = 100000;
     private const BULK_CHUNK = 10000;
 
-    public function bulk(string $type, string $action, array $ids, ?string $actor): array
+    public function bulk(string $type, string $action, array $ids, ?string $actor, bool $skipBin = false): array
     {
         $done = 0;
         $failed = [];
         foreach (array_chunk($ids, self::BULK_CHUNK) as $chunk) {
             try {
-                $result = $this->atomic(fn () => $this->bulkBatch($type, $action, $chunk, $actor));
+                $result = $this->atomic(fn () => $this->bulkBatch($type, $action, $chunk, $actor, $skipBin));
             } catch (Failure $failure) {
                 $result = ['done' => 0, 'failed' => array_map(fn ($id) => ['id' => $id] + $failure->body(), $chunk)];
             }
@@ -1023,9 +1023,9 @@ final class Store
         return $this->bulk;
     }
 
-    public function bulkIds(string $type, bool $bin, ?string $parent, string $where, string $after, int $limit): array
+    public function bulkIds(string $type, ?bool $bin, ?string $parent, string $where, string $after, int $limit): array
     {
-        $sql = "SELECT id FROM {$this->t['node']} WHERE type = " . $this->str($type) . ' AND deleted ' . ($bin ? 'IS NOT NULL' : 'IS NULL')
+        $sql = "SELECT id FROM {$this->t['node']} WHERE type = " . $this->str($type) . ($bin === null ? '' : ' AND deleted ' . ($bin ? 'IS NOT NULL' : 'IS NULL'))
             . ($parent !== null ? ' AND parent = ' . $this->str($parent) : '') . ' AND id > ' . $this->str($after) . " ORDER BY id LIMIT $limit";
         if ($where === '') {
             $ids = array_column($this->rows($sql), 'id');
@@ -1057,7 +1057,7 @@ final class Store
         return $this->isMysql() ? "JSON_UNQUOTE(JSON_EXTRACT(data, $path))" : "json_extract(data, $path)";
     }
 
-    private function bulkBatch(string $type, string $action, array $ids, ?string $actor): array
+    private function bulkBatch(string $type, string $action, array $ids, ?string $actor, bool $skipBin = false): array
     {
         $valid = array_values(array_unique(array_filter($ids, fn ($id) => is_string($id) && Id::valid($id))));
         $rows = [];
@@ -1077,7 +1077,7 @@ final class Store
                 $failed[] = ['id' => $id] + Failure::notFound($type . ' ' . (is_string($id) ? $id : ''))->body();
                 continue;
             }
-            if ($action === 'purge' && $live) {
+            if ($action === 'purge' && $live && !$skipBin) {
                 $failed[] = ['id' => $id] + Failure::invalid('deleted', 'live', __('delete a node before purging it', 'morphic'))->body();
                 continue;
             }
@@ -1094,7 +1094,15 @@ final class Store
         }
         $this->bulk = true;
         try {
-            $action === 'purge' ? $this->purgeMany($type, array_keys($ready), $actor) : $this->deleteMany($type, array_keys($ready), $actor);
+            if ($action === 'purge') {
+                $live = array_keys(array_filter($ready, fn ($row) => $row['deleted'] === null));
+                if ($live) {
+                    $this->deleteMany($type, $live, $actor);
+                }
+                $this->purgeMany($type, array_keys($ready), $actor);
+            } else {
+                $this->deleteMany($type, array_keys($ready), $actor);
+            }
         } finally {
             $this->bulk = false;
         }

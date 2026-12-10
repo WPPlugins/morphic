@@ -267,7 +267,7 @@ final class OpenApi
             'delete' => ['tags' => $tag, 'summary' => __('Move to the bin', 'morphic'), 'parameters' => [['name' => 'rev', 'in' => 'query', 'required' => true, 'schema' => ['type' => 'integer']]], 'responses' => $ok(self::ref($node))],
         ];
         $paths['/items/' . $type . '/bulk'] = ['post' => ['tags' => $tag, 'summary' => __('Delete, restore or purge many entries', 'morphic'),
-            'description' => __('Choose the entries with one of: ids (up to 100000), "all": true, parent, where or q (search). where takes field names with a value or with eq, ne, gt, gte, lt, lte or in, on any text, number, yes/no, choice, date or id field, plus created and updated. Each call handles up to 100000 entries; until next is null, call again with cursor set to next. where and q only delete. Purge needs an administrator.', 'morphic'),
+            'description' => __('Choose the entries with one of: ids (up to 100000), "all": true, parent, where or q (search). where takes field names with a value or with eq, ne, gt, gte, lt, lte or in, on any text, number, yes/no, choice, date or id field, plus created and updated. Each call handles up to 100000 entries; until next is null, call again with cursor set to next. Purge erases only entries in the bin, unless you send "skip_bin": true, which erases the chosen entries wherever they are; where and q need skip_bin to purge. Purge needs an administrator.', 'morphic'),
             'requestBody' => ['required' => true] + $json(['type' => 'object', 'required' => ['action'], 'properties' => [
                 'action' => ['type' => 'string', 'enum' => ['delete', 'restore', 'purge']],
                 'ids' => ['type' => 'array', 'maxItems' => Store::BULK_LIST, 'items' => ['type' => 'string']],
@@ -277,6 +277,7 @@ final class OpenApi
                 'q' => ['type' => 'string'],
                 'field' => ['type' => 'string'],
                 'cursor' => ['type' => 'string'],
+                'skip_bin' => ['type' => 'boolean'],
             ]]),
             'responses' => $ok(['type' => 'object', 'properties' => ['done' => ['type' => 'integer'], 'failed' => ['type' => 'array', 'items' => ['type' => 'object']], 'next' => ['type' => ['string', 'null']]]])]];
         $paths['/items/' . $type . '/{id}/restore'] = ['parameters' => [$idParam], 'post' => ['tags' => $tag, 'summary' => __('Restore from the bin', 'morphic'),

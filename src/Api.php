@@ -349,9 +349,10 @@ final class Api
             throw Failure::invalid('ids', 'required', __('send exactly one of ids, all, parent, where or q', 'morphic'));
         }
         $mode = $modes[0];
-        $bin = $action !== 'delete';
-        if ($bin && in_array($mode, ['where', 'q'], true)) {
-            throw Failure::invalid($mode, 'invalid', __('where and q select entries outside the bin; use them only to delete', 'morphic'));
+        $skipBin = $action === 'purge' && ($q['skip_bin'] ?? false) === true;
+        $bin = $skipBin ? null : $action !== 'delete';
+        if ($bin === true && in_array($mode, ['where', 'q'], true)) {
+            throw Failure::invalid($mode, 'invalid', __('where and q select entries outside the bin; use them to delete, or to purge with "skip_bin": true', 'morphic'));
         }
         $field = $manifest->publishField();
         $visible = $field !== null && !$this->allows($manifest, 'update') ? $this->store->jsonField($field) . " = 'published'" : '';
@@ -371,7 +372,7 @@ final class Api
                 }
                 $ids = array_keys($allowed);
             }
-            $result = $this->store->bulk($type, $action, $ids, $actor);
+            $result = $this->store->bulk($type, $action, $ids, $actor, $skipBin);
             return ['done' => $result['done'], 'failed' => array_slice(array_merge($failed, $result['failed']), 0, 100), 'next' => null];
         }
         $done = 0;
@@ -384,7 +385,7 @@ final class Api
             $in = isset($q['field']) && is_string($q['field']) && $q['field'] !== '' ? $q['field'] : null;
             do {
                 $ids = array_column(array_filter(array_column($this->store->search($type, $in, $text, Store::PAGE_MAX), 'node'), fn ($n) => !$this->hidden($manifest, $n)), 'id');
-                $result = $this->store->bulk($type, $action, $ids, $actor);
+                $result = $this->store->bulk($type, $action, $ids, $actor, $skipBin);
                 $done += $result['done'];
                 $failed = array_slice(array_merge($failed, $result['failed']), 0, 100);
                 $more = $result['done'] > 0;
@@ -411,7 +412,7 @@ final class Api
         }
         do {
             $page = $this->store->bulkIds($type, $bin, $parent, $where, $cursor, Store::BULK_LIST);
-            $result = $this->store->bulk($type, $action, $page['ids'], $actor);
+            $result = $this->store->bulk($type, $action, $page['ids'], $actor, $skipBin);
             $done += $result['done'];
             $failed = array_slice(array_merge($failed, $result['failed']), 0, 100);
             $cursor = $page['next'];
