@@ -1231,3 +1231,6 @@ msgstr "%1$s je 0 (bez limitu) až %2$d"
 
 msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
 msgstr "%1$s je 1 až %2$d; Morphic Pro nemá limit"
+
+msgid "History needs Morphic Pro"
+msgstr "Historie vyžaduje Morphic Pro"

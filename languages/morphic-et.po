@@ -1239,3 +1239,6 @@ msgstr "%1$s on 0 (piirangut ei ole) kuni %2$d"
 
 msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
 msgstr "%1$s on 1 kuni %2$d; Morphic Pro-l piirangut ei ole"
+
+msgid "History needs Morphic Pro"
+msgstr "Ajalugu nõuab Morphic Pro'd"

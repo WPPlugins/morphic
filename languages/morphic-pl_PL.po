@@ -1244,3 +1244,6 @@ msgstr "%1$s to od 0 (bez limitu) do %2$d"
 
 msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
 msgstr "%1$s to od 1 do %2$d; Morphic Pro nie ma limitu"
+
+msgid "History needs Morphic Pro"
+msgstr "Historia wymaga Morphic Pro"

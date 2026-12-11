@@ -4,7 +4,7 @@ Tags: performance, speed, custom fields, custom post types, headless cms
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.10.4
+Stable tag: 2.10.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,7 +118,7 @@ Morphic Pro is a separate paid add-on for this plugin. This plugin works fully w
 
 1. Get a licence at https://morphicwp.com and choose a plan. Your licence key appears in My Account after purchase.
 2. Download the Morphic Pro zip from My Account at https://morphicwp.com/my-account/.
-3. In WordPress, go to Plugins → Add New → Upload Plugin, choose the zip, then install and activate it. The free Morphic plugin must be installed and active first, version 2.10.4 or newer.
+3. In WordPress, go to Plugins → Add New → Upload Plugin, choose the zip, then install and activate it. The free Morphic plugin must be installed and active first, version 2.10.5 or newer.
 4. Open Morphic → Settings → Licence, paste the key into "Enter a licence key" and click Activate. You can also use "Activate with my account".
 
 Pro features then appear in the Morphic menu.
@@ -139,7 +139,7 @@ Every list comes in pages of 20: the REST API, the [morphic_list] shortcode and 
 
 = How long is history kept? =
 
-Morphic keeps up to 3 versions of each entry for up to 7 days. In Settings > History you can keep fewer, set this per model and per field, leave a field out of history or turn history off. Morphic Pro keeps as many versions as you like, for as long as you like. Changes not yet delivered to a webhook are always kept.
+Morphic keeps changes only until your webhooks have received them; it keeps no history of entries. Morphic Pro adds history: choose how many versions to keep and for how many days, for the whole site, each model and each field, turn it off again or delete it all at once. History is off until you turn it on.
 
 = Can I delete many entries at once? =
 
@@ -147,7 +147,7 @@ Yes. In a list, tick the box at the top, then choose to select all entries, all 
 
 = Is it really free without limits? =
 
-Yes. Morphic sets no limit on models, entries, fields, website pages, languages, API keys or webhooks. Morphic Pro adds separate features; it doesn't unlock anything in this plugin.
+Almost. Morphic sets no limit on models, entries, fields, website pages, languages, API keys or webhooks. Lists return 20 entries a page; Morphic Pro lets you choose, and adds its own features.
 
 = Is Morphic an ACF alternative? =
 
@@ -227,6 +227,9 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 6. REST API and integration page with ready-to-copy headless request snippets.
 
 == Changelog ==
+
+= 2.10.5 =
+History of entries is now part of Morphic Pro. Morphic keeps changes only until webhooks have received them.
 
 = 2.10.4 =
 New History settings: choose how many versions to keep and for how many days, for the whole site, each model and each field, or turn history off. Morphic keeps up to 3 versions for up to 7 days.
@@ -320,6 +323,9 @@ A friendlier help area to get you started.
 A big release that brings a lot under one roof.
 
 == Upgrade Notice ==
+
+= 2.10.5 =
+History of entries moves to Morphic Pro. Without Pro, earlier versions are removed after this update.
 
 = 2.10.4 =
 New History settings. Morphic now keeps up to 3 versions of each entry for up to 7 days.

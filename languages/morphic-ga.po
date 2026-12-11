@@ -1263,3 +1263,6 @@ msgstr "Is é %1$s 0 (gan teorainn) go %2$d"
 
 msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
 msgstr "Is é %1$s 1 go %2$d; níl teorainn ag Morphic Pro"
+
+msgid "History needs Morphic Pro"
+msgstr "Teastaíonn Morphic Pro don stair"

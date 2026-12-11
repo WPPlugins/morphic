@@ -1242,3 +1242,6 @@ msgstr "%1$s je 0 (brez omejitve) do %2$d"
 
 msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
 msgstr "%1$s je od 1 do %2$d; Morphic Pro nima omejitve"
+
+msgid "History needs Morphic Pro"
+msgstr "Zgodovina zahteva Morphic Pro"

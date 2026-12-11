@@ -1239,3 +1239,6 @@ msgstr "%1$s huwa 0 (l-ebda limitu) sa %2$d"
 
 msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
 msgstr "%1$s huwa 1 sa %2$d; Morphic Pro m'għandux limitu"
+
+msgid "History needs Morphic Pro"
+msgstr "L-istorja teħtieġ Morphic Pro"

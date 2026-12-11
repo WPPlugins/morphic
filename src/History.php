@@ -7,10 +7,11 @@ namespace Morphic;
 final class History
 {
     public const OPTION = 'morphic_history';
-    public const LITE = ['versions' => 3, 'days' => 7];
     public const MOST = 10000000;
     private const STATE = 'history:state';
-    private const BATCH = 5000;
+    private const CHUNK = 50000;
+    private const WINDOW = 200000;
+    private const SUBJECTS = 10000;
     private const ENTRY_KINDS = ['put', 'delete', 'restore'];
     private static ?array $saved = null;
 
@@ -25,6 +26,10 @@ final class History
             self::change(Rest::body($request));
             return self::show();
         });
+        Rest::route('/history', 'DELETE', function () {
+            Rest::admin();
+            return self::clearAll();
+        });
         Rest::route('/history/(?P<type>[a-z][a-z0-9_]{0,63})', 'DELETE', function (\WP_REST_Request $request) {
             Rest::admin();
             return self::clear((string) $request['type'], null, microtime(true) + Builder::REQUEST_BUDGET);
@@ -35,10 +40,9 @@ final class History
         });
     }
 
-    public static function limits(): array
+    public static function available(): bool
     {
-        $limits = (array) apply_filters('morphic/history_limits', self::LITE);
-        return ['versions' => max(0, (int) ($limits['versions'] ?? self::LITE['versions'])), 'days' => max(0, (int) ($limits['days'] ?? self::LITE['days']))];
+        return (bool) apply_filters('morphic/history_available', false);
     }
 
     public static function show(): array
@@ -50,18 +54,17 @@ final class History
             }
         }
         $settings['types'] = (object) $settings['types'];
-        return ['settings' => $settings, 'limits' => self::limits()];
+        return ['settings' => $settings, 'available' => self::available()];
     }
 
     public static function all(): array
     {
-        $limits = self::limits();
         $saved = self::saved();
-        $out = ['on' => (bool) $saved['on'], 'versions' => self::cap($saved['versions'], $limits['versions']), 'days' => self::cap($saved['days'], $limits['days']), 'types' => []];
+        $out = ['on' => self::available() && (bool) $saved['on'], 'versions' => (int) $saved['versions'], 'days' => (int) $saved['days'], 'types' => []];
         foreach ($saved['types'] as $type => $rule) {
-            $clean = self::capRule((array) $rule, $limits);
+            $clean = self::cleanRule((array) $rule);
             foreach ((array) ($rule['fields'] ?? []) as $field => $fieldRule) {
-                $clean['fields'][$field] = self::capRule((array) $fieldRule, $limits);
+                $clean['fields'][$field] = self::cleanRule((array) $fieldRule);
             }
             $out['types'][$type] = $clean;
         }
@@ -70,7 +73,9 @@ final class History
 
     public static function change(array $changes): array
     {
-        $limits = self::limits();
+        if (!self::available()) {
+            throw new Failure('pro_required', __('History needs Morphic Pro', 'morphic'));
+        }
         $registry = Registry::instance();
         $next = self::saved();
         if (array_key_exists('on', $changes)) {
@@ -78,7 +83,7 @@ final class History
         }
         foreach (['versions', 'days'] as $key) {
             if (array_key_exists($key, $changes)) {
-                $next[$key] = self::number($key, $changes[$key], $limits[$key]);
+                $next[$key] = self::number($key, $changes[$key]);
             }
         }
         if (array_key_exists('types', $changes)) {
@@ -99,7 +104,7 @@ final class History
                     /* translators: %s: setting path such as types.article */
                     throw Failure::invalid('types.' . $type, 'type', sprintf(__('%s is an object with on, versions, days or fields', 'morphic'), 'types.' . $type));
                 }
-                $current = self::patchRule('types.' . $type, $next['types'][$type] ?? [], $rule, $limits);
+                $current = self::patchRule('types.' . $type, $next['types'][$type] ?? [], $rule);
                 if (array_key_exists('fields', $rule)) {
                     if (!is_array($rule['fields'])) {
                         /* translators: %s: setting path such as types.article.fields */
@@ -121,7 +126,7 @@ final class History
                             /* translators: %s: setting path such as types.article.fields.title */
                             throw Failure::invalid($path, 'type', sprintf(__('%s is an object with on, versions or days', 'morphic'), $path));
                         }
-                        $clean = self::patchRule($path, $current['fields'][$field] ?? [], $fieldRule, $limits);
+                        $clean = self::patchRule($path, $current['fields'][$field] ?? [], $fieldRule);
                         if ($clean) {
                             $current['fields'][$field] = $clean;
                         } else {
@@ -148,27 +153,32 @@ final class History
     {
         $manifest = Registry::instance()->get($type);
         $store = Store::instance();
-        $table = $store->table('op');
-        $guard = self::guard();
         if ($id !== null) {
             if (Id::prefix($id) !== $manifest->prefix()) {
                 throw Failure::notFound($type . ' ' . $id);
             }
             $where = '(subject = ' . $store->str($id) . ' OR subject LIKE ' . $store->str($store->db()->esc_like($id . '/') . '%') . ')';
         } else {
-            [$low, $high] = self::range($type);
-            $where = '((subject >= ' . $store->str($low) . ' AND subject < ' . $store->str($high) . ') OR subject = ' . $store->str($type) . ')';
+            $where = self::member($store, $type, self::types());
         }
+        $where .= ' AND seq <= ' . self::guard();
         $deleted = 0;
         do {
-            $seqs = array_column($store->rows("SELECT seq FROM $table WHERE $where AND seq <= $guard ORDER BY seq LIMIT " . self::BATCH), 'seq');
-            if ($seqs) {
-                self::remove($store, $seqs);
-                $deleted += count($seqs);
-            }
-            $more = count($seqs) === self::BATCH;
+            $count = self::deleteWhere($store, $where);
+            $deleted += $count;
+            $more = $count === self::CHUNK;
         } while ($more && microtime(true) < $deadline);
         return ['deleted' => $deleted, 'more' => $more];
+    }
+
+    public static function clearAll(): array
+    {
+        $store = Store::instance();
+        $table = $store->table('op');
+        $deleted = (int) ($store->one("SELECT COUNT(*) AS c FROM $table")['c'] ?? 0);
+        $store->exec(self::sqlite() ? "DELETE FROM $table" : "TRUNCATE TABLE $table");
+        $store->setMeta(self::STATE, null);
+        return ['deleted' => $deleted, 'more' => false];
     }
 
     public static function trim(Store $store, float $deadline, ?int $now = null): void
@@ -176,7 +186,7 @@ final class History
         $rules = self::all();
         $state = $store->meta(self::STATE) ?? [];
         $guard = self::guard();
-        $head = self::head($store);
+        $top = min($guard, self::head($store));
         $types = self::types();
         $hash = md5((string) wp_json_encode($rules));
         if (($state['hash'] ?? '') !== $hash) {
@@ -188,18 +198,23 @@ final class History
                 }
             }
         }
-        $state['v'] ??= min($guard, $head);
+        $state['v'] ??= $top;
+        if (!$rules['on']) {
+            self::drain($store, $top, $deadline);
+            $store->setMeta(self::STATE, ['hash' => $hash, 'v' => $top, 'd' => [], 'vc' => []]);
+            return;
+        }
         $now ??= Clock::now();
         $bounds = [];
-        $cut = function (bool $on, ?int $days) use ($store, $guard, $head, $now, &$bounds): ?int {
+        $cut = function (bool $on, ?int $days) use ($store, $top, $now, &$bounds): ?int {
             if (!$on) {
-                return min($guard, $head);
+                return $top;
             }
             if (!$days) {
                 return null;
             }
             $bounds[$days] ??= self::boundary($store, $now - $days * 86400000);
-            return min($guard, $bounds[$days]);
+            return min($top, $bounds[$days]);
         };
         $groups = [];
         foreach ($types as $type) {
@@ -214,28 +229,24 @@ final class History
         }
         $groups['site'] = [$cut($rules['on'], $rules['days']), null, null];
         foreach ($groups as $key => [$bound, $type, $field]) {
-            if ($bound === null || microtime(true) >= $deadline) {
+            $done = (int) ($state['d'][$key] ?? 0);
+            if ($bound === null || $done >= $bound || microtime(true) >= $deadline) {
                 continue;
             }
-            if (!isset($state['d'][$key]) && $type !== null) {
-                $state['c'][$key] ??= ['s' => '', 'q' => 0, 'b' => $bound];
-                $state['c'][$key] = self::catchUp($store, $state['c'][$key], $type, $field, $types, $deadline);
-                if ($state['c'][$key] !== null) {
-                    $store->setMeta(self::STATE, $state);
-                    continue;
-                }
-                unset($state['c'][$key]);
-                $state['d'][$key] = $groups[$key][0];
+            $where = "seq > $done AND seq <= $bound AND " . self::member($store, $type, $types);
+            if ($field !== null) {
+                $where .= ' AND LENGTH(subject) = 36 AND kind IN ' . $store->in(self::ENTRY_KINDS);
             }
-            $state['d'][$key] = self::sweep($store, (int) ($state['d'][$key] ?? 0), $bound, $type, $field, $types, $deadline);
-            $store->setMeta(self::STATE, $state);
+            if (self::repeat($deadline, fn () => $field === null ? self::deleteWhere($store, $where) : self::stripWhere($store, $where, $field))) {
+                $state['d'][$key] = $bound;
+                $store->setMeta(self::STATE, $state);
+            }
         }
         foreach ($state['vc'] as $type => $after) {
             if (microtime(true) >= $deadline) {
                 break;
             }
-            $rule = in_array($type, $types, true) ? self::rule($rules, $type) : null;
-            $next = $rule !== null && self::counted($rule) ? self::catchUpVersions($store, $type, $rule, (string) $after, $guard, $deadline) : null;
+            $next = in_array($type, $types, true) && self::counted(self::rule($rules, $type)) ? self::catchUpVersions($store, $type, self::rule($rules, $type), (string) $after, $guard, $deadline) : null;
             if ($next === null) {
                 unset($state['vc'][$type]);
             } else {
@@ -243,149 +254,129 @@ final class History
             }
             $store->setMeta(self::STATE, $state);
         }
-        $state['v'] = self::versions($store, $rules, $types, (int) $state['v'], min($guard, $head), $guard, $deadline);
+        $state['v'] = self::versions($store, $rules, $types, (int) $state['v'], $top, $guard, $deadline);
         $store->setMeta(self::STATE, $state);
-    }
-
-    private static function catchUp(Store $store, array $cursor, string $type, ?string $field, array $types, float $deadline): ?array
-    {
-        $table = $store->table('op');
-        [$low, $high] = self::range($type);
-        $bound = (int) $cursor['b'];
-        if ($cursor['s'] === '') {
-            $cursor['s'] = $low;
-            if ($field === null) {
-                self::remove($store, array_column($store->rows("SELECT seq FROM $table WHERE subject = " . $store->str($type) . " AND seq <= $bound"), 'seq'));
-            }
-        }
-        while (microtime(true) < $deadline) {
-            $from = $store->str($cursor['s']);
-            $rows = $store->rows("SELECT seq, kind, subject FROM $table WHERE subject >= $from AND subject < " . $store->str($high) . " AND (subject > $from OR seq > " . (int) $cursor['q'] . ") AND seq <= $bound ORDER BY subject, seq LIMIT " . self::BATCH);
-            $hits = [];
-            foreach ($rows as $row) {
-                if (self::owner((string) $row['subject'], $types) === $type && ($field === null || (in_array($row['kind'], self::ENTRY_KINDS, true) && Id::valid((string) $row['subject'])))) {
-                    $hits[] = (int) $row['seq'];
-                }
-            }
-            if ($hits) {
-                $field === null ? self::remove($store, $hits) : self::strip($store, array_fill_keys($hits, [$field]));
-            }
-            if (count($rows) < self::BATCH) {
-                return null;
-            }
-            $last = $rows[count($rows) - 1];
-            $cursor['s'] = (string) $last['subject'];
-            $cursor['q'] = (int) $last['seq'];
-        }
-        return $cursor;
     }
 
     private static function catchUpVersions(Store $store, string $type, array $rule, string $after, int $guard, float $deadline): ?string
     {
         $table = $store->table('op');
-        [$low, $high] = self::range($type);
+        [$low, $high] = self::range(Registry::instance()->get($type)->prefix());
         $after = $after === '' ? $low : $after;
         while (microtime(true) < $deadline) {
-            $subjects = array_column($store->rows("SELECT DISTINCT subject FROM $table WHERE subject > " . $store->str($after) . ' AND subject < ' . $store->str($high) . ' ORDER BY subject LIMIT 1000'), 'subject');
-            if (!$subjects) {
+            $edge = $store->one("SELECT DISTINCT subject FROM $table WHERE subject > " . $store->str($after) . ' AND subject < ' . $store->str($high) . ' ORDER BY subject LIMIT 1 OFFSET ' . (self::SUBJECTS - 1));
+            $upTo = $edge === null ? $high : (string) $edge['subject'];
+            $subjects = "SELECT DISTINCT subject FROM $table WHERE subject > " . $store->str($after) . ' AND subject ' . ($edge === null ? '<' : '<=') . ' ' . $store->str($upTo) . ' AND LENGTH(subject) = 36';
+            if (!self::prune($store, $subjects, $rule, $guard, $deadline)) {
+                return $after === $low ? '' : $after;
+            }
+            if ($edge === null) {
                 return null;
             }
-            $after = (string) end($subjects);
-            $entries = array_values(array_filter($subjects, fn ($subject) => Id::valid((string) $subject)));
-            if ($entries) {
-                self::prune($store, array_fill_keys($entries, $rule), 0, $guard);
-            }
+            $after = $upTo;
         }
         return $after;
-    }
-
-    private static function sweep(Store $store, int $done, int $bound, ?string $type, ?string $field, array $types, float $deadline): int
-    {
-        $table = $store->table('op');
-        while ($done < $bound && microtime(true) < $deadline) {
-            $rows = $store->rows("SELECT seq, kind, subject FROM $table WHERE seq > $done AND seq <= $bound ORDER BY seq LIMIT " . self::BATCH);
-            $hits = [];
-            foreach ($rows as $row) {
-                if (self::owner((string) $row['subject'], $types) !== $type) {
-                    continue;
-                }
-                if ($field === null || (in_array($row['kind'], self::ENTRY_KINDS, true) && Id::valid((string) $row['subject']))) {
-                    $hits[] = (int) $row['seq'];
-                }
-            }
-            if ($hits) {
-                $field === null ? self::remove($store, $hits) : self::strip($store, array_fill_keys($hits, [$field]));
-            }
-            $done = count($rows) < self::BATCH ? $bound : (int) $rows[count($rows) - 1]['seq'];
-        }
-        return $done;
     }
 
     private static function versions(Store $store, array $rules, array $types, int $from, int $top, int $guard, float $deadline): int
     {
         $table = $store->table('op');
+        $counted = [];
+        foreach ($types as $prefix => $type) {
+            $rule = self::rule($rules, $type);
+            if (self::counted($rule)) {
+                $counted[$prefix] = $rule;
+            }
+        }
+        if (!$counted) {
+            return $top;
+        }
         while ($from < $top && microtime(true) < $deadline) {
-            $rows = $store->rows("SELECT seq, subject FROM $table WHERE seq > $from AND seq <= $top ORDER BY seq LIMIT " . self::BATCH);
-            $subjects = [];
-            foreach ($rows as $row) {
-                $subject = (string) $row['subject'];
-                $type = Id::valid($subject) ? self::owner($subject, $types) : null;
-                if ($type === null) {
-                    continue;
-                }
-                $rule = self::rule($rules, $type);
-                if (self::counted($rule)) {
-                    $subjects[$subject] = $rule;
-                }
+            $to = min($top, $from + self::WINDOW);
+            foreach ($counted as $prefix => $rule) {
+                [$low, $high] = self::range((string) $prefix);
+                self::prune($store, "SELECT DISTINCT subject FROM $table WHERE seq > $from AND seq <= $to AND subject >= " . $store->str($low) . ' AND subject < ' . $store->str($high) . ' AND LENGTH(subject) = 36', $rule, $guard, INF);
             }
-            if ($subjects) {
-                self::prune($store, $subjects, $from, $guard);
-            }
-            $from = count($rows) < self::BATCH ? $top : (int) $rows[count($rows) - 1]['seq'];
+            $from = $to;
         }
         return $from;
     }
 
-    private static function prune(Store $store, array $subjects, int $from, int $guard): void
+    private static function prune(Store $store, string $subjects, array $rule, int $guard, float $deadline): bool
     {
-        $table = $store->table('op');
-        foreach (array_chunk(array_keys($subjects), 1000) as $chunk) {
-            $ops = [];
-            foreach ($store->rows("SELECT seq, kind, subject FROM $table WHERE subject IN " . $store->in($chunk) . ' ORDER BY subject, seq DESC') as $op) {
-                $ops[$op['subject']][] = $op;
-            }
-            $drop = [];
-            $strip = [];
-            foreach ($ops as $subject => $list) {
-                $rule = $subjects[$subject];
-                $fresh = $from === 0 ? count($list) : count(array_filter($list, fn ($op) => (int) $op['seq'] > $from));
-                foreach ($list as $index => $op) {
-                    $seq = (int) $op['seq'];
-                    if ($seq > $guard) {
-                        continue;
-                    }
-                    if ($rule['versions'] > 0 && $index >= $rule['versions']) {
-                        $drop[] = $seq;
-                        continue;
-                    }
-                    if (!in_array($op['kind'], self::ENTRY_KINDS, true)) {
-                        continue;
-                    }
-                    foreach ($rule['fields'] as $field => $fieldRule) {
-                        $keep = (int) ($fieldRule['versions'] ?? 0);
-                        if ($keep > 0 && $index >= $keep && $index < $keep + $fresh) {
-                            $strip[$seq][] = (string) $field;
-                        }
-                    }
-                }
-            }
-            if ($drop) {
-                self::remove($store, $drop);
-            }
-            if ($strip) {
-                self::strip($store, $strip);
+        $complete = true;
+        if ($rule['versions'] > 0) {
+            $older = self::older($store, $subjects, $rule['versions']);
+            $complete = self::repeat($deadline, fn () => self::deleteWhere($store, "seq <= $guard AND seq IN (SELECT seq FROM ($older) kept)"));
+        }
+        foreach ($rule['fields'] as $field => $fieldRule) {
+            $keep = (int) ($fieldRule['versions'] ?? 0);
+            if ($keep > 0 && ($rule['versions'] === 0 || $keep < $rule['versions'])) {
+                $older = self::older($store, $subjects, $keep);
+                $complete = self::repeat($deadline, fn () => self::stripWhere($store, "seq <= $guard AND kind IN " . $store->in(self::ENTRY_KINDS) . " AND seq IN (SELECT seq FROM ($older) kept)", (string) $field)) && $complete;
             }
         }
+        return $complete;
+    }
+
+    private static function older(Store $store, string $subjects, int $keep): string
+    {
+        $table = $store->table('op');
+        return "SELECT o.seq FROM $table o JOIN (SELECT s.subject, (SELECT i.seq FROM $table i WHERE i.subject = s.subject ORDER BY i.seq DESC LIMIT 1 OFFSET " . ($keep - 1) . ") AS cut FROM ($subjects) s) c ON o.subject = c.subject AND o.seq < c.cut";
+    }
+
+    private static function repeat(float $deadline, callable $step): bool
+    {
+        do {
+            $count = $step();
+        } while ($count === self::CHUNK && microtime(true) < $deadline);
+        return $count < self::CHUNK;
+    }
+
+    private static function deleteWhere(Store $store, string $where): int
+    {
+        $table = $store->table('op');
+        $sql = self::sqlite()
+            ? "DELETE FROM $table WHERE seq IN (SELECT seq FROM $table WHERE $where LIMIT " . self::CHUNK . ')'
+            : "DELETE FROM $table WHERE $where LIMIT " . self::CHUNK;
+        return (int) $store->exec($sql);
+    }
+
+    private static function stripWhere(Store $store, string $where, string $field): int
+    {
+        $table = $store->table('op');
+        $paths = ['$.data."' . $field . '"'];
+        foreach (Languages::codes() as $code) {
+            $paths[] = '$.data._i18n."' . $code . '"."' . $field . '"';
+        }
+        $quoted = implode(', ', array_map([$store, 'str'], $paths));
+        if (self::sqlite()) {
+            $has = '(' . implode(' OR ', array_map(fn ($path) => 'json_type(payload, ' . $store->str($path) . ') IS NOT NULL', $paths)) . ')';
+            return (int) $store->exec("UPDATE $table SET payload = json_remove(payload, $quoted) WHERE seq IN (SELECT seq FROM $table WHERE $where AND $has LIMIT " . self::CHUNK . ')');
+        }
+        return (int) $store->exec("UPDATE $table SET payload = JSON_REMOVE(payload, $quoted) WHERE $where AND JSON_CONTAINS_PATH(payload, 'one', $quoted) LIMIT " . self::CHUNK);
+    }
+
+    private static function drain(Store $store, int $top, float $deadline): void
+    {
+        if (!Webhooks::all() && !self::sqlite()) {
+            $store->exec('TRUNCATE TABLE ' . $store->table('op'));
+            return;
+        }
+        self::repeat($deadline, fn () => self::deleteWhere($store, "seq <= $top"));
+    }
+
+    private static function member(Store $store, ?string $type, array $types): string
+    {
+        $ranges = [];
+        foreach ($types as $prefix => $name) {
+            [$low, $high] = self::range((string) $prefix);
+            $ranges[$name] = '(subject >= ' . $store->str($low) . ' AND subject < ' . $store->str($high) . ')';
+        }
+        if ($type !== null) {
+            return '(' . ($ranges[$type] ?? '1 = 0') . ' OR subject = ' . $store->str($type) . ')';
+        }
+        return $ranges ? 'NOT (' . implode(' OR ', $ranges) . ' OR subject IN ' . $store->in(array_values($types)) . ')' : '1 = 1';
     }
 
     private static function counted(array $rule): bool
@@ -393,51 +384,14 @@ final class History
         return $rule['on'] && ($rule['versions'] > 0 || (bool) array_filter(array_column($rule['fields'], 'versions')));
     }
 
-    private static function range(string $type): array
+    private static function range(string $prefix): array
     {
-        $prefix = Registry::instance()->get($type)->prefix();
         return [$prefix . '_', $prefix . '`'];
     }
 
-    private static function remove(Store $store, array $seqs): void
+    private static function sqlite(): bool
     {
-        foreach (array_chunk($seqs, 1000) as $chunk) {
-            $store->exec('DELETE FROM ' . $store->table('op') . ' WHERE seq IN (' . implode(',', array_map('intval', $chunk)) . ')');
-        }
-    }
-
-    private static function strip(Store $store, array $fieldsBySeq): void
-    {
-        $table = $store->table('op');
-        foreach (array_chunk(array_keys($fieldsBySeq), 200) as $chunk) {
-            $list = implode(',', array_map('intval', $chunk));
-            $cases = [];
-            foreach ($store->rows("SELECT seq, payload FROM $table WHERE seq IN ($list)") as $row) {
-                $payload = json_decode((string) $row['payload'], true);
-                if (!is_array($payload) || !is_array($payload['data'] ?? null)) {
-                    continue;
-                }
-                $changed = false;
-                foreach ($fieldsBySeq[(int) $row['seq']] as $field) {
-                    if (array_key_exists($field, $payload['data'])) {
-                        unset($payload['data'][$field]);
-                        $changed = true;
-                    }
-                    foreach ((array) ($payload['data']['_i18n'] ?? []) as $lang => $values) {
-                        if (is_array($values) && array_key_exists($field, $values)) {
-                            unset($payload['data']['_i18n'][$lang][$field]);
-                            $changed = true;
-                        }
-                    }
-                }
-                if ($changed) {
-                    $cases[] = 'WHEN ' . (int) $row['seq'] . ' THEN ' . $store->str((string) wp_json_encode($payload));
-                }
-            }
-            if ($cases) {
-                $store->exec("UPDATE $table SET payload = CASE seq " . implode(' ', $cases) . " END WHERE seq IN ($list)");
-            }
-        }
+        return (defined('DB_ENGINE') && DB_ENGINE === 'sqlite') || class_exists('WP_SQLite_DB', false);
     }
 
     private static function rule(array $rules, string $type): array
@@ -461,15 +415,6 @@ final class History
             }
         }
         return $out;
-    }
-
-    private static function owner(string $subject, array $types): ?string
-    {
-        $prefix = substr($subject, 0, 3);
-        if (isset($types[$prefix]) && Id::valid(substr($subject, 0, 36))) {
-            return $types[$prefix];
-        }
-        return in_array($subject, $types, true) ? $subject : null;
     }
 
     private static function guard(): int
@@ -515,22 +460,16 @@ final class History
         if (self::$saved === null) {
             $saved = get_option(self::OPTION, null);
             if (!is_array($saved)) {
-                $saved = ['on' => true, 'versions' => 0, 'days' => max(0, (int) get_option(Builder::RETENTION, 0)), 'types' => []];
+                $saved = ['on' => false, 'versions' => 0, 'days' => max(0, (int) get_option(Builder::RETENTION, 0)), 'types' => []];
             }
-            $saved += ['on' => true, 'versions' => 0, 'days' => 0, 'types' => []];
+            $saved += ['on' => false, 'versions' => 0, 'days' => 0, 'types' => []];
             $saved['types'] = (array) $saved['types'];
             self::$saved = $saved;
         }
         return self::$saved;
     }
 
-    private static function cap($value, int $limit): int
-    {
-        $value = (int) $value;
-        return $limit === 0 ? $value : ($value === 0 ? $limit : min($value, $limit));
-    }
-
-    private static function capRule(array $rule, array $limits): array
+    private static function cleanRule(array $rule): array
     {
         $clean = [];
         if (isset($rule['on'])) {
@@ -538,13 +477,13 @@ final class History
         }
         foreach (['versions', 'days'] as $key) {
             if (isset($rule[$key])) {
-                $clean[$key] = self::cap($rule[$key], $limits[$key]);
+                $clean[$key] = (int) $rule[$key];
             }
         }
         return $clean;
     }
 
-    private static function patchRule(string $path, array $current, array $rule, array $limits): array
+    private static function patchRule(string $path, array $current, array $rule): array
     {
         if (array_key_exists('on', $rule)) {
             if ($rule['on'] === null) {
@@ -560,7 +499,7 @@ final class History
             if ($rule[$key] === null) {
                 unset($current[$key]);
             } else {
-                $current[$key] = self::number($path . '.' . $key, $rule[$key], $limits[$key]);
+                $current[$key] = self::number($path . '.' . $key, $rule[$key]);
             }
         }
         return $current;
@@ -575,20 +514,16 @@ final class History
         return $value;
     }
 
-    private static function number(string $path, $value, int $limit): int
+    private static function number(string $path, $value): int
     {
         if (!is_numeric($value) || (int) $value != $value) {
             /* translators: %s: setting name */
             throw Failure::invalid($path, 'type', sprintf(__('%s is a whole number', 'morphic'), $path));
         }
         $value = (int) $value;
-        if ($limit === 0 && ($value < 0 || $value > self::MOST)) {
+        if ($value < 0 || $value > self::MOST) {
             /* translators: 1: setting name, 2: highest allowed value */
             throw Failure::invalid($path, 'range', sprintf(__('%1$s is 0 (no limit) to %2$d', 'morphic'), $path, self::MOST));
-        }
-        if ($limit > 0 && ($value < 1 || $value > $limit)) {
-            /* translators: 1: setting name, 2: highest allowed value */
-            throw Failure::invalid($path, 'range', sprintf(__('%1$s is 1 to %2$d; Morphic Pro has no limit', 'morphic'), $path, $limit));
         }
         return $value;
     }

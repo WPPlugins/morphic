@@ -1252,3 +1252,6 @@ msgstr "%1$s este 0 (fără limită) până la %2$d"
 
 msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
 msgstr "%1$s este între 1 și %2$d; Morphic Pro nu are limită"
+
+msgid "History needs Morphic Pro"
+msgstr "Istoricul necesită Morphic Pro"

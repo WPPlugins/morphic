@@ -1,19 +1,19 @@
-import { fill, h, icon, api, state, model, models, label, button, input, select, switchControl, field, badge, fail, toast, confirmDialog, theme, applyTheme, segment, codeBlock, copy, cfg, ago, __, _n, sprintf } from '../core.js';
+import { fill, h, icon, api, state, hasPro, model, models, label, button, input, select, switchControl, field, badge, fail, toast, confirmDialog, theme, applyTheme, segment, codeBlock, copy, cfg, ago, __, _n, sprintf } from '../core.js';
 import { languageList } from '../langswitch.js';
 
 export default async function settings({ tab }, ctx) {
   if (!state.user.admin) throw Object.assign(new Error(__('Only administrators can change settings.')), { code: 'forbidden' });
   const injected = ctx.ext.settingsTabs;
-  const lockedTabs = [['activity', __('Activity log'), 'activity', 'audit', __('Every change on the site with who made it and which fields changed, filterable and exportable to CSV for audits and compliance.')]]
+  const lockedTabs = (hasPro('history') ? [] : [['history', __('History'), 'history', 'history', __('Every change to an entry with who made it. Compare any version with the current one field by field and restore it with one click; a restore can itself be undone.')]]).concat([['activity', __('Activity log'), 'activity', 'audit', __('Every change on the site with who made it and which fields changed, filterable and exportable to CSV for audits and compliance.')]])
     .filter(([id]) => !injected.some((t) => t.id === id));
-  const tabs = [['general', __('General'), 'settings'], ['history', __('History'), 'history'], ['languages', __('Languages'), 'globe'], ['keys', __('API keys'), 'key'], ['webhooks', __('Webhooks'), 'webhook'], ['appearance', __('Appearance'), 'sun']]
+  const tabs = [['general', __('General'), 'settings']].concat(hasPro('history') ? [['history', __('History'), 'history']] : []).concat([['languages', __('Languages'), 'globe'], ['keys', __('API keys'), 'key'], ['webhooks', __('Webhooks'), 'webhook'], ['appearance', __('Appearance'), 'sun']])
     .concat(injected.map((t) => [t.id, t.label, t.icon]))
     .concat(lockedTabs.map(([id, text, i]) => [id, text, i, true]));
   ctx.setCrumbs([{ text: __('Settings'), href: '#/settings' }, { text: (tabs.find((t) => t[0] === tab) || tabs[0])[1], href: '#/settings/' + tab }]);
   const plugged = injected.find((t) => t.id === tab);
   const lockedTab = lockedTabs.find((t) => t[0] === tab);
   const body = plugged ? await plugged.render(ctx) : lockedTab ? ctx.locked(lockedTab[3], lockedTab[1], lockedTab[4])
-    : tab === 'languages' ? await languages(ctx) : tab === 'keys' ? await keys(ctx) : tab === 'webhooks' ? await webhooks(ctx) : tab === 'appearance' ? appearance() : tab === 'history' ? await history() : await general(ctx);
+    : tab === 'languages' ? await languages(ctx) : tab === 'keys' ? await keys(ctx) : tab === 'webhooks' ? await webhooks(ctx) : tab === 'appearance' ? appearance() : tab === 'history' && hasPro('history') ? await history() : await general(ctx);
   const tabBar = h('div', { class: 'mx-tabs' }, tabs.map(([id, text, i, isLocked]) => h('a', { class: 'mx-tab' + (tab === id ? ' is-active' : ''), href: '#/settings/' + id }, icon(i, 14), text, isLocked ? h('span', { class: 'mx-badge is-pro' }, __('Pro')) : null)));
   requestAnimationFrame(() => tabBar.querySelector('.is-active')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }));
   return h('div', { class: 'mx-page' },
@@ -24,12 +24,9 @@ export default async function settings({ tab }, ctx) {
 
 async function history() {
   const data = await api('GET', 'history');
-  const limits = data.limits;
-  const pro = limits.versions === 0 && limits.days === 0;
   let saved = data.settings;
   const values = JSON.parse(JSON.stringify(saved));
   const num = (raw) => (raw === '' ? null : Number(raw));
-  const most = (key) => (limits[key] ? { min: 1, max: limits[key] } : { min: 0 });
   const site = h('div');
   const perModel = h('div', { class: 'mx-stack', style: { gap: '14px' } });
   const addBox = h('div');
@@ -37,13 +34,13 @@ async function history() {
   const onFrom = (raw) => (raw === 'on' ? true : raw === 'off' ? false : null);
   const set = (target, key, value) => { if (value === null || Number.isNaN(value)) delete target[key]; else target[key] = value; };
   const labelled = (text, control) => h('label', { class: 'mx-stack', style: { gap: '4px' } }, h('span', { class: 'mx-hint' }, text), control);
-  const numberIn = (key, value, placeholder, name, onInput) => labelled(key === 'days' ? __('Days') : __('Versions'), input(value ?? '', Object.assign({ type: 'number', placeholder, 'aria-label': name, style: { width: '110px' }, oninput: (e) => onInput(num(e.target.value)) }, most(key))));
+  const numberIn = (key, value, placeholder, name, onInput) => labelled(key === 'days' ? __('Days') : __('Versions'), input(value ?? '', { type: 'number', min: 0, placeholder, 'aria-label': name, style: { width: '110px' }, oninput: (e) => onInput(num(e.target.value)) }));
   const inherit = (value, unit) => (value ? sprintf(unit, value) : __('No limit'));
   const drawSite = () => fill(site, h('div', { class: 'mx-stack', style: { gap: '16px' } },
     h('div', { class: 'mx-row', style: { gap: '12px' } }, switchControl(values.on, (v) => { values.on = v; }, __('Keep history')), h('span', { style: { fontWeight: 550 } }, __('Keep history'))),
     h('div', { class: 'mx-grid cols-2' },
-      field(__('Versions per entry'), input(values.versions || (pro ? '' : limits.versions), Object.assign({ type: 'number', placeholder: __('No limit'), style: { width: '140px' }, oninput: (e) => { values.versions = num(e.target.value) ?? 0; } }, most('versions'))), { hint: pro ? __('Leave empty for no limit.') : sprintf(__('1 to %d.'), limits.versions) }),
-      field(__('Days to keep'), input(values.days || (pro ? '' : limits.days), Object.assign({ type: 'number', placeholder: __('No limit'), style: { width: '140px' }, oninput: (e) => { values.days = num(e.target.value) ?? 0; } }, most('days'))), { hint: pro ? __('Leave empty to keep forever.') : sprintf(__('1 to %d.'), limits.days) }))));
+      field(__('Versions per entry'), input(values.versions || '', { type: 'number', min: 0, placeholder: __('No limit'), style: { width: '140px' }, oninput: (e) => { values.versions = num(e.target.value) ?? 0; } }), { hint: __('Leave empty for no limit.') }),
+      field(__('Days to keep'), input(values.days || '', { type: 'number', min: 0, placeholder: __('No limit'), style: { width: '140px' }, oninput: (e) => { values.days = num(e.target.value) ?? 0; } }), { hint: __('Leave empty to keep forever.') }))));
   const fieldRows = (type, rule, m) => {
     const fields = rule.fields || {};
     const box = h('div', { class: 'mx-stack', style: { gap: '8px', paddingLeft: '14px', borderLeft: '2px solid var(--mx-border)' } });
@@ -96,16 +93,17 @@ async function history() {
       Object.entries(rule.fields || {}).forEach(([f, r]) => { fields[f] = { on: r.on ?? null, versions: r.versions ?? null, days: r.days ?? null }; });
       types[type] = { on: rule.on ?? null, versions: rule.versions ?? null, days: rule.days ?? null, fields };
     });
-    return { on: values.on, versions: values.versions || (pro ? 0 : limits.versions), days: values.days || (pro ? 0 : limits.days), types };
+    return { on: values.on, versions: values.versions || 0, days: values.days || 0, types };
   };
   return h('div', { class: 'mx-stack', style: { gap: '18px', maxWidth: '900px' } },
-    pro ? null : h('div', { class: 'mx-card' }, h('div', { class: 'mx-card-body mx-row', style: { gap: '12px', flexWrap: 'wrap' } },
-      h('span', { class: 'mx-muted', style: { flex: '1 1 300px' } }, sprintf(__('Morphic keeps up to %1$d versions of each entry for up to %2$d days. Pro keeps as many as you like, for as long as you like.'), limits.versions, limits.days)),
-      h('a', { href: '#/pro?feature=history', class: 'mx-badge is-pro' }, __('Pro')))),
     h('div', { class: 'mx-card' }, h('div', { class: 'mx-card-body mx-stack', style: { gap: '16px' } },
       h('div', { class: 'mx-section-title' }, __('Whole site')),
       h('p', { class: 'mx-muted', style: { margin: 0 } }, __('History lets you see who changed what and restore earlier versions. Changes not yet delivered to a webhook are always kept.')),
-      site)),
+      site,
+      h('div', { class: 'mx-row' }, button(__('Delete all history'), { icon: 'trash', onClick: async () => {
+        if (!(await confirmDialog({ title: __('Delete all history?'), text: __('Every earlier version of every entry is removed for good, including changes not yet sent to webhooks. Your entries stay as they are.'), confirm: __('Delete all history'), danger: true }))) return;
+        try { const r = await api('DELETE', 'history'); toast(sprintf(__('%d changes removed'), r.deleted)); } catch (e) { fail(e); }
+      } })))),
     h('div', { class: 'mx-card' }, h('div', { class: 'mx-card-body mx-stack', style: { gap: '16px' } },
       h('div', { class: 'mx-section-title' }, __('Per model and field')),
       h('p', { class: 'mx-muted', style: { margin: 0 } }, __('Empty boxes follow the setting above. A field can keep fewer versions or days than its entry, or not be kept at all.')),

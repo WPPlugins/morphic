@@ -1249,3 +1249,6 @@ msgstr "%1$s е от 0 (без ограничение) до %2$d"
 
 msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
 msgstr "%1$s е от 1 до %2$d; Morphic Pro няма ограничение"
+
+msgid "History needs Morphic Pro"
+msgstr "Историята изисква Morphic Pro"

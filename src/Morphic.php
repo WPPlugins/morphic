@@ -177,9 +177,9 @@ final class Morphic
         return History::change($changes);
     }
 
-    public static function clearHistory(string $type, ?string $id = null): array
+    public static function clearHistory(?string $type = null, ?string $id = null): array
     {
-        return History::clear($type, $id, INF);
+        return $type === null ? History::clearAll() : History::clear($type, $id, INF);
     }
 
     public static function link(string $src, string $rel, string $dst): array

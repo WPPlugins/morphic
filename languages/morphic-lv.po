@@ -1243,3 +1243,6 @@ msgstr "%1$s ir no 0 (bez ierobežojuma) līdz %2$d"
 
 msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
 msgstr "%1$s ir no 1 līdz %2$d; Morphic Pro ierobežojuma nav"
+
+msgid "History needs Morphic Pro"
+msgstr "Versiju vēsturei nepieciešams Morphic Pro"

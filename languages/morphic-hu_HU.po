@@ -1261,3 +1261,6 @@ msgstr "%1$s 0 (korlátlan) és %2$d között"
 
 msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
 msgstr "%1$s 1 és %2$d között; a Morphic Pro-nak nincs korlátja"
+
+msgid "History needs Morphic Pro"
+msgstr "Az előzményekhez Morphic Pro szükséges"
