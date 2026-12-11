@@ -1222,3 +1222,24 @@ msgstr ""
 "nesūtāt \"skip_bin\": true, tad tiek dzēsti izvēlētie ieraksti neatkarīgi no "
 "atrašanās vietas; where un q dzēšanai uz visiem laikiem vajag skip_bin. "
 "Dzēšana uz visiem laikiem prasa administratora tiesības."
+
+msgid "types is an object of model settings"
+msgstr "types ir modeļa iestatījumu objekts"
+
+msgid "%s is not a model"
+msgstr "%s nav modelis"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s ir objekts ar on, versions, days vai fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s ir lauka iestatījumu objekts"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s ir objekts ar on, versions vai days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s ir no 0 (bez ierobežojuma) līdz %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s ir no 1 līdz %2$d; Morphic Pro ierobežojuma nav"

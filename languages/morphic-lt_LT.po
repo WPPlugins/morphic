@@ -1229,3 +1229,24 @@ msgstr ""
 "šiukšlinėje, nebent siunčiate \"skip_bin\": true, tada ištrinami pasirinkti "
 "įrašai bet kur jie būtų; where ir q visam išvalymui reikia skip_bin. Visam "
 "išvalymui reikia administratoriaus."
+
+msgid "types is an object of model settings"
+msgstr "types yra modelio nustatymų objektas"
+
+msgid "%s is not a model"
+msgstr "%s nėra modelis"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s yra objektas su on, versions, days arba fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s yra lauko nustatymų objektas"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s yra objektas su on, versions arba days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s – nuo 0 (be ribos) iki %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s – nuo 1 iki %2$d; Morphic Pro ribų neturi"

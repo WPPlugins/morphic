@@ -1228,3 +1228,24 @@ msgstr ""
 "wist alleen items in de prullenbak, tenzij je \"skip_bin\": true stuurt; dan "
 "worden de gekozen items gewist, waar ze ook staan. where en q hebben skip_bin"
 " nodig om definitief te wissen. Definitief wissen vereist een beheerder."
+
+msgid "types is an object of model settings"
+msgstr "types is een object met modelinstellingen"
+
+msgid "%s is not a model"
+msgstr "%s is geen model"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s is een object met on, versions, days of fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s is een object met veldinstellingen"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s is een object met on, versions of days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s is 0 (geen limiet) tot %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s is 1 tot %2$d; Morphic Pro heeft geen limiet"

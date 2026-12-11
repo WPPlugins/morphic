@@ -1228,3 +1228,24 @@ msgstr ""
 "изтрива само записите в кошчето, освен ако изпратите \"skip_bin\": true, "
 "който изтрива избраните записи, където и да се намират; where и q изискват "
 "skip_bin за изчистване. Изчистването изисква администратор."
+
+msgid "types is an object of model settings"
+msgstr "types е обект с настройки на модели"
+
+msgid "%s is not a model"
+msgstr "%s не е модел"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s е обект с on, versions, days или fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s е обект с настройки на полета"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s е обект с on, versions или days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s е от 0 (без ограничение) до %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s е от 1 до %2$d; Morphic Pro няма ограничение"

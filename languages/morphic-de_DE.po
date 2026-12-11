@@ -1236,3 +1236,24 @@ msgstr ""
 "du sendest \"skip_bin\": true, dann werden die gewählten Einträge unabhängig "
 "von ihrem Ort gelöscht; where und q brauchen skip_bin zum endgültigen "
 "Löschen. Das endgültige Löschen braucht einen Administrator."
+
+msgid "types is an object of model settings"
+msgstr "types ist ein Objekt mit Inhaltstyp-Einstellungen"
+
+msgid "%s is not a model"
+msgstr "%s ist kein Inhaltstyp"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s ist ein Objekt mit on, versions, days oder fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s ist ein Objekt mit Feldeinstellungen"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s ist ein Objekt mit on, versions oder days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s ist 0 (kein Limit) bis %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s ist 1 bis %2$d; Morphic Pro hat kein Limit"

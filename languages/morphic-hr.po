@@ -1222,3 +1222,24 @@ msgstr ""
 "samo unose u smeću, osim ako ne pošalješ \"skip_bin\": true, što briše "
 "odabrane unose gdje god bili; where i q trebaju skip_bin za trajno brisanje. "
 "Trajno brisanje zahtijeva administratora."
+
+msgid "types is an object of model settings"
+msgstr "types je objekt postavki modela"
+
+msgid "%s is not a model"
+msgstr "%s nije model"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s je objekt s on, versions, days ili fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s je objekt postavki polja"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s je objekt s on, versions ili days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s je 0 (bez ograničenja) do %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s je 1 do %2$d; Morphic Pro nema ograničenja"

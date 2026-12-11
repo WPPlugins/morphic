@@ -1219,3 +1219,24 @@ msgstr ""
 "\"skip_bin\": true, då raderas de valda posterna oavsett var de finns; where "
 "och q behöver skip_bin för att radera för gott. Radera för gott kräver en "
 "administratör."
+
+msgid "types is an object of model settings"
+msgstr "types är ett objekt med innehållstypsinställningar"
+
+msgid "%s is not a model"
+msgstr "%s är inte en innehållstyp"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s är ett objekt med on, versions, days eller fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s är ett objekt med fältinställningar"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s är ett objekt med on, versions eller days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s är 0 (ingen gräns) till %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s är 1 till %2$d; Morphic Pro har ingen gräns"

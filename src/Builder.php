@@ -15,7 +15,6 @@ final class Builder
     private const CLEAR_BATCH = 5000;
     private const FILL_BATCH = 200;
     private const OPS_BATCH = 100;
-    private const TRIM_BATCH = 5000;
 
     public static function structures(Manifest $manifest): array
     {
@@ -119,7 +118,7 @@ final class Builder
             }
             self::drops($store, $deadline);
             do_action('morphic/work', $store, $deadline);
-            self::trim($store, $deadline);
+            History::trim($store, $deadline);
             Webhooks::deliver($store, $deadline);
             if (self::pending()) {
                 wp_schedule_single_event(time() + 5, self::HOOK);
@@ -128,25 +127,6 @@ final class Builder
             }
         } finally {
             $wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
-        }
-    }
-
-    public static function trim(Store $store, float $deadline): void
-    {
-        $days = (int) get_option(self::RETENTION, 0);
-        if ($days < 1) {
-            return;
-        }
-        $before = Clock::now() - $days * 86400000;
-        $guard = Webhooks::all() ? (int) Webhooks::status()['seq'] : PHP_INT_MAX;
-        $db = $store->db();
-        $table = $store->table('op');
-        while (microtime(true) < $deadline) {
-            $last = $db->get_var($db->prepare('SELECT MAX(seq) FROM (SELECT seq, at FROM %i ORDER BY seq LIMIT %d) oldest WHERE at < %d AND seq <= %d', $table, self::TRIM_BATCH, $before, $guard));
-            if ($last === null) {
-                break;
-            }
-            $store->exec($db->prepare('DELETE FROM %i WHERE seq <= %d AND at < %d ORDER BY seq LIMIT %d', $table, (int) $last, $before, self::TRIM_BATCH));
         }
     }
 

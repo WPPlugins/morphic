@@ -1250,3 +1250,24 @@ msgstr ""
 "true, qui efface les entrées choisies où qu'elles se trouvent ; where et q "
 "ont besoin de skip_bin pour être supprimés définitivement. La suppression "
 "définitive nécessite un administrateur."
+
+msgid "types is an object of model settings"
+msgstr "types est un objet de réglages de modèles"
+
+msgid "%s is not a model"
+msgstr "%s n'est pas un modèle"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s est un objet avec on, versions, days ou fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s est un objet de réglages de champ"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s est un objet avec on, versions ou days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s est 0 (aucune limite) à %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s est de 1 à %2$d ; Morphic Pro n'a pas de limite"

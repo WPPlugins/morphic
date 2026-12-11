@@ -1219,3 +1219,24 @@ msgstr ""
 " neodošlete \"skip_bin\": true, vtedy vymaže vybrané záznamy bez ohľadu na "
 "to, kde sú; where a q na trvalé vymazanie potrebujú skip_bin. Trvalé "
 "vymazanie vyžaduje administrátora."
+
+msgid "types is an object of model settings"
+msgstr "types je objekt s nastaveniami typu obsahu"
+
+msgid "%s is not a model"
+msgstr "%s nie je typ obsahu"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s je objekt s on, versions, days alebo fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s je objekt s nastaveniami poľa"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s je objekt s on, versions alebo days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s je 0 (bez limitu) až %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s je 1 až %2$d; Morphic Pro nemá limit"

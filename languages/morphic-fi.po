@@ -1231,3 +1231,24 @@ msgstr ""
 "merkinnät, ellei lähetä \"skip_bin\": true, joka poistaa valitut merkinnät "
 "missä ne ovatkin; where ja q tarvitsevat skip_binin pysyvään poistoon. "
 "Lopullinen poisto vaatii pääkäyttäjän."
+
+msgid "types is an object of model settings"
+msgstr "types on mallien asetusten objekti"
+
+msgid "%s is not a model"
+msgstr "%s ei ole malli"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s on objekti, jossa on on, versions, days tai fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s on kenttäasetusten objekti"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s on objekti, jossa on on, versions tai days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s on 0 (ei rajaa) – %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s on 1–%2$d; Morphic Prolla ei ole rajaa"

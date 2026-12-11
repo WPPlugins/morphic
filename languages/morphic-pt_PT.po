@@ -1232,3 +1232,24 @@ msgstr ""
 "\"skip_bin\": true, caso em que apaga as entradas escolhidas onde quer que "
 "estejam; where e q precisam de skip_bin para apagar definitivamente. Apagar "
 "definitivamente requer um administrador."
+
+msgid "types is an object of model settings"
+msgstr "types é um objeto com as definições do modelo"
+
+msgid "%s is not a model"
+msgstr "%s não é um modelo"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s é um objeto com on, versions, days ou fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s é um objeto com as definições do campo"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s é um objeto com on, versions ou days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s é 0 (sem limite) a %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s é de 1 a %2$d; o Morphic Pro não tem limite"

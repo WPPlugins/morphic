@@ -1218,3 +1218,24 @@ msgstr ""
 "\"skip_bin\": true, li tneħħi d-dħulijiet magħżula fejn ikunu; where u q "
 "jeħtieġu skip_bin biex jitneħħew għal dejjem. It-tneħħija għal dejjem teħtieġ"
 " amministratur."
+
+msgid "types is an object of model settings"
+msgstr "types huwa oġġett ta' settings tal-mudelli"
+
+msgid "%s is not a model"
+msgstr "%s mhuwiex mudell"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s huwa oġġett b'on, versions, days jew fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s huwa oġġett ta' settings tal-oqsma"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s huwa oġġett b'on, versions jew days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s huwa 0 (l-ebda limitu) sa %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s huwa 1 sa %2$d; Morphic Pro m'għandux limitu"

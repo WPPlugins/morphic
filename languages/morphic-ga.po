@@ -1242,3 +1242,24 @@ msgstr ""
 "bhruscar, mura seolann tú \"skip_bin\": true, a scriosann na hiontrálacha "
 "roghnaithe pé áit a bhfuil siad; teastaíonn skip_bin ó where agus q chun "
 "scriosadh go deo. Teastaíonn riarthóir chun scriosadh go deo."
+
+msgid "types is an object of model settings"
+msgstr "is réad de shocruithe cineál é types"
+
+msgid "%s is not a model"
+msgstr "Ní cineál é %s"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "Is réad é %s le on, versions, days nó fields"
+
+msgid "%s is an object of field settings"
+msgstr "Is réad de shocruithe réimse é %s"
+
+msgid "%s is an object with on, versions or days"
+msgstr "Is réad é %s le on, versions nó days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "Is é %1$s 0 (gan teorainn) go %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "Is é %1$s 1 go %2$d; níl teorainn ag Morphic Pro"

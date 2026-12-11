@@ -1231,3 +1231,24 @@ msgstr ""
 "nu trimiteți \"skip_bin\": true, caz în care șterge intrările alese oriunde "
 "se află; where și q au nevoie de skip_bin pentru ștergerea definitivă. "
 "Ștergerea definitivă necesită un administrator."
+
+msgid "types is an object of model settings"
+msgstr "types este un obiect cu setările modelului"
+
+msgid "%s is not a model"
+msgstr "%s nu este un model"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s este un obiect cu on, versions, days sau fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s este un obiect cu setările câmpului"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s este un obiect cu on, versions sau days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s este 0 (fără limită) până la %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s este între 1 și %2$d; Morphic Pro nu are limită"

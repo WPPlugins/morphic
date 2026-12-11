@@ -1221,3 +1221,24 @@ msgstr ""
 "pošljete \"skip_bin\": true, tedaj izbriše izbrane vnose, ne glede na to, kje"
 " so; where in q za dokončni izbris potrebujeta skip_bin. Dokončni izbris "
 "zahteva skrbnika."
+
+msgid "types is an object of model settings"
+msgstr "types je objekt z nastavitvami vrste vsebine"
+
+msgid "%s is not a model"
+msgstr "%s ni vrsta vsebine"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s je objekt z on, versions, days ali fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s je objekt z nastavitvami polja"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s je objekt z on, versions ali days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s je 0 (brez omejitve) do %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s je od 1 do %2$d; Morphic Pro nima omejitve"

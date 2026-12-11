@@ -58,6 +58,7 @@ final class Rest
             ]);
         }
         Transfer::routes();
+        History::routes();
         Keys::routes();
         Languages::routes();
         Singles::routes();
@@ -432,15 +433,10 @@ final class Rest
     {
         self::admin();
         $body = self::body($request);
-        if (isset($body['historyDays']) && !is_numeric($body['historyDays'])) {
-            throw Failure::invalid('historyDays', 'range', __('history days is zero (keep forever) or more', 'morphic'));
+        if (array_key_exists('historyDays', $body)) {
+            History::change(['days' => $body['historyDays']]);
         }
-        $days = (int) ($body['historyDays'] ?? 0);
-        if ($days < 0) {
-            throw Failure::invalid('historyDays', 'range', __('history days is zero (keep forever) or more', 'morphic'));
-        }
-        update_option(Builder::RETENTION, $days, false);
-        return ['historyDays' => $days];
+        return ['historyDays' => History::all()['days']];
     }
 
     private static function saveLanguage(\WP_REST_Request $request): array
@@ -463,7 +459,7 @@ final class Rest
         return [
             'builds' => Registry::instance()->builds(),
             'webhooks' => Webhooks::status(),
-            'historyDays' => (int) get_option(Builder::RETENTION, 0),
+            'historyDays' => History::all()['days'],
             'lastWork' => (int) get_option('morphic_last_work', 0),
             'fast' => apply_filters('morphic/fast_url', null),
             'persistentCache' => wp_using_ext_object_cache(),
@@ -500,7 +496,7 @@ final class Rest
             'pro' => (array) apply_filters('morphic/pro', ['active' => false, 'licensed' => false, 'features' => []]),
             'persistentCache' => wp_using_ext_object_cache(),
             'counts' => self::stats($request)['counts'],
-            'historyDays' => (int) get_option(Builder::RETENTION, 0),
+            'historyDays' => History::all()['days'],
             'pending' => Builder::pending(),
             'lastWork' => (int) get_option('morphic_last_work', 0),
             'languages' => Languages::all(),

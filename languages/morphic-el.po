@@ -1244,3 +1244,24 @@ msgstr ""
 "εκτός αν στείλετε \"skip_bin\": true, που διαγράφει τις επιλεγμένες εγγραφές "
 "όπου κι αν βρίσκονται· τα where και q χρειάζονται skip_bin για οριστική "
 "διαγραφή. Η οριστική διαγραφή απαιτεί διαχειριστή."
+
+msgid "types is an object of model settings"
+msgstr "Το types είναι αντικείμενο ρυθμίσεων μοντέλων"
+
+msgid "%s is not a model"
+msgstr "Το %s δεν είναι μοντέλο"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "Το %s είναι αντικείμενο με on, versions, days ή fields"
+
+msgid "%s is an object of field settings"
+msgstr "Το %s είναι αντικείμενο ρυθμίσεων πεδίου"
+
+msgid "%s is an object with on, versions or days"
+msgstr "Το %s είναι αντικείμενο με on, versions ή days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "Το %1$s είναι 0 (χωρίς όριο) έως %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "Το %1$s είναι 1 έως %2$d· το Morphic Pro δεν έχει όριο"

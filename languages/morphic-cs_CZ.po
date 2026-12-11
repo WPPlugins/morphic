@@ -1210,3 +1210,24 @@ msgstr ""
 " \"skip_bin\": true, což smaže vybrané položky bez ohledu na to, kde jsou; "
 "where a q k trvalému smazání potřebují skip_bin. Trvalé smazání vyžaduje "
 "správce."
+
+msgid "types is an object of model settings"
+msgstr "types je objekt s nastavením modelů"
+
+msgid "%s is not a model"
+msgstr "%s není model"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s je objekt s on, versions, days nebo fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s je objekt s nastavením polí"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s je objekt s on, versions nebo days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s je 0 (bez limitu) až %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s je 1 až %2$d; Morphic Pro nemá limit"

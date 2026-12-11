@@ -1218,3 +1218,24 @@ msgstr ""
 "arvatud juhul, kui saadad \"skip_bin\": true, mis kustutab valitud kirjed "
 "olenemata asukohast; where ja q vajavad jäädavaks kustutamiseks skip_bin-i. "
 "Jäädavaks kustutamiseks on vaja administraatorit."
+
+msgid "types is an object of model settings"
+msgstr "types on mudeli seadete objekt"
+
+msgid "%s is not a model"
+msgstr "%s ei ole mudel"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s on objekt, millel on on, versions, days või fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s on välja seadete objekt"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s on objekt, millel on on, versions või days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s on 0 (piirangut ei ole) kuni %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s on 1 kuni %2$d; Morphic Pro-l piirangut ei ole"

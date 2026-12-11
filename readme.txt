@@ -4,7 +4,7 @@ Tags: performance, speed, custom fields, custom post types, headless cms
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.10.3
+Stable tag: 2.10.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,7 +118,7 @@ Morphic Pro is a separate paid add-on for this plugin. This plugin works fully w
 
 1. Get a licence at https://morphicwp.com and choose a plan. Your licence key appears in My Account after purchase.
 2. Download the Morphic Pro zip from My Account at https://morphicwp.com/my-account/.
-3. In WordPress, go to Plugins → Add New → Upload Plugin, choose the zip, then install and activate it. The free Morphic plugin must be installed and active first, version 2.10.3 or newer.
+3. In WordPress, go to Plugins → Add New → Upload Plugin, choose the zip, then install and activate it. The free Morphic plugin must be installed and active first, version 2.10.4 or newer.
 4. Open Morphic → Settings → Licence, paste the key into "Enter a licence key" and click Activate. You can also use "Activate with my account".
 
 Pro features then appear in the Morphic menu.
@@ -136,6 +136,10 @@ No. Morphic isn't a page cache. Keep your caching plugin and use Morphic for the
 = How are lists paged? =
 
 Every list comes in pages of 20: the REST API, the [morphic_list] shortcode and the archive pages of your models. Lists on your site show page links, and API responses carry a `next` cursor for the following page. With Morphic Pro you choose the page size and the maximum a caller may ask for, for the whole site or per model, in the settings, through the REST API or in PHP.
+
+= How long is history kept? =
+
+Morphic keeps up to 3 versions of each entry for up to 7 days. In Settings > History you can keep fewer, set this per model and per field, leave a field out of history or turn history off. Morphic Pro keeps as many versions as you like, for as long as you like. Changes not yet delivered to a webhook are always kept.
 
 = Can I delete many entries at once? =
 
@@ -223,6 +227,10 @@ Inside the plugin: open Morphic → Help & docs for a guide to every feature.
 6. REST API and integration page with ready-to-copy headless request snippets.
 
 == Changelog ==
+
+= 2.10.4 =
+New History settings: choose how many versions to keep and for how many days, for the whole site, each model and each field, or turn history off. Morphic keeps up to 3 versions for up to 7 days.
+Clear the history of a model in one step.
 
 = 2.10.3 =
 Administrators can erase any selection forever straight from the list, up to every entry of a model, without going through the bin.
@@ -312,6 +320,9 @@ A friendlier help area to get you started.
 A big release that brings a lot under one roof.
 
 == Upgrade Notice ==
+
+= 2.10.4 =
+New History settings. Morphic now keeps up to 3 versions of each entry for up to 7 days.
 
 = 2.10.3 =
 Erase whole models or any selection forever in one step.

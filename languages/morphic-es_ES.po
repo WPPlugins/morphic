@@ -1234,3 +1234,24 @@ msgstr ""
 "entradas de la papelera, a menos que envíes \"skip_bin\": true, que elimina "
 "las entradas elegidas esté donde estén; where y q necesitan skip_bin para "
 "borrar para siempre. Borrar para siempre requiere un administrador."
+
+msgid "types is an object of model settings"
+msgstr "types es un objeto con ajustes de modelos"
+
+msgid "%s is not a model"
+msgstr "%s no es un modelo"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s es un objeto con on, versions, days o fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s es un objeto con ajustes de campos"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s es un objeto con on, versions o days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s va de 0 (sin límite) a %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s va de 1 a %2$d; Morphic Pro no tiene límite"

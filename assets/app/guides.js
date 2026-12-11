@@ -330,9 +330,10 @@ export const GUIDES = [
     ],
   },
   {
-    id: 'history', category: 'trouble', doc: 'settings-general', title: __('History and database size'), summary: __('How long changes are kept.'),
+    id: 'history', category: 'trouble', doc: 'settings-general', title: __('History and database size'), summary: __('How many versions are kept, and for how long.'),
     body: () => [
-      ['p', __('Every change is kept to feed webhooks and to restore earlier versions. In **Settings** > **General** > **Change history**, choose to keep it forever or trim it after 30 days to a year. Changes not yet delivered to a webhook are kept only while at least one webhook is saved; with no webhook, changes older than the chosen period are removed.')],
+      ['p', __('Changes are kept to feed webhooks and to restore earlier versions. In **Settings** > **History**, choose how many versions of each entry to keep and for how many days, for the whole site, for each model and for each field, or turn history off. A field can also be left out of history. Morphic keeps up to 3 versions for up to 7 days; Pro has no limit.')],
+      ['p', __('Changes not yet delivered to a webhook are always kept. **Clear history** next to a model removes its earlier versions at once.')],
     ],
   },
   {

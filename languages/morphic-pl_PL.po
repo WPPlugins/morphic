@@ -1223,3 +1223,24 @@ msgstr ""
 "\"skip_bin\": true; wtedy usuwa wybrane wpisy, gdziekolwiek się znajdują. "
 "where i q wymagają skip_bin do trwałego usunięcia. Trwałe usunięcie wymaga "
 "administratora."
+
+msgid "types is an object of model settings"
+msgstr "types to obiekt z ustawieniami typów treści"
+
+msgid "%s is not a model"
+msgstr "%s nie jest typem treści"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s to obiekt z on, versions, days lub fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s to obiekt z ustawieniami pól"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s to obiekt z on, versions lub days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s to od 0 (bez limitu) do %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s to od 1 do %2$d; Morphic Pro nie ma limitu"

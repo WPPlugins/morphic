@@ -167,6 +167,21 @@ final class Morphic
         return (new Api(fn () => true, true))->bulk($type, ['action' => $action] + $select, INF, Access::actor());
     }
 
+    public static function history(): array
+    {
+        return History::all();
+    }
+
+    public static function setHistory(array $changes): array
+    {
+        return History::change($changes);
+    }
+
+    public static function clearHistory(string $type, ?string $id = null): array
+    {
+        return History::clear($type, $id, INF);
+    }
+
     public static function link(string $src, string $rel, string $dst): array
     {
         return Store::instance()->edgePut($src, $rel, $dst, null, null, Access::actor());

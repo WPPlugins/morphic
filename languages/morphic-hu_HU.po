@@ -1237,3 +1237,27 @@ msgstr ""
 "küldesz, ami a kiválasztott bejegyzéseket bárhol is vannak törli; a where és "
 "a q a végleges törléshez skip_bin-t igényel. A végleges törléshez "
 "adminisztrátor kell."
+
+msgid "types is an object of model settings"
+msgstr "types a modellbeállítások objektuma"
+
+msgid "%s is not a model"
+msgstr "%s nem modell"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr ""
+"%s olyan objektum, amely a következőket tartalmazza: on, versions, days vagy "
+"fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s a mezőbeállítások objektuma"
+
+msgid "%s is an object with on, versions or days"
+msgstr ""
+"%s olyan objektum, amely a következőket tartalmazza: on, versions vagy days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s 0 (korlátlan) és %2$d között"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s 1 és %2$d között; a Morphic Pro-nak nincs korlátja"

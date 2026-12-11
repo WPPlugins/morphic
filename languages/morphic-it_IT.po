@@ -1232,3 +1232,24 @@ msgstr ""
 "si invii \"skip_bin\": true, che elimina le voci scelte ovunque si trovino; "
 "where e q richiedono skip_bin per lo svuotamento definitivo. Lo svuotamento "
 "definitivo richiede un amministratore."
+
+msgid "types is an object of model settings"
+msgstr "types è un oggetto con le impostazioni dei modelli"
+
+msgid "%s is not a model"
+msgstr "%s non è un modello"
+
+msgid "%s is an object with on, versions, days or fields"
+msgstr "%s è un oggetto con on, versions, days o fields"
+
+msgid "%s is an object of field settings"
+msgstr "%s è un oggetto con le impostazioni dei campi"
+
+msgid "%s is an object with on, versions or days"
+msgstr "%s è un oggetto con on, versions o days"
+
+msgid "%1$s is 0 (no limit) to %2$d"
+msgstr "%1$s va da 0 (nessun limite) a %2$d"
+
+msgid "%1$s is 1 to %2$d; Morphic Pro has no limit"
+msgstr "%1$s va da 1 a %2$d; Morphic Pro non ha limiti"
